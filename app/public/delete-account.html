@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Delete your Ntoma account</title>
+<meta name="description" content="Delete your Ntoma account and all associated data. This happens immediately.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<!--
+  A standalone page so account deletion is reachable WITHOUT the app installed.
+
+  Apple's Guideline 5.1.1(v) requires deletion to be initiable from inside the
+  app, which the app does. A public web route is also required for Play and is
+  simply good practice: someone who has uninstalled the app, lost the phone, or
+  cannot sign in on a new device must still be able to remove their account.
+
+  Deliberately does NOT reuse app.js: this must stay small and independent so it
+  keeps working even if the main bundle has a bug.
+-->
+<style>
+  :root {
+    --bg:#f2f2f7; --card:#fff; --ink:#1c1c1e; --ink2:rgba(60,60,67,.6);
+    --line:rgba(60,60,67,.29); --tint:#8a5536; --danger:#ff3b30;
+    --font:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,Arial,sans-serif;
+    --display:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,Arial,sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#000; --card:#1c1c1e; --ink:#fff; --ink2:rgba(235,235,245,.6);
+            --line:#38383a; --tint:#d8a976; --danger:#ff453a; }
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--ink); font-family:var(--font);
+    font-size:17px; line-height:1.47; -webkit-text-size-adjust:100%;
+  }
+  main { max-width:560px; margin:0 auto; padding:32px 20px calc(40px + env(safe-area-inset-bottom)); }
+  .brand { font-family:var(--display); font-size:1.5rem; font-weight:700; letter-spacing:-.02em; margin:0 0 24px; }
+  .brand span { color:var(--tint); }
+  h1 { font-family:var(--display); font-size:2rem; font-weight:700; letter-spacing:-.024em; line-height:1.14; margin:0 0 8px; }
+  .sub { color:var(--ink2); font-size:.94rem; margin:0 0 24px; }
+  .card { background:var(--card); border-radius:12px; padding:18px; margin:0 0 12px; }
+  .card h2 { font-size:1.06rem; margin:0 0 10px; letter-spacing:-.01em; }
+  ul { margin:0; padding-left:20px; }
+  li { margin:6px 0; }
+  label { display:block; font-size:.9rem; font-weight:600; margin:14px 0 6px; }
+  input[type=email], input[type=password], input[type=text] {
+    width:100%; font:inherit; font-size:17px; padding:11px 14px; min-height:44px;
+    background:rgba(120,120,128,.12); border:.5px solid transparent; border-radius:10px;
+    color:var(--ink);
+  }
+  input:focus { outline:none; border-color:var(--tint); background:var(--card); }
+  button {
+    width:100%; font:inherit; font-size:1.06rem; font-weight:600; min-height:50px;
+    border:0; border-radius:12px; cursor:pointer; margin-top:18px;
+    transition:opacity .15s ease, background .15s ease;
+  }
+  button:active { opacity:.7; }
+  .primary { background:var(--tint); color:#fff; }
+  .primary:disabled { opacity:.4; cursor:not-allowed; }
+  .danger { background:var(--danger); color:#fff; }
+  .small { font-size:.82rem; color:var(--ink2); }
+  .muted { font-size:.82rem; color:var(--ink2); }
+  .notice { border-radius:10px; padding:12px 14px; font-size:.9rem; margin-top:14px; }
+  .notice-error { background:rgba(255,59,48,.12); color:var(--danger); }
+  .notice-ok { background:rgba(47,106,69,.14); color:#2f6a45; }
+  @media (prefers-color-scheme: dark) { .notice-ok { color:#6fcf97; } }
+  .hidden { display:none !important; }
+  a { color:var(--tint); }
+  hr { border:0; border-top:.5px solid var(--line); margin:16px 0; }
+</style>
+</head>
+<body>
+<main>
+  <p class="brand">ntoma<span>.</span></p>
+
+  <h1>Delete your account</h1>
+  <p class="sub">Permanent and immediate. Nothing is queued for review.</p>
+
+  <!-- STEP 1: sign in -->
+  <section id="step-signin" class="card">
+    <h2>Confirm it's you</h2>
+    <p class="small">Sign in with the account you want to delete. We ask for a password because anyone holding your unlocked phone should not be able to erase your account.</p>
+    <form id="form-signin" novalidate>
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="username" required>
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <button class="primary" type="submit" id="btn-signin">Continue</button>
+      <p class="muted" id="signin-error" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- STEP 2: what happens and confirm -->
+  <section id="step-confirm" class="card hidden">
+    <h2>You are signed in as <span id="who"></span></h2>
+    <p class="small">This will permanently remove:</p>
+    <ul class="small">
+      <li>Every design and tailor sheet you saved</li>
+      <li>Every photo you uploaded — fabric, inspiration and personal photos</li>
+      <li>Your likes on shared looks</li>
+      <li>Your account and sign-in</li>
+    </ul>
+    <hr>
+    <p class="small">A one-way record that a deletion happened is kept, so the same email cannot bring deleted content back. It holds no name, no photos and no designs.</p>
+    <label for="confirm">Type DELETE to confirm</label>
+    <input id="confirm" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DELETE">
+    <button class="danger" id="btn-delete" disabled>Delete my account permanently</button>
+    <p class="muted" id="delete-error" role="alert"></p>
+    <p class="muted"><a href="index.html">Changed your mind? Go back to Ntoma</a></p>
+  </section>
+
+  <!-- STEP 3: done -->
+  <section id="step-done" class="card hidden">
+    <div class="notice notice-ok" role="status">
+      <strong>Your account has been deleted.</strong>
+    </div>
+    <p class="small" style="margin-top:14px">Every design, photo and like is gone. You have been signed out. You can close this page.</p>
+    <p class="muted">Copies already in your own downloads, or shared with a tailor, are outside Ntoma's control.</p>
+  </section>
+
+  <p class="muted" id="support-note"></p>
+</main>
+
+<script src="config.js"></script>
+<!-- Loaded as a file, not inline: the page is served with script-src 'self',
+     so an inline script would be blocked and the page would silently do nothing. -->
+<script src="delete-account.js"></script>
+</body>
+</html>

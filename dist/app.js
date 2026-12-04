@@ -826,7 +826,7 @@ ${Ce}
       <h2>Contact</h2>
       <p class="small">Operator contact and the audited legal version of this notice will be published here before public launch.</p>
     </section>
-  </main>`}function Na(e){let t=!!e.session?.user,a=e.deleteAck&&(e.deleteTyped||"").trim().toUpperCase()==="DELETE";return`<main id="main" class="wrap page narrow">
+  </main>`}function Na(e){let t=!!e.session?.user,a=e.deleteAck&&(e.deleteTyped||"").trim()==="DELETE";return`<main id="main" class="wrap page narrow">
     ${G("Account","Delete your account","This is permanent. It happens immediately, not after a review.")}
     <section class="card">
       ${t?`

@@ -632,6 +632,49 @@ const session = {
   });
 }
 
+// ------------------------------------------------------- web deletion page
+{
+  const { readFileSync } = await import('node:fs');
+  const { fileURLToPath } = await import('node:url');
+  const path = await import('node:path');
+  const here = path.dirname(fileURLToPath(import.meta.url));
+  const page = readFileSync(path.resolve(here, '../../app/public/delete-account.html'), 'utf8');
+  const script = readFileSync(path.resolve(here, '../../app/public/delete-account.js'), 'utf8');
+
+  await check('a public deletion page exists for people without the app', () => {
+    // Apple requires in-app deletion; Play and plain decency require a web route
+    // for anyone who uninstalled, lost the phone, or cannot sign in.
+    assert.ok(page.includes('Delete your account'), 'page has the expected purpose');
+  });
+
+  await check('the page has no inline script, which CSP would block', () => {
+    // The page is served with script-src 'self'. An inline <script> block would
+    // be silently refused and the page would render but do nothing.
+    assert.ok(!/<script>\s*\(function/.test(page), 'no inline script body');
+    assert.ok(page.includes('src="delete-account.js"'), 'loads an external script');
+    assert.ok(script.length > 500, 'the external script has real behaviour');
+  });
+
+  await check('the page cannot delete anyone but the signed-in account', () => {
+    // It calls an argument-less RPC with the session token. There must be no way
+    // to pass a user id from the page.
+    assert.ok(script.includes('ntoma_request_account_deletion'), 'calls the deletion RPC');
+    assert.ok(!/ntoma_request_account_deletion[^)]*body:\s*\{[^}]*user/i.test(script), 'sends no user id');
+  });
+
+  await check('the page requires a typed confirmation before deleting', () => {
+    assert.ok(page.includes('Type DELETE'), 'asks for the word');
+    // Exact, case-sensitive match. Case-folding let "delete" through and made
+    // the confirmation theatre rather than a speed bump.
+    assert.ok(/trim\(\)\s*!==\s*'DELETE'/.test(script), 'guards on the exact word, case-sensitively');
+    assert.ok(!/toUpperCase\(\)\s*!==\s*'DELETE'/.test(script), 'must not case-fold the confirmation');
+  });
+
+  await check('the page does not advertise a placeholder support address', () => {
+    assert.ok(script.includes('No support inbox is published yet'), 'says the inbox is not live');
+  });
+}
+
 // ------------------------------------------------------------ icon geometry
 {
   const { readFileSync } = await import('node:fs');
@@ -714,6 +757,9 @@ const session = {
 
     const typedWrong = lib.deleteAccountView({ ...user, deleteAck: true, deleteTyped: 'delete me' });
     assert.ok(typedWrong.includes('disabled'), 'the word must match exactly');
+
+    const typedLowerCase = lib.deleteAccountView({ ...user, deleteAck: true, deleteTyped: 'delete' });
+    assert.ok(typedLowerCase.includes('disabled'), 'lowercase must not count: no case folding');
 
     const good = lib.deleteAccountView({ ...user, deleteAck: true, deleteTyped: 'DELETE' });
     assert.ok(!/btn-danger btn-block" \?>\s*${''}/.test(good), 'sanity');

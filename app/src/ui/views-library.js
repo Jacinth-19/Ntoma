@@ -294,7 +294,9 @@ export function privacyView() {
 
 export function deleteAccountView(state) {
   const signedIn = Boolean(state.session?.user);
-  const ready = state.deleteAck && (state.deleteTyped || '').trim().toUpperCase() === 'DELETE';
+  // Exact match. Case-folding this let "delete" through, which removes the
+  // deliberation the confirmation is there to create.
+  const ready = state.deleteAck && (state.deleteTyped || '').trim() === 'DELETE';
   return `<main id="main" class="wrap page narrow">
     ${pageHead('Account', 'Delete your account', 'This is permanent. It happens immediately, not after a review.')}
     <section class="card">

@@ -52,7 +52,7 @@ licence forbids that, and the copy says so outright.
 | **Boot under a second** | First paint no longer waits on the network. See [performance](docs/PERFORMANCE.md). |
 | **14 styles** | Kaba and slit, kaftan, evening gown, smock-inspired, two-piece and more, each with original SVG line art. |
 | **Tailor sheet** | A printable PDF with your fabric, the style, measurements and an honest note about what the preview can and cannot promise. |
-| **Account deletion** | Real, immediate, self-service. Not a request queue. |
+| **Account deletion** | Real, immediate, self-service, in-app **and** at a public web page (`/delete-account.html`) for anyone who uninstalled or lost their phone. |
 | **Quota and admission** | Atomic per-user and global daily limits enforced in Postgres, fail-closed. |
 | **Live catalogue** | Reads published rows from `ntoma_catalogue`, falls back to the bundled snapshot if the backend is unreachable. |
 
@@ -163,6 +163,9 @@ This section exists because a README that only lists wins is not useful.
   its browser download host is unreachable, and sharp's SVG renderer ignores
   `foreignObject`, so HTML cannot be rasterised. Every image is labelled for what
   it is; see [`docs/media/SOURCES.md`](docs/media/SOURCES.md).
+- **Worker not deployed from here.** The gateway config is fixed and tested, but
+  there is no Cloudflare connector in this session. Add the two repo secrets to
+  deploy it.
 - **Support email is a placeholder.** `support@ntoma.example` is a reserved
   domain that can never receive mail. The app says so on screen rather than
   pretending otherwise, and a test stops a placeholder being advertised as live.
