@@ -59,3 +59,8 @@ __pycache__/
 # actually ships live in app/public/photos/ and are committed; these 2.4 MB of
 # full-size originals are only needed when re-running scripts/build-photos.mjs.
 image-search/
+
+# Original upload artefacts from the hand-off. The zip is a 5.3 MB bundled copy
+# of files that are all present in the tree, so tracking it costs clone size on
+# every checkout for nothing. Kept locally; regenerable from the repo.
+Ntoma-project-handoff.zip

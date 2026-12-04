@@ -75,22 +75,35 @@ async function main() {
   await mkdir(iconsDir, { recursive: true });
   await mkdir(androidDir, { recursive: true });
 
+  // CORNER RULE
+  // The mark is drawn on a cream field. Earlier this used `rounded: 96` and
+  // flattened onto clay, which produced CLAY WEDGES in the four corners sitting
+  // on a cream field — visible as dark triangle artefacts on every launcher, and
+  // directly in the way of iOS's own squircle mask, which would clip them into
+  // slivers. It read as a rendering bug, because it was one.
+  //
+  // Fix: only images that are *supposed* to have square corners get a rounded
+  // rect, and those are drawn with the background filled, not cut out.
   const tasks = [
-    { file: path.join(iconsDir, 'icon-512.png'), size: 512, svg: markSvg({ rounded: 96 }) },
-    { file: path.join(iconsDir, 'icon-192.png'), size: 192, svg: markSvg({ rounded: 36 }) },
+    // Full-bleed cream square. Platforms apply their own mask (iOS squircle,
+    // Android circle/squircle/teardrop), so shipping pre-rounded corners is
+    // double-rounding at best and an artefact at worst.
+    { file: path.join(iconsDir, 'icon-512.png'), size: 512, svg: markSvg({ background: PAPER }) },
+    { file: path.join(iconsDir, 'icon-192.png'), size: 192, svg: markSvg({ background: PAPER }) },
     // Maskable icons must fill the whole square: a launcher crops them to a
     // circle/squircle, so the cloth gets a clay field behind it.
     { file: path.join(iconsDir, 'maskable-512.png'), size: 512, svg: markSvg({ inset: 0.16, background: CLAY }) },
     // Play Store requires a 512x512 32-bit PNG with no transparency and no
     // rounded corners applied by the developer.
     { file: path.join(androidDir, 'play-icon-512.png'), size: 512, svg: markSvg({}) },
-    { file: path.join(iconsDir, 'apple-touch-icon.png'), size: 180, svg: markSvg({ rounded: 0 }) },
+    // iOS masks the touch icon itself, so this is the cream square too.
+    { file: path.join(iconsDir, 'apple-touch-icon.png'), size: 180, svg: markSvg({ background: PAPER }) },
   ];
 
   for (const t of tasks) {
     await sharp(Buffer.from(t.svg))
       .resize(t.size, t.size)
-      .flatten({ background: CLAY })
+      .flatten({ background: PAPER })
       .png({ compressionLevel: 9 })
       .toFile(t.file);
     console.log('wrote', path.relative(root, t.file));

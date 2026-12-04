@@ -557,6 +557,55 @@ const session = {
   });
 }
 
+// ------------------------------------------------------------ icon geometry
+{
+  const { readFileSync } = await import('node:fs');
+  const sharp = (await import('sharp')).default;
+  const { fileURLToPath } = await import('node:url');
+  const path = await import('node:path');
+  const here = path.dirname(fileURLToPath(import.meta.url));
+  const icons = path.resolve(here, '../../app/public/icons');
+
+  await check('launcher icons have no corner artefacts', async () => {
+    // The icon is drawn on a cream field. An earlier version cut a rounded rect
+    // into it and flattened onto clay, leaving clay wedges in the four corners
+    // that iOS's squircle mask would clip into slivers. Assert the corner pixel
+    // matches the edge pixel, which is true for a full-bleed icon and false for
+    // one with a stray border.
+    for (const name of ['icon-512.png', 'icon-192.png', 'apple-touch-icon.png']) {
+      const file = path.join(icons, name);
+      const { data, info } = await sharp(readFileSync(file)).raw().toBuffer({ resolveWithObject: true });
+      const px = (x, y) => {
+        const i = (y * info.width + x) * info.channels;
+        return [data[i], data[i + 1], data[i + 2]];
+      };
+      const corner = px(1, 1);
+      const edge = px(Math.floor(info.width / 2), 1);
+      const dist = Math.abs(corner[0] - edge[0]) + Math.abs(corner[1] - edge[1]) + Math.abs(corner[2] - edge[2]);
+      assert.ok(
+        dist < 30,
+        `${name}: corner ${corner} does not match edge ${edge} — a rounded cut-out was flattened onto the background`
+      );
+    }
+  });
+
+  await check('the maskable icon fills its square', async () => {
+    const { data, info } = await sharp(readFileSync(path.join(icons, 'maskable-512.png')))
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    const px = (x, y) => {
+      const i = (y * info.width + x) * info.channels;
+      return [data[i], data[i + 1], data[i + 2]];
+    };
+    // A maskable icon is cropped by the launcher, so all four corners must be
+    // painted with the background rather than left transparent.
+    for (const [x, y] of [[1, 1], [info.width - 2, 1], [1, info.height - 2], [info.width - 2, info.height - 2]]) {
+      const c = px(x, y);
+      assert.ok(c[0] > 40 || c[1] > 40 || c[2] > 40, `maskable corner (${x},${y}) is not painted`);
+    }
+  });
+}
+
 // ------------------------------------------- account deletion and contact route
 {
   const lib = await import('../../app/src/ui/views-library.js');
