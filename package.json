@@ -1,0 +1,24 @@
+{
+  "name": "ntoma",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Ntoma — Ghana-inspired fashion inspiration. Existing product, extended.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:dev": "node scripts/build.mjs --dev",
+    "assets": "node scripts/render-assets.mjs",
+    "catalogue": "node catalogue/build.mjs",
+    "test": "node --test tests/unit/*.test.mjs",
+    "test:gateway": "node --test gateway/test/*.test.mjs",
+    "test:dom": "node tests/dom/run.mjs",
+    "test:all": "npm run test && npm run test:gateway && npm run test:dom",
+    "serve": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "jsdom": "^25.0.1",
+    "sharp": "^0.33.5",
+    "wrangler": "^4.0.0"
+  }
+}

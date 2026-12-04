@@ -1,0 +1,98 @@
+name: Deploy AI gateway
+
+# Deliberate deployment gates:
+#   • staging deploys automatically from any feature branch.
+#   • production is workflow_dispatch only, requires a typed confirmation, and
+#     only runs from main.
+#
+# Secrets live in GitHub Environments, not in this file. The workflow never
+# echoes them; `wrangler secret put` reads from stdin.
+
+on:
+  push:
+    branches-ignore: [main]
+    paths:
+      - 'gateway/**'
+      - 'wrangler.toml'
+      - '.github/workflows/deploy-gateway.yml'
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Target environment'
+        type: choice
+        options: [staging, production]
+        required: true
+      confirmation:
+        description: 'Type DEPLOY to production (ignored for staging)'
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  staging:
+    if: github.event_name == 'push' || inputs.environment == 'staging'
+    runs-on: ubuntu-latest
+    environment:
+      name: staging
+      url: https://ntoma-gateway-staging.${{ vars.WORKERS_SUBDOMAIN }}.workers.dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Gateway tests must pass before deploy
+        run: npm run test:gateway
+      - name: Deploy staging
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # No --env: the top-level `name` in wrangler.toml is the staging Worker.
+          command: deploy
+
+  production:
+    if: github.event_name == 'workflow_dispatch' && inputs.environment == 'production'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://ntoma-gateway.${{ vars.WORKERS_SUBDOMAIN }}.workers.dev
+    steps:
+      - name: Refuse without explicit confirmation
+        if: inputs.confirmation != 'DEPLOY'
+        run: |
+          echo '::error::Production deploy requires confirmation == DEPLOY'
+          exit 1
+      - name: Refuse from a non-main ref
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo '::error::Production deploys must run from main'
+          exit 1
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Build and test before touching production
+        run: |
+          set -e
+          npm run build
+          npm run test
+          npm run test:gateway
+          npm run test:dom
+      - name: Deploy production
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --env=production
+      - name: Smoke test the deployed gateway
+        run: |
+          set -e
+          curl -fsS "https://ntoma-gateway.${{ vars.WORKERS_SUBDOMAIN }}.workers.dev/api/health" \
+            | tee /tmp/health.json
+          node -e "const h=require('/tmp/health.json'); if(!h.ok) process.exit(1); if(JSON.stringify(h).match(/secret|token|key/i)) { console.error('health leaks fields'); process.exit(1) } console.log('health ok')"

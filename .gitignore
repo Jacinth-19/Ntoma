@@ -1,0 +1,56 @@
+# Dependencies. The trailing slash variant does not match a *symlinked*
+# node_modules (which is how this workspace provides it), so both forms are
+# listed.
+node_modules
+node_modules/
+
+# Build output is committed on purpose (dist/ is the deployable artefact), but
+# the sourcemap and report are not part of the product.
+dist/*.map
+dist/build-report.json
+
+# Local preview and test artefacts
+.tmp/
+tmp/
+*.log
+coverage/
+playwright-report/
+test-results/
+
+# Secrets and local configuration — never commit any of these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+wrangler.toml.local
+.dev.vars
+.dev.vars.*
+
+# Backups must never live in the repository. scripts/backup.sh refuses to write
+# inside the tree; this is a second line of defence.
+backups/
+*.dump
+*.toc
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Android build output (present only if a packaging project is added later)
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+*.aab
+
+# Python tooling used only for local PDF verification
+__pycache__/
+.venv/

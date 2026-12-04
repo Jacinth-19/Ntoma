@@ -1,0 +1,51 @@
+# Cloudflare Worker configuration for the Ntoma AI gateway.
+#
+# This file describes two Workers from one codebase:
+#   • ntoma-gateway-staging — deployed on every push to a non-main branch
+#   • ntoma-gateway         — deployed only from main, behind a manual gate
+#
+# Nothing here contains a secret. Everything sensitive is a Worker secret set
+# with `wrangler secret put` (see docs/DEPLOYMENT.md) so it never enters Git,
+# logs, build output or the browser.
+
+name = "ntoma-gateway-staging"
+main = "gateway/src/worker.js"
+compatibility_date = "2025-09-01"
+# ImageDecoder is needed for the bounded decode step; Workers AI for the model.
+compatibility_flags = ["nodejs_compat"]
+
+# The gateway is stateless; quota lives in Postgres. No D1/KV binding is used,
+# which keeps the blast radius of a Worker bug to a single request.
+workers_dev = true
+
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+# Requests are small JSON bodies; the Worker enforces its own tighter limit
+# (MAX_BODY_BYTES) so this is only a backstop.
+limits = { cpu_ms = 200 }
+
+[vars]
+SUPABASE_URL = "https://rpvgbmbarzsbelhbzxni.supabase.co"
+DAILY_USER_LIMIT = "8"
+DAILY_GLOBAL_LIMIT = "150"
+MAX_CONCURRENT_PER_USER = "1"
+# Set ALLOWED_ORIGINS as a plain var at deploy time — it differs per environment:
+#   staging: https://staging.<your-domain>, http://localhost:8099
+#   prod:    https://crimson-hat-78eb.jaydenlaryea19.workers.dev
+# It is deliberately NOT committed so a copied config cannot accidentally widen
+# the origin allowlist.
+
+[env.production]
+name = "ntoma-gateway"
+workers_dev = true
+
+[env.production.vars]
+SUPABASE_URL = "https://rpvgbmbarzsbelhbzxni.supabase.co"
+DAILY_USER_LIMIT = "8"
+DAILY_GLOBAL_LIMIT = "150"
+MAX_CONCURRENT_PER_USER = "1"
+
+# Route is intentionally absent: the front end calls the workers.dev URL today.
+# When a custom domain is attached, add it here with a zone_id and re-verify CORS.
