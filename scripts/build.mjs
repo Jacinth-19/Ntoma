@@ -70,9 +70,13 @@ async function main() {
     .replace('<link rel="stylesheet" href="app.css">', `<link rel="stylesheet" href="app.css?v=${jsHash}">`);
   await writeFile(indexPath, html);
 
-  // copy css with a tiny post-process for unsupported color-mix in old Android WebViews
-  const css = await readFile(path.join(appDir, 'src/styles/app.css'), 'utf8');
-  await writeFile(path.join(outDir, 'app.css'), dev ? css : css.replace(/\n\s*\/\*[^*]*\*+(?:[^/*][^*]*\*+)*\//g, '\n'));
+  // Concatenate the two stylesheets in cascade order. app.css holds the base
+  // system; ios.css is loaded second so it can override. They are written as a
+  // single file so the first paint still needs only one CSS request.
+  const stripComments = (t) => (dev ? t : t.replace(/\n\s*\/\*[^*]*\*+(?:[^/*][^*]*\*+)*\//g, '\n'));
+  const baseCss = await readFile(path.join(appDir, 'src/styles/app.css'), 'utf8');
+  const iosCss = await readFile(path.join(appDir, 'src/styles/ios.css'), 'utf8');
+  await writeFile(path.join(outDir, 'app.css'), stripComments(baseCss) + '\n' + stripComments(iosCss));
 
   // service worker + offline page
   await writeFile(path.join(outDir, 'sw.js'), serviceWorker(jsHash));

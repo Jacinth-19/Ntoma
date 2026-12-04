@@ -140,6 +140,30 @@ export function createCloud(config = window.NTOMA_CONFIG || {}) {
     }
   }
 
+  /**
+   * Delete the signed-in person's account and everything they own.
+   *
+   * Calls the ntoma_request_account_deletion() database function, which takes
+   * no arguments and reads the identity from the verified JWT. There is
+   * therefore no id parameter a caller could tamper with to reach another
+   * account, and no way for this client to widen its own blast radius.
+   *
+   * Apple requires this to be reachable in-app (Guideline 5.1.1(v)); it is not
+   * a "request" that a human reviews later. The account is gone when this
+   * resolves.
+   */
+  async function deleteAccount() {
+    if (!session) throw new Error('Sign in first.');
+    const data = await request('/rest/v1/rpc/ntoma_request_account_deletion', {
+      method: 'POST',
+      token: session.access_token,
+      body: {},
+    });
+    // The local session is meaningless now: the server row no longer exists.
+    persistSession(null);
+    return data || { ok: true };
+  }
+
   /** Valid access token, refreshing if it is about to expire. */
   async function accessToken() {
     if (!session) return null;
@@ -324,6 +348,7 @@ export function createCloud(config = window.NTOMA_CONFIG || {}) {
     signIn,
     signUp,
     signOut,
+    deleteAccount,
     refresh,
     restore,
     accessToken,

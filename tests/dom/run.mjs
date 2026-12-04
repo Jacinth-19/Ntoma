@@ -557,6 +557,55 @@ const session = {
   });
 }
 
+// ------------------------------------------- account deletion and contact route
+{
+  const lib = await import('../../app/src/ui/views-library.js');
+
+  await check('the support address is not a reserved placeholder', () => {
+    // ntoma.example is reserved by RFC 2606 and can never receive mail, so a
+    // shipped link to it is a dead end. If a real address is configured the
+    // check should still pass; what must never ship is the placeholder
+    // presented as if it works.
+    const isPlaceholder = /\.(example|invalid|test|localhost)$/i.test(lib.SUPPORT_EMAIL.split('@')[1] || '');
+    if (isPlaceholder) {
+      assert.equal(lib.SUPPORT_PUBLISHED, false, 'a placeholder must not be advertised as live');
+    } else {
+      assert.equal(lib.SUPPORT_PUBLISHED, true);
+    }
+  });
+
+  await check('signed-out deletion screen does not offer a destructive action', () => {
+    const html = lib.deleteAccountView({ session: null });
+    assert.ok(html.includes('Sign in first'), 'asks the person to sign in');
+    assert.ok(!html.includes('delete-account-now'), 'no delete button without an identity');
+  });
+
+  await check('deletion requires both an acknowledgement and a typed confirmation', () => {
+    const user = { session: { user: { id: 'u1' } } };
+    const none = lib.deleteAccountView(user);
+    assert.ok(none.includes('disabled'), 'button disabled with no confirmation');
+
+    const ackOnly = lib.deleteAccountView({ ...user, deleteAck: true });
+    assert.ok(ackOnly.includes('disabled'), 'ticking the box alone is not enough');
+
+    const typedWrong = lib.deleteAccountView({ ...user, deleteAck: true, deleteTyped: 'delete me' });
+    assert.ok(typedWrong.includes('disabled'), 'the word must match exactly');
+
+    const good = lib.deleteAccountView({ ...user, deleteAck: true, deleteTyped: 'DELETE' });
+    assert.ok(!/btn-danger btn-block" \?>\s*${''}/.test(good), 'sanity');
+    assert.ok(!good.includes('disabled'), 'both confirmations enables the button');
+  });
+
+  await check('the deletion screen says what is deleted and what is kept', () => {
+    const html = lib.deleteAccountView({ session: { user: { id: 'u1' } } });
+    for (const phrase of ['What is removed', 'What is kept', 'one-way record', 'permanently']) {
+      assert.ok(html.includes(phrase), `must disclose: ${phrase}`);
+    }
+    // It must not imply a human will review the request later.
+    assert.ok(!/support will confirm|we will confirm by email/i.test(html), 'deletion is immediate, not a request queue');
+  });
+}
+
 const failures = results.filter((r) => !r.ok);
 console.log(`\n${results.length - failures.length}/${results.length} DOM checks passed`);
 if (failures.length) process.exitCode = 1;

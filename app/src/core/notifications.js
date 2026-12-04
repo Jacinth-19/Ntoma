@@ -45,6 +45,10 @@ export const NOTIFICATION_COPY = {
     title: 'Saved on this device',
     body: 'Saved here only until you sign in. Sign in to keep it on all your devices.',
   },
+  'account-deleted': {
+    title: 'Account deleted',
+    body: 'Your designs, photos and account are gone. This device no longer holds a session.',
+  },
   'preview-ready': {
     title: 'Your preview is ready',
     body: 'The generated look is on screen. Read the notice below it before you take it to a tailor.',

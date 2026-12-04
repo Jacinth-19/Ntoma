@@ -14,8 +14,16 @@
     • frame-ancestors 'none' prevents the app being framed for clickjacking.
   -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co https://ntoma-gateway.jaydenlaryea19.workers.dev; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
-  <meta name="theme-color" content="#fdfaf4" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#17110c" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <!-- iOS standalone behaviour: hide the Safari chrome when added to the
+       Home Screen, and match the system background so there is no white flash
+       behind the status bar. These are ignored by Android by design. -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Ntoma">
+  <meta name="format-detection" content="telephone=no">
   <title>Ntoma — your fabric, your story</title>
   <meta name="description" content="Ntoma puts your own fabric on Ghana-inspired styles, on a fictional model or your own photo, so you can see the idea before you cut.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">

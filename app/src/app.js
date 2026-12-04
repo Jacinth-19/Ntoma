@@ -56,7 +56,10 @@ Object.assign(state, {
   authEmail: '',
   fabricColours: [],
   deleteAck: false,
-  deleteRequested: false,
+  deleteAck: false,
+  deleteTyped: '',
+  deleteInProgress: false,
+  deleteError: '',
   openLookId: null,
 });
 
@@ -395,9 +398,40 @@ const actions = {
   'sign-out'() {
     doSignOut();
   },
-  'request-deletion'() {
-    setState({ deleteRequested: true });
-    toast('Deletion request recorded. Support will confirm by email.', 'ok');
+  /**
+   * Real account deletion. The previous version set a local flag and showed a
+   * toast claiming support would follow up — nothing was deleted and there was
+   * no queue for support to work from. Apple rejects that in review, and it was
+   * simply untrue. This calls the database function and reports the outcome.
+   */
+  async 'delete-account-now'() {
+    if (state.deleteInProgress) return;
+    setState({ deleteInProgress: true, deleteError: '' });
+    try {
+      const result = await cloud.deleteAccount();
+      const removed = Number(result?.designsRemoved || 0);
+      notify('account-deleted', { dedupeKey: 'deleted' });
+      toast(
+        removed > 0 ? `Account and ${removed} design${removed === 1 ? '' : 's'} deleted.` : 'Account deleted.',
+        'ok'
+      );
+      setState({
+        session: null,
+        user: null,
+        designs: [],
+        design: newDesign(),
+        deleteAck: false,
+        deleteTyped: '',
+        deleteInProgress: false,
+        page: 'home',
+      });
+      navigate('home');
+    } catch (err) {
+      setState({
+        deleteInProgress: false,
+        deleteError: err?.message || 'Could not delete the account. Nothing was changed — please try again.',
+      });
+    }
   },
 };
 
@@ -747,6 +781,12 @@ const inputs = {
     handlePickImage(ds.key, el);
   },
   'set-field'(ds, _e, el) {
+    // `deleteTyped` belongs to the deletion screen, not to the design being
+    // edited, so it is routed explicitly rather than being smeared into state.
+    if (ds.field === 'deleteTyped') {
+      setState({ deleteTyped: el.value });
+      return;
+    }
     setState({ design: { ...state.design, [ds.field]: el.value } });
   },
   'set-measurement'(ds, _e, el) {

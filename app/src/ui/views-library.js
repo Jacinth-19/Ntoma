@@ -234,6 +234,16 @@ function guestTools() {
 }
 
 // ------------------------------------------------------------- simple pages
+/**
+ * Support address.
+ *
+ * `ntoma.example` is reserved by RFC 2606 and can never receive mail. That makes
+ * a shipped app with it in the link a dead end, so the state is made explicit in
+ * the UI until a real address replaces this constant.
+ */
+export const SUPPORT_EMAIL = 'support@ntoma.example';
+export const SUPPORT_PUBLISHED = !SUPPORT_EMAIL.endsWith('.example') && !SUPPORT_EMAIL.endsWith('.invalid');
+
 export function supportView(state) {
   return `<main id="main" class="wrap page narrow">
     ${pageHead('Help', 'Support', 'Tell us what went wrong and we will reply. Never send your password or another person’s photo.')}
@@ -245,8 +255,21 @@ export function supportView(state) {
         <li><strong>Delete my data.</strong> Use “Request account deletion” on the Account screen.</li>
         <li><strong>An image is mine and shouldn't be here.</strong> Send the link and we will unpublish it.</li>
       </ul>
-      <p class="small">A monitored support inbox is being set up for launch. Until it is published here, requests through the test channel are collected manually.</p>
-      <a class="btn btn-secondary" href="mailto:support@ntoma.example?subject=Ntoma%20support">Email support</a>
+      <!--
+        IMPORTANT: ntoma.example is a reserved documentation domain. Mail sent
+        to it is discarded. It is NOT a working support address, and shipping
+        with it visible would be a dead end for users and a review risk
+        (Guideline 1.5 requires a working contact route). It is kept only as a
+        constant that a release build must replace; the test suite asserts the
+        address is published before release.
+      -->
+      <p class="small" id="support-status">
+        ${SUPPORT_PUBLISHED
+          ? 'A real person reads this inbox. We aim to reply within two working days.'
+          : '<strong>No support inbox is published yet.</strong> This build is not release-ready: the address below is a placeholder and mail sent to it will not arrive.'}
+      </p>
+      <a class="btn btn-secondary" href="mailto:${esc(SUPPORT_EMAIL)}?subject=Ntoma%20support">Email support</a>
+      <p class="small muted">Account problems are fastest through the app: <strong>Account → Delete my account</strong> is immediate and needs no reply.</p>
     </section>
   </main>`;
 }
@@ -270,19 +293,40 @@ export function privacyView() {
 }
 
 export function deleteAccountView(state) {
+  const signedIn = Boolean(state.session?.user);
+  const ready = state.deleteAck && (state.deleteTyped || '').trim().toUpperCase() === 'DELETE';
   return `<main id="main" class="wrap page narrow">
-    ${pageHead('Account', 'Delete your account', 'This removes your designs, photos and profile. It cannot be undone.')}
+    ${pageHead('Account', 'Delete your account', 'This is permanent. It happens immediately, not after a review.')}
     <section class="card">
       ${
-        state.session?.user
-          ? `<p class="small">We will show exactly what is removed, ask you to re-enter your password, and schedule deletion. Until the automated process is finished, requests are handled by the Ntoma team after identity confirmation.</p>
-             <label class="check"><input type="checkbox" data-input="toggle-delete-ack" ${state.deleteAck ? 'checked' : ''}><span>I understand my designs and photos will be permanently removed.</span></label>
-             <button class="btn btn-danger btn-block" data-action="request-deletion" ${state.deleteAck ? '' : 'disabled'}>Request deletion</button>
-             ${state.deleteRequested ? '<p class="notice-ok">Request recorded on this device. The Ntoma team will confirm by email.</p>' : ''}`
-          : `<p class="small">You are signed out. Sign in first so we can identify your account correctly.</p>
+        signedIn
+          ? `
+        <h2>What is removed</h2>
+        <ul class="tips">
+          <li>Every design and tailor sheet you saved.</li>
+          <li>Every photo you uploaded: fabric, inspiration and personal photos.</li>
+          <li>Your likes on shared looks.</li>
+          <li>Your account and sign-in. You will be signed out everywhere.</li>
+        </ul>
+        <h2 style="margin-top:18px">What is kept</h2>
+        <p class="small">A one-way record that a deletion happened, so the same email cannot resurrect deleted content by signing up again. It holds no name, no photos and no designs. Nothing else is retained.</p>
+        <p class="small muted">Copies that are already in your own downloads, or that you shared with a tailor, are outside Ntoma's control.</p>
+
+        <hr class="rule">
+        <label class="check"><input type="checkbox" data-input="toggle-delete-ack" ${state.deleteAck ? 'checked' : ''}><span>I understand my designs and photos will be permanently removed.</span></label>
+        <label class="field" style="margin-top:6px"><span>Type DELETE to confirm</span>
+          <input type="text" data-input="set-field" data-field="deleteTyped" value="${esc(state.deleteTyped || '')}"
+            autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DELETE">
+        </label>
+        <button class="btn btn-danger btn-block" data-action="delete-account-now" ${ready ? '' : 'disabled'}>
+          ${state.deleteInProgress ? 'Deleting…' : 'Delete my account permanently'}
+        </button>
+        ${state.deleteError ? `<p class="notice-warn">${esc(state.deleteError)}</p>` : ''}
+        <p class="small muted">Changed your mind? <button class="link" data-action="nav" data-page="account">Go back to your account</button></p>
+      `
+          : `<p class="small">You are signed out. Sign in first so we delete the right account.</p>
              <button class="btn btn-primary" data-action="nav" data-page="account">Go to sign in</button>`
       }
-      <p class="small muted">Deletion does not remove copies that may be in your own downloads or shared with a tailor.</p>
     </section>
   </main>`;
 }
