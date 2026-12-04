@@ -53,6 +53,8 @@ licence forbids that, and the copy says so outright.
 | **14 styles** | Kaba and slit, kaftan, evening gown, smock-inspired, two-piece and more, each with original SVG line art. |
 | **Tailor sheet** | A printable PDF with your fabric, the style, measurements and an honest note about what the preview can and cannot promise. |
 | **Account deletion** | Real, immediate, self-service. Not a request queue. |
+| **Quota and admission** | Atomic per-user and global daily limits enforced in Postgres, fail-closed. |
+| **Live catalogue** | Reads published rows from `ntoma_catalogue`, falls back to the bundled snapshot if the backend is unreachable. |
 
 <div align="center">
 <img src="docs/media/curved-nav.png" alt="Two drawings of the curved nav bar at its real rendered size, showing the concave notch and the sliding pill indicator behind the active icon." width="820">
@@ -169,7 +171,12 @@ This section exists because a README that only lists wins is not useful.
 - **No social login.** By choice, and it keeps Guideline 4.8 out of scope.
 - **No payments.** Nothing to license yet.
 - **Gateway deployment needs two secrets** (`CLOUDFLARE_API_TOKEN`,
-  `CLOUDFLARE_ACCOUNT_ID`) that only a repo owner can add.
+  `CLOUDFLARE_ACCOUNT_ID`) that only a repo owner can add, and the Worker needs
+  the `Workers AI` binding, which is declared in `wrangler.toml` but only takes
+  effect on deploy.
+- **No Cloudflare connector exists here**, so the Worker has not been deployed
+  from this session. The database side is live and tested; the Worker side is
+  tested locally against its own contract suites only.
 
 Deeper detail, including exactly what was proven and how:
 [`docs/APP-STORE-READINESS.md`](docs/APP-STORE-READINESS.md) ·

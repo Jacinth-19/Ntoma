@@ -98,9 +98,65 @@ Two bugs were found by testing rather than assuming:
    `alreadyDeleted` before deleting anything, so an orphaned object left by a
    failed first attempt survived forever. Cleanup now always runs.
 
-Applied to **production** (`rpvgbmbarzsbelhbzxni`) as well, with every optional
-table guarded by `to_regclass`/`to_regproc` because production has only
-`ntoma_designs`. Production had no rows touched by this migration.
+Applied to **production** (`rpvgbmbarzsbelhbzxni`) as well.
+
+### Production parity — the backend was far behind
+
+Auditing production against staging while doing this revealed the real problem:
+production had **2 tables and 1 function**, while staging had 10 tables and 12
+functions. Specifically missing from production were the entire quota system
+(`ntoma_ai_usage`, `ntoma_ai_user_usage`), `ntoma_gateway_reserve()` and the
+catalogue and likes tables.
+
+Consequence, before the fix: `admission.reserve()` calls
+`ntoma_gateway_reserve` and **fails closed** with `503 admission_unavailable`
+when it is missing. Every single preview request on production would have
+failed. The AI feature could not have worked at all, and the failure looked like
+a temporary backend hiccup rather than a missing schema.
+
+Migrations 001–004 were therefore applied to production (all additive — no
+`drop table`, no `truncate`, no column removal; verified by grepping the
+migrations first). Production now matches staging: 10 tables, 12 functions.
+
+Two further bugs were found by *checking the result* rather than the status code:
+
+1. **The tombstone guard never fired.** The function guarded the tombstone call
+   with `to_regproc('…ntoma_account_tombstone_add(uuid, text)')`, but
+   `to_regproc` takes a bare name and returns NULL for an overloaded function —
+   so the guard was always false and the anti-resurrection tombstone was never
+   written. It is `to_regprocedure(…)`, which parses the argument list.
+2. **The tombstone was written but inert.** `ntoma_account_deletion_pending()`
+   only blocks once `completed_at` is set, and nothing ever set it. The
+   tombstone existed and did nothing. The function now calls
+   `ntoma_account_tombstone_complete()` too.
+
+Verified on production afterwards:
+
+```
+delete 1 user + 1 design + 1 storage object  -> {"ok":true,"assetsRemoved":1,"designsRemoved":1}
+auth.users afterwards                        -> 0
+storage.objects afterwards                   -> 0
+tombstone written + completed                -> yes
+deletion_pending('RESURRECT@example.invalid')-> true   (case-insensitive)
+deletion_pending('someone@else.invalid')     -> false
+```
+
+Probe rows were deleted afterwards; production still holds only its 2 real
+users and 2 real designs.
+
+### Gateway configuration was also non-functional
+
+Two defects in `wrangler.toml`, either of which alone would stop previews:
+
+- **No `[ai]` binding.** `providers.js` throws `503 model_unavailable` without
+  `env.AI`, so both the image and vision routes were dead code.
+- **`SUPABASE_PUBLISHABLE_KEY` was never declared.** `config.js` requires it and
+  throws `misconfigured` before reaching any handler, so *every* request would
+  have failed.
+
+Both fixed, and `gateway/test/config.test.mjs` now asserts the committed
+`wrangler.toml` actually satisfies the config loader, that the AI binding
+exists, and that no real secret is committed as a plain var.
 
 **What is still missing for full compliance:** Apple also expects deletion to be
 initiable from a **web** page, not only in-app. That page does not exist yet.

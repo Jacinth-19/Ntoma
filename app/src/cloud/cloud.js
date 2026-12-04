@@ -197,6 +197,38 @@ export function createCloud(config = window.NTOMA_CONFIG || {}) {
   }
 
   // ----- designs ------------------------------------------------------------
+  /**
+   * Shared catalogue rows.
+   *
+   * core/catalogue.js already called this, but it was never defined, so
+   * `typeof cloud.listCatalogue === 'function'` was always false and the feed
+   * silently fell back to the bundled snapshot forever. The `ntoma_catalogue`
+   * table and its published-only RLS policy existed for nothing.
+   *
+   * RLS does the access control: anon may read published rows, authenticated
+   * may also see their own unpublished submissions. No filtering is repeated
+   * here, because a second client-side filter is not a security boundary.
+   */
+  async function listCatalogue() {
+    const rows = await request(
+      '/rest/v1/ntoma_catalogue?select=id,title,designer,place,description,occasion,garment_type,style_id,look,created_at&order=created_at.desc&limit=60'
+    );
+    return (rows || [])
+      .map((row) => ({
+        ...(row.look || {}),
+        id: row.id,
+        title: row.title || row.look?.title,
+        designer: row.designer || row.look?.designer,
+        place: row.place || row.look?.place,
+        description: row.description || row.look?.description,
+        occasions: row.occasion ? [row.occasion] : row.look?.occasions,
+        garmentTypes: row.garment_type ? [row.garment_type] : row.look?.garmentTypes,
+        styles: row.style_id ? [row.style_id] : row.look?.styles,
+        createdAt: row.created_at,
+      }))
+      .filter((look) => look && look.id);
+  }
+
   async function listDesigns() {
     const rows = await request('/rest/v1/ntoma_designs?select=id,design,assets,created_at&order=created_at.desc');
     return Promise.all(
@@ -353,6 +385,7 @@ export function createCloud(config = window.NTOMA_CONFIG || {}) {
     restore,
     accessToken,
     listDesigns,
+    listCatalogue,
     saveDesign,
     deleteDesign,
     setFavourite,

@@ -163,11 +163,21 @@ begin
   --     Production has only ntoma_designs: migrations 001-004 describe the
   --     staging build and have deliberately not been applied there. Referencing
   --     the tombstones function unconditionally would therefore make deletion
-  --     fail on production. `to_regproc` guards it so the function works on
-  --     both shapes of database, and the anti-resurrection guarantee applies
-  --     wherever the tombstones schema actually exists.
-  if v_email is not null and to_regproc('public.ntoma_account_tombstone_add(uuid, text)') is not null then
+  --     fail on production. The guard uses to_regprocedure WITH the argument
+  --     list, not to_regproc: to_regproc takes a bare name and returns NULL for
+  --     any overloaded function, so it silently skipped the tombstone every
+  --     time and the anti-resurrection guarantee never ran. In production this
+  --     was caught only because the tombstone row was checked for afterwards.
+  if v_email is not null
+     and to_regprocedure('public.ntoma_account_tombstone_add(uuid, text)') is not null then
     perform public.ntoma_account_tombstone_add(v_uid, v_email);
+    -- Mark it complete. ntoma_account_deletion_pending() only treats a row as
+    -- blocking once completed_at is set, so without this the tombstone existed
+    -- but did nothing: the email could sign up again and the anti-resurrection
+    -- guarantee silently did not apply.
+    if to_regprocedure('public.ntoma_account_tombstone_complete(uuid)') is not null then
+      perform public.ntoma_account_tombstone_complete(v_uid);
+    end if;
   end if;
 
   return jsonb_build_object(

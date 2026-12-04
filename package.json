@@ -12,10 +12,11 @@
     "test": "node --test tests/unit/*.test.mjs",
     "test:gateway": "node --test gateway/test/*.test.mjs",
     "test:dom": "node tests/dom/run.mjs",
-    "test:all": "npm run test && npm run test:gateway && npm run test:dom",
+    "test:all": "npm run audit && npm run test && npm run test:gateway && npm run test:dom",
     "serve": "node scripts/serve.mjs",
     "media": "node scripts/make-readme-media.mjs",
-    "icons": "node scripts/make-icon.mjs"
+    "icons": "node scripts/make-icon.mjs",
+    "audit": "node scripts/audit-wiring.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",

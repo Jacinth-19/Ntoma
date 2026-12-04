@@ -557,6 +557,81 @@ const session = {
   });
 }
 
+// ------------------------------------------------------- catalogue wiring
+{
+  const { createCloud } = await import('../../app/src/cloud/cloud.js');
+  const { loadCatalogue } = await import('../../app/src/core/catalogue.js');
+
+  await check('cloud exposes the catalogue method the loader calls', () => {
+    // core/catalogue.js branches on `typeof cloud.listCatalogue === 'function'`.
+    // When that method was missing the branch was silently dead and the feed
+    // could never use live rows — a bug with no error message anywhere.
+    const cloud = createCloud({ supabaseUrl: 'https://x.invalid', supabasePublishableKey: 'k', gatewayUrl: '' });
+    assert.equal(typeof cloud.listCatalogue, 'function', 'cloud.listCatalogue must exist');
+  });
+
+  await check('the loader falls back to the snapshot when live returns nothing', async () => {
+    const fetchImpl = async () => ({
+      ok: true,
+      json: async () => ({
+        looks: [
+          {
+            id: 'house-1',
+            title: 'House look',
+            image: { src: 'assets/looks/x.svg', alt: 'x' },
+            rights: { verified: true, licence: 'Ntoma original illustration' },
+          },
+        ],
+      }),
+    });
+    const cloud = { enabled: true, listCatalogue: async () => [] };
+    const result = await loadCatalogue({ cloud, fetchImpl, staticUrl: '/catalogue.json' });
+    assert.equal(result.source, 'static', 'empty live table falls back');
+    assert.equal(result.looks.length, 1);
+  });
+
+  await check('a live row is used when it is renderable', async () => {
+    const cloud = {
+      enabled: true,
+      listCatalogue: async () => [
+        {
+          id: 'live-1',
+          title: 'Live look',
+          image: { src: 'assets/looks/y.svg', alt: 'y' },
+          rights: { verified: true },
+        },
+      ],
+    };
+    const result = await loadCatalogue({ cloud, fetchImpl: async () => ({ ok: false }), staticUrl: '/x' });
+    assert.equal(result.source, 'live');
+  });
+
+  await check('a live row without verified rights is dropped, not shown', async () => {
+    const cloud = {
+      enabled: true,
+      listCatalogue: async () => [
+        { id: 'bad', title: 'No rights', image: { src: 'a.svg' }, rights: { verified: false } },
+        { id: 'good', title: 'Fine', image: { src: 'b.svg' }, rights: { verified: true } },
+      ],
+    };
+    const result = await loadCatalogue({ cloud, fetchImpl: async () => ({ ok: false }), staticUrl: '/x' });
+    assert.equal(result.source, 'live');
+    assert.equal(result.looks.length, 1);
+    assert.equal(result.looks[0].id, 'good');
+  });
+
+  await check('an unreachable backend still renders something honest', async () => {
+    const result = await loadCatalogue({
+      cloud: { enabled: true, listCatalogue: async () => { throw new Error('down'); } },
+      fetchImpl: async () => { throw new Error('offline'); },
+      staticUrl: '/x',
+    });
+    assert.equal(result.source, 'none');
+    assert.ok(result.blocked, 'says why it is empty');
+    assert.deepEqual(result.looks, []);
+  });
+}
+
 // ------------------------------------------------------------ icon geometry
 {
   const { readFileSync } = await import('node:fs');

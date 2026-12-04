@@ -317,10 +317,6 @@ const actions = {
     const list = clearNotifications();
     setState({ notifications: list, unreadCount: 0 });
   },
-  'notif-pref'(ds, event, target) {
-    const prefs = setNotificationPref(ds.kind, target.checked);
-    setState({ notifPrefs: prefs });
-  },
   'saved-tab'(ds) {
     setState({ savedTab: ds.tab });
   },

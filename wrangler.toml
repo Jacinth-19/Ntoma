@@ -18,6 +18,12 @@ compatibility_flags = ["nodejs_compat"]
 # which keeps the blast radius of a Worker bug to a single request.
 workers_dev = true
 
+# Workers AI binding. providers.js reads env.AI and fails with 503
+# model_unavailable if it is absent, so without this block the image and vision
+# routes are non-functional even though the code is correct.
+[ai]
+binding = "AI"
+
 [observability]
 enabled = true
 head_sampling_rate = 1
@@ -28,6 +34,11 @@ limits = { cpu_ms = 200 }
 
 [vars]
 SUPABASE_URL = "https://rpvgbmbarzsbelhbzxni.supabase.co"
+# Public, RLS-bound key. config.js requires it and throws `misconfigured` on
+# every request if it is absent, so the gateway could not serve anything without
+# it. It is safe to commit: it is the same key the browser already ships in
+# app/public/config.js, and RLS is what restricts it.
+SUPABASE_PUBLISHABLE_KEY = "sb_publishable_OKo8J-ZsmDuWxlpFEdXI2w_ZjihdwxW"
 DAILY_USER_LIMIT = "8"
 DAILY_GLOBAL_LIMIT = "150"
 MAX_CONCURRENT_PER_USER = "1"
@@ -43,6 +54,7 @@ workers_dev = true
 
 [env.production.vars]
 SUPABASE_URL = "https://rpvgbmbarzsbelhbzxni.supabase.co"
+SUPABASE_PUBLISHABLE_KEY = "sb_publishable_OKo8J-ZsmDuWxlpFEdXI2w_ZjihdwxW"
 DAILY_USER_LIMIT = "8"
 DAILY_GLOBAL_LIMIT = "150"
 MAX_CONCURRENT_PER_USER = "1"
