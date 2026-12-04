@@ -41,6 +41,9 @@ jobs:
             exit 1
           fi
 
+      - name: Wiring audit
+        run: npm run audit
+
       - name: Unit tests
         run: npm run test
 
@@ -50,14 +53,30 @@ jobs:
       - name: DOM tests
         run: npm run test:dom
 
+      - name: Journey test
+        run: npm run test:journey
+
       - name: Verify no secrets are committed
         run: |
           set -e
           # Patterns that must never appear in tracked files.
+          #
+          # Excluded on purpose:
+          #   .github/  — this file contains the patterns themselves, so a naive
+          #               scan matches its own regex and fails on every run
+          #               regardless of the content. That is a check that can
+          #               never pass, which is worse than no check.
+          #   *.md      — documentation discusses the patterns by name.
+          #   tests/    — the config test asserts on these prefixes.
+          #   package-lock.json — third-party integrity hashes.
+          #
+          # What is still covered is everything that actually ships: app/,
+          # gateway/, supabase/, scripts/, catalogue/ and dist/.
           ! git grep -nE '(sb_secret_|service_role_key\s*[:=]\s*["'"'"'][A-Za-z0-9_-]{20,}|-----BEGIN (RSA |EC )?PRIVATE KEY-----)' \
-            -- . ':!*.md' ':!package-lock.json'
-          ! git grep -nE 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.[A-Za-z0-9_-]{20,}' -- . ':!*.md'
-          echo 'no secret patterns found'
+            -- . ':!*.md' ':!package-lock.json' ':!.github/' ':!tests/' ':!gateway/test/'
+          ! git grep -nE 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.[A-Za-z0-9_-]{20,}' \
+            -- . ':!*.md' ':!package-lock.json' ':!.github/' ':!tests/' ':!gateway/test/'
+          echo 'no secret patterns found in shipped files'
 
       - name: Syntax check every source module
         run: |

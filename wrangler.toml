@@ -42,11 +42,19 @@ SUPABASE_PUBLISHABLE_KEY = "sb_publishable_OKo8J-ZsmDuWxlpFEdXI2w_ZjihdwxW"
 DAILY_USER_LIMIT = "8"
 DAILY_GLOBAL_LIMIT = "150"
 MAX_CONCURRENT_PER_USER = "1"
-# Set ALLOWED_ORIGINS as a plain var at deploy time — it differs per environment:
-#   staging: https://staging.<your-domain>, http://localhost:8099
-#   prod:    https://crimson-hat-78eb.jaydenlaryea19.workers.dev
-# It is deliberately NOT committed so a copied config cannot accidentally widen
-# the origin allowlist.
+# ALLOWED_ORIGINS is the browser origin allowlist. worker.js rejects any request
+# carrying an Origin header that is not listed (403 cors), so this MUST include
+# wherever the app is hosted or every preview fails in the browser — with a
+# confusing "Origin not allowed" that looks like an auth bug.
+#
+# Set it as a plain var at deploy time; it differs per environment:
+#   local:   http://localhost:8099
+#   Pages:   https://<project>.pages.dev   (and any custom domain)
+# Deliberately not committed, so a copied config cannot silently widen it.
+#
+# The worker's browser-facing origin also matters for Cloudflare Pages preview
+# URLs, which are unique per deployment. Either add the stable production domain
+# or list the preview pattern you actually use.
 
 [env.production]
 name = "ntoma-gateway"
