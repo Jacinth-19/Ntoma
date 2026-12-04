@@ -1,0 +1,279 @@
+{
+  "generatedAt": "2026-12-04T19:47:04.358Z",
+  "note": "Only looks with a completed rights review are listed. A \"verified-exact\" print match additionally requires a recorded cloth edition.",
+  "blocked": null,
+  "looks": [
+    {
+      "id": "house-kaba-red",
+      "title": "House kaba in red wax-inspired print",
+      "designer": "Ntoma house",
+      "place": "Accra, Ghana",
+      "description": "An illustrated Ntoma house look. Shown so the feed demonstrates the product without using anyone else's photography. It is an illustration, not a photograph of a real garment.",
+      "occasions": [
+        "Traditional",
+        "Church"
+      ],
+      "garmentTypes": [
+        "Two-piece"
+      ],
+      "styles": [
+        "kaba-slit"
+      ],
+      "fabricFamilies": [
+        "wax-print-inspired"
+      ],
+      "image": {
+        "src": "assets/looks/house-kaba-red.svg",
+        "alt": "Illustration of a kaba blouse and slit skirt in a red circular print"
+      },
+      "rights": {
+        "verified": true,
+        "licence": "Ntoma original illustration — © Ntoma, all rights reserved by the operator",
+        "credit": "Ntoma house illustration (generated in-repo)",
+        "source": "https://github.com/Jacinth-19/Ntoma/blob/main/catalogue/source/generate-fixtures.mjs",
+        "verifiedAt": "2026-12-04",
+        "printLevel": false
+      },
+      "match": "designer-submitted",
+      "editionKey": null
+    },
+    {
+      "id": "house-gown-gold",
+      "title": "House evening gown in gold bands",
+      "designer": "Ntoma house",
+      "place": "Accra, Ghana",
+      "description": "An illustrated Ntoma house look. Shown so the feed demonstrates the product without using anyone else's photography. It is an illustration, not a photograph of a real garment.",
+      "occasions": [
+        "Bridal",
+        "Occasion"
+      ],
+      "garmentTypes": [
+        "Dress"
+      ],
+      "styles": [
+        "evening-gown"
+      ],
+      "fabricFamilies": [
+        "woven-inspired"
+      ],
+      "image": {
+        "src": "assets/looks/house-gown-gold.svg",
+        "alt": "Illustration of a floor-length gown in gold woven bands"
+      },
+      "rights": {
+        "verified": true,
+        "licence": "Ntoma original illustration — © Ntoma, all rights reserved by the operator",
+        "credit": "Ntoma house illustration (generated in-repo)",
+        "source": "https://github.com/Jacinth-19/Ntoma/blob/main/catalogue/source/generate-fixtures.mjs",
+        "verifiedAt": "2026-12-04",
+        "printLevel": false
+      },
+      "match": "designer-submitted",
+      "editionKey": null
+    },
+    {
+      "id": "house-dress-indigo",
+      "title": "House straight dress in indigo weave",
+      "designer": "Ntoma house",
+      "place": "Accra, Ghana",
+      "description": "An illustrated Ntoma house look. Shown so the feed demonstrates the product without using anyone else's photography. It is an illustration, not a photograph of a real garment.",
+      "occasions": [
+        "Work",
+        "Everyday"
+      ],
+      "garmentTypes": [
+        "Dress"
+      ],
+      "styles": [
+        "straight-dress"
+      ],
+      "fabricFamilies": [
+        "woven-inspired"
+      ],
+      "image": {
+        "src": "assets/looks/house-dress-indigo.svg",
+        "alt": "Illustration of a straight dress in an indigo diamond weave"
+      },
+      "rights": {
+        "verified": true,
+        "licence": "Ntoma original illustration — © Ntoma, all rights reserved by the operator",
+        "credit": "Ntoma house illustration (generated in-repo)",
+        "source": "https://github.com/Jacinth-19/Ntoma/blob/main/catalogue/source/generate-fixtures.mjs",
+        "verifiedAt": "2026-12-04",
+        "printLevel": false
+      },
+      "match": "designer-submitted",
+      "editionKey": null
+    },
+    {
+      "id": "house-set-sage",
+      "title": "House two-piece in sage lace",
+      "designer": "Ntoma house",
+      "place": "Accra, Ghana",
+      "description": "An illustrated Ntoma house look. Shown so the feed demonstrates the product without using anyone else's photography. It is an illustration, not a photograph of a real garment.",
+      "occasions": [
+        "Church",
+        "Occasion"
+      ],
+      "garmentTypes": [
+        "Two-piece"
+      ],
+      "styles": [
+        "two-piece"
+      ],
+      "fabricFamilies": [
+        "lace-inspired"
+      ],
+      "image": {
+        "src": "assets/looks/house-set-sage.svg",
+        "alt": "Illustration of a two-piece set in sage leaf lace"
+      },
+      "rights": {
+        "verified": true,
+        "licence": "Ntoma original illustration — © Ntoma, all rights reserved by the operator",
+        "credit": "Ntoma house illustration (generated in-repo)",
+        "source": "https://github.com/Jacinth-19/Ntoma/blob/main/catalogue/source/generate-fixtures.mjs",
+        "verifiedAt": "2026-12-04",
+        "printLevel": false
+      },
+      "match": "designer-submitted",
+      "editionKey": null
+    },
+    {
+      "id": "house-flare-clay",
+      "title": "House flared dress in plain clay",
+      "designer": "Ntoma house",
+      "place": "Accra, Ghana",
+      "description": "An illustrated Ntoma house look. Shown so the feed demonstrates the product without using anyone else's photography. It is an illustration, not a photograph of a real garment.",
+      "occasions": [
+        "Everyday",
+        "Church"
+      ],
+      "garmentTypes": [
+        "Dress"
+      ],
+      "styles": [
+        "flared-dress"
+      ],
+      "fabricFamilies": [
+        "plain"
+      ],
+      "image": {
+        "src": "assets/looks/house-flare-clay.svg",
+        "alt": "Illustration of a flared dress in a plain clay tone"
+      },
+      "rights": {
+        "verified": true,
+        "licence": "Ntoma original illustration — © Ntoma, all rights reserved by the operator",
+        "credit": "Ntoma house illustration (generated in-repo)",
+        "source": "https://github.com/Jacinth-19/Ntoma/blob/main/catalogue/source/generate-fixtures.mjs",
+        "verifiedAt": "2026-12-04",
+        "printLevel": false
+      },
+      "match": "designer-submitted",
+      "editionKey": null
+    },
+    {
+      "id": "house-kaba-green",
+      "title": "House kaba in green print",
+      "designer": "Ntoma house",
+      "place": "Accra, Ghana",
+      "description": "An illustrated Ntoma house look. Shown so the feed demonstrates the product without using anyone else's photography. It is an illustration, not a photograph of a real garment.",
+      "occasions": [
+        "Traditional",
+        "Occasion"
+      ],
+      "garmentTypes": [
+        "Two-piece"
+      ],
+      "styles": [
+        "kaba-slit"
+      ],
+      "fabricFamilies": [
+        "print-inspired"
+      ],
+      "image": {
+        "src": "assets/looks/house-kaba-green.svg",
+        "alt": "Illustration of a kaba and slit in a green circular print"
+      },
+      "rights": {
+        "verified": true,
+        "licence": "Ntoma original illustration — © Ntoma, all rights reserved by the operator",
+        "credit": "Ntoma house illustration (generated in-repo)",
+        "source": "https://github.com/Jacinth-19/Ntoma/blob/main/catalogue/source/generate-fixtures.mjs",
+        "verifiedAt": "2026-12-04",
+        "printLevel": false
+      },
+      "match": "designer-submitted",
+      "editionKey": null
+    },
+    {
+      "id": "house-dress-gold",
+      "title": "House A-line gown in gold stripes",
+      "designer": "Ntoma house",
+      "place": "Accra, Ghana",
+      "description": "An illustrated Ntoma house look. Shown so the feed demonstrates the product without using anyone else's photography. It is an illustration, not a photograph of a real garment.",
+      "occasions": [
+        "Bridal",
+        "Occasion"
+      ],
+      "garmentTypes": [
+        "Dress"
+      ],
+      "styles": [
+        "a-line-gown"
+      ],
+      "fabricFamilies": [
+        "stripe-inspired"
+      ],
+      "image": {
+        "src": "assets/looks/house-dress-gold.svg",
+        "alt": "Illustration of an A-line gown in gold stripes"
+      },
+      "rights": {
+        "verified": true,
+        "licence": "Ntoma original illustration — © Ntoma, all rights reserved by the operator",
+        "credit": "Ntoma house illustration (generated in-repo)",
+        "source": "https://github.com/Jacinth-19/Ntoma/blob/main/catalogue/source/generate-fixtures.mjs",
+        "verifiedAt": "2026-12-04",
+        "printLevel": false
+      },
+      "match": "designer-submitted",
+      "editionKey": null
+    },
+    {
+      "id": "house-set-rose",
+      "title": "House matching set in rose dots",
+      "designer": "Ntoma house",
+      "place": "Accra, Ghana",
+      "description": "An illustrated Ntoma house look. Shown so the feed demonstrates the product without using anyone else's photography. It is an illustration, not a photograph of a real garment.",
+      "occasions": [
+        "Everyday",
+        "Work"
+      ],
+      "garmentTypes": [
+        "Two-piece"
+      ],
+      "styles": [
+        "matching-set"
+      ],
+      "fabricFamilies": [
+        "polka-print-inspired"
+      ],
+      "image": {
+        "src": "assets/looks/house-set-rose.svg",
+        "alt": "Illustration of a matching set in a rose dotted print"
+      },
+      "rights": {
+        "verified": true,
+        "licence": "Ntoma original illustration — © Ntoma, all rights reserved by the operator",
+        "credit": "Ntoma house illustration (generated in-repo)",
+        "source": "https://github.com/Jacinth-19/Ntoma/blob/main/catalogue/source/generate-fixtures.mjs",
+        "verifiedAt": "2026-12-04",
+        "printLevel": false
+      },
+      "match": "designer-submitted",
+      "editionKey": null
+    }
+  ]
+}

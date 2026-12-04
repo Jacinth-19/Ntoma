@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 500" width="300" height="500" role="img" aria-label="Illustration of Akua, a fictional Ntoma model">
+  <defs>
+    <linearGradient id="bg-akua" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8f2e8"/><stop offset="0.6" stop-color="#efe3d1"/><stop offset="1" stop-color="#dfcdb5"/>
+    </linearGradient>
+    <linearGradient id="dress-akua" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a4a6a"/><stop offset="1" stop-color="#41415d"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="500" fill="url(#bg-akua)"/>
+  <circle cx="252" cy="76" r="58" fill="#ffffff" opacity="0.28"/>
+  <ellipse cx="150" cy="486" rx="92" ry="11" fill="#000" opacity="0.08"/>
+  <!-- legs and feet, visible below the hem so the figure reads as full-body -->
+  <path d="M128 346 L132 458 L146 458 L147 346Z" fill="#9b6a47"/>
+  <path d="M153 346 L154 458 L168 458 L172 346Z" fill="#9b6a47"/>
+  <ellipse cx="135" cy="461" rx="15" ry="7" fill="#2f2620"/>
+  <ellipse cx="165" cy="461" rx="15" ry="7" fill="#2f2620"/>
+  <!-- neck + head -->
+  <path d="M140 108 h20 v26 q-10 8 -20 0 z" fill="#986846"/>
+  
+  <ellipse cx="150" cy="84" rx="30" ry="35" fill="#a5714c"/>
+  <ellipse cx="138" cy="92" rx="9" ry="6" fill="#ac7c5a" opacity="0.5"/>
+  <path d="M150 44 Q114 48 110 82 Q108 98 114 110 Q118 74 150 66 Q182 74 186 110 Q192 98 190 82 Q186 48 150 44Z" fill="#2a1b12"/>
+        <path d="M120 96 L114 168 M132 100 L128 174 M168 100 L172 174 M180 96 L186 168" stroke="#2a1b12" stroke-width="5" stroke-linecap="round"/>
+  <!-- gentle, neutral facial features; deliberately not photoreal -->
+  <ellipse cx="139" cy="83" rx="2.6" ry="3.2" fill="#241609"/><ellipse cx="161" cy="83" rx="2.6" ry="3.2" fill="#241609"/>
+  <path d="M131 74 Q137 70 143 73" stroke="#241609" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M157 73 Q163 70 169 74" stroke="#241609" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M146 97 Q150 101 154 97" stroke="#6b4931" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- arms behind the dress -->
+  <path d="M108 164 Q74 208 78 258 L91 260 Q90 210 122 174Z" fill="#9b6a47"/>
+  <path d="M192 164 Q226 208 222 258 L209 260 Q210 210 178 174Z" fill="#9b6a47"/>
+  <circle cx="84" cy="266" r="9" fill="#a5714c"/>
+  <circle cx="216" cy="266" r="9" fill="#a5714c"/>
+  <!-- dress: shoulders, fitted waist, curving hem -->
+  <path d="M150 142
+    Q104 148 102 168
+    L122 232
+    Q114 272 110 354
+    Q150 374 190 354
+    Q186 272 178 232
+    L198 168
+    Q196 148 150 142Z" fill="url(#dress-akua)"/>
+  <!-- short sleeves over the arms -->
+  <path d="M106 148 Q90 162 94 188 L118 192 Q112 162 118 152Z" fill="#555573"/>
+  <path d="M194 148 Q210 162 206 188 L182 192 Q188 162 182 152Z" fill="#555573"/>
+  <!-- cloth folds and a waist tie: keeps the illustration from looking flat -->
+  <path d="M124 238 Q150 248 176 238" stroke="#00000022" stroke-width="3" fill="none"/>
+  <rect x="120" y="226" width="60" height="9" rx="4.5" fill="#00000018"/>
+  <path d="M124 262 Q132 336 120 362" stroke="#ffffff26" stroke-width="3" fill="none"/>
+  <path d="M172 258 Q166 332 176 358" stroke="#00000018" stroke-width="3" fill="none"/>
+</svg>

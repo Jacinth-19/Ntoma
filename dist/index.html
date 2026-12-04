@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!--
+    Defence in depth. The deployed host must also send this as a header; a meta
+    tag alone can be stripped by an attacker who controls HTML, so both are set.
+    • script-src 'self' only: the app has no inline handlers and no CDN scripts.
+    • img-src allows data: (in-browser resized photos) and blob: (local previews)
+      plus the two hosts the product actually talks to.
+    • connect-src is limited to Supabase and the gateway.
+    • frame-ancestors 'none' prevents the app being framed for clickjacking.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co https://ntoma-gateway.jaydenlaryea19.workers.dev; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+  <meta name="theme-color" content="#fdfaf4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17110c" media="(prefers-color-scheme: dark)">
+  <title>Ntoma — your fabric, your story</title>
+  <meta name="description" content="Ntoma puts your own fabric on Ghana-inspired styles, on a fictional model or your own photo, so you can see the idea before you cut.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="app.css?v=bc075cac8f">
+</head>
+<body>
+  <div id="app"><div class="boot" role="status" aria-live="polite">Loading Ntoma…</div></div>
+  <noscript>
+    <p style="padding:24px;font-family:system-ui,sans-serif">
+      Ntoma needs JavaScript to build your design. Please enable it, or open Ntoma in a browser that supports it.
+    </p>
+  </noscript>
+  <script src="config.js"></script>
+  <script type="module" src="app.js?v=bc075cac8f"></script>
+</body>
+</html>

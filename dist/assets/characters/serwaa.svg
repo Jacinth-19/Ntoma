@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 500" width="300" height="500" role="img" aria-label="Illustration of Serwaa, a fictional Ntoma model">
+  <defs>
+    <linearGradient id="bg-serwaa" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8f2e8"/><stop offset="0.6" stop-color="#efe3d1"/><stop offset="1" stop-color="#dfcdb5"/>
+    </linearGradient>
+    <linearGradient id="dress-serwaa" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#556b4f"/><stop offset="1" stop-color="#4b5e46"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="500" fill="url(#bg-serwaa)"/>
+  <circle cx="252" cy="76" r="58" fill="#ffffff" opacity="0.28"/>
+  <ellipse cx="150" cy="486" rx="92" ry="11" fill="#000" opacity="0.08"/>
+  <!-- legs and feet, visible below the hem so the figure reads as full-body -->
+  <path d="M128 346 L132 458 L146 458 L147 346Z" fill="#916040"/>
+  <path d="M153 346 L154 458 L168 458 L172 346Z" fill="#916040"/>
+  <ellipse cx="135" cy="461" rx="15" ry="7" fill="#2f2620"/>
+  <ellipse cx="165" cy="461" rx="15" ry="7" fill="#2f2620"/>
+  <!-- neck + head -->
+  <path d="M140 108 h20 v26 q-10 8 -20 0 z" fill="#8e5e3f"/>
+  
+  <ellipse cx="150" cy="84" rx="30" ry="35" fill="#9a6644"/>
+  <ellipse cx="138" cy="92" rx="9" ry="6" fill="#a27253" opacity="0.5"/>
+  <circle cx="150" cy="42" r="18" fill="#26180f"/><path d="M150 46 Q114 50 110 84 Q108 100 116 110 Q118 74 150 66 Q182 74 184 110 Q192 100 190 84 Q186 50 150 46Z" fill="#26180f"/>
+  <!-- gentle, neutral facial features; deliberately not photoreal -->
+  <ellipse cx="139" cy="83" rx="2.6" ry="3.2" fill="#241609"/><ellipse cx="161" cy="83" rx="2.6" ry="3.2" fill="#241609"/>
+  <path d="M131 74 Q137 70 143 73" stroke="#241609" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M157 73 Q163 70 169 74" stroke="#241609" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M146 97 Q150 101 154 97" stroke="#64422c" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- arms behind the dress -->
+  <path d="M111 164 Q77 208 81 258 L94 260 Q93 210 125 174Z" fill="#916040"/>
+  <path d="M189 164 Q223 208 219 258 L206 260 Q207 210 175 174Z" fill="#916040"/>
+  <circle cx="87" cy="266" r="9" fill="#9a6644"/>
+  <circle cx="213" cy="266" r="9" fill="#9a6644"/>
+  <!-- dress: shoulders, fitted waist, curving hem -->
+  <path d="M150 142
+    Q107 148 105 168
+    L121 232
+    Q111 272 107 354
+    Q150 374 193 354
+    Q189 272 179 232
+    L195 168
+    Q193 148 150 142Z" fill="url(#dress-serwaa)"/>
+  <!-- short sleeves over the arms -->
+  <path d="M109 148 Q93 162 97 188 L121 192 Q115 162 121 152Z" fill="#5f745a"/>
+  <path d="M191 148 Q207 162 203 188 L179 192 Q185 162 179 152Z" fill="#5f745a"/>
+  <!-- cloth folds and a waist tie: keeps the illustration from looking flat -->
+  <path d="M123 238 Q150 248 177 238" stroke="#00000022" stroke-width="3" fill="none"/>
+  <rect x="119" y="226" width="62" height="9" rx="4.5" fill="#00000018"/>
+  <path d="M124 262 Q132 336 120 362" stroke="#ffffff26" stroke-width="3" fill="none"/>
+  <path d="M172 258 Q166 332 176 358" stroke="#00000018" stroke-width="3" fill="none"/>
+</svg>
