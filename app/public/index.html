@@ -23,8 +23,18 @@
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="app.css">
+  <!--SPLASH_CSS-->
 </head>
 <body>
+  <!--
+    Splash is static markup so it paints on the first frame, before the app
+    bundle is parsed. app.js removes it once the first screen is ready.
+  -->
+  <div id="splash" role="status" aria-live="polite" aria-label="Ntoma is starting">
+    <img class="splash-mark" src="icons/icon-512.png" alt="" width="104" height="104" fetchpriority="high" decoding="sync">
+    <span class="splash-name">Ntoma</span>
+    <span class="splash-tag">Your cloth, your story</span>
+  </div>
   <div id="app"><div class="boot" role="status" aria-live="polite">Loading Ntoma…</div></div>
   <noscript>
     <p style="padding:24px;font-family:system-ui,sans-serif">

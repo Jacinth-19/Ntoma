@@ -8,6 +8,7 @@ import { imageTag } from './dom.js';
 
 export function appHeader(state) {
   const signedIn = Boolean(state.session?.user);
+  const unread = Number(state.unreadCount || 0);
   return `
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="topbar">
@@ -20,31 +21,19 @@ export function appHeader(state) {
       </button>
       <button class="btn btn-primary nav-cta" data-action="start-design">Start a design</button>
     </nav>
+    <button class="icon-btn bell-btn" data-action="notif-open-panel" aria-label="${
+      unread ? `${unread} unread notification${unread === 1 ? '' : 's'}` : 'Notifications'
+    }">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M6.5 10a5.5 5.5 0 0 1 11 0c0 4 1.4 5.4 1.9 6H4.6c.5-.6 1.9-2 1.9-6Z"/>
+        <path d="M10 19.2a2.2 2.2 0 0 0 4 0"/>
+      </svg>
+      ${unread ? '<span class="unread-dot" aria-hidden="true"></span>' : ''}
+    </button>
   </header>`;
 }
 
-export function bottomNav(state) {
-  const items = [
-    ['home', 'Home', 'home'],
-    ['discover', 'Discover', 'grid'],
-    ['create', 'Create', 'spark'],
-    ['saved', 'Saved', 'heart'],
-    ['account', 'You', 'person'],
-  ];
-  return `
-  <nav class="bottomnav" aria-label="Primary">
-    ${items
-      .map(
-        ([page, label, icon]) => `
-      <button class="tab ${state.page === page || (page === 'create' && ['style', 'fabric', 'character', 'create'].includes(state.page)) ? 'active' : ''}"
-        data-action="nav" data-page="${page}" aria-current="${state.page === page ? 'page' : 'false'}">
-        <span class="tab-icon" aria-hidden="true">${icons[icon]}</span>
-        <span class="tab-label">${label}</span>
-      </button>`
-      )
-      .join('')}
-  </nav>`;
-}
 
 const icons = {
   home: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',

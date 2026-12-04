@@ -113,9 +113,53 @@ export function accountView(state) {
       </div>
       <aside>
         ${user ? accountTools() : guestTools()}
+        ${settingsCard(state)}
       </aside>
     </div>
   </main>`;
+}
+
+/**
+ * Settings. Kept to what actually exists: notification choices, motion, and
+ * data. No fake toggles for features that are not built, and no dark patterns
+ * that make turning something off hard.
+ */
+function settingsCard(state) {
+  const prefs = state.notifPrefs || {};
+  const row = (kind, label, hint) => `<div class="setting-row">
+      <div>
+        <div class="setting-label">${esc(label)}</div>
+        <div class="setting-hint">${esc(hint)}</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" data-input="notif-pref" data-kind="${esc(kind)}" ${prefs[kind] !== false ? 'checked' : ''}
+          aria-label="${esc(label)}">
+        <span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true"></span>
+      </label>
+    </div>`;
+  return `<section class="card" style="margin-top:14px">
+    <h2>Settings</h2>
+    <p class="sub">Notifications are in-app only. Nothing is pushed to your phone and nothing leaves this device.</p>
+    <div class="settings-group">
+      <div class="settings-head">When you finish something</div>
+      ${row('preview-ready', 'A preview is ready', 'Only when you asked for one and it finished.')}
+      ${row('sheet-ready', 'A tailor sheet is made', 'When a sheet has been built and is ready to share.')}
+    </div>
+    <div class="settings-group">
+      <div class="settings-head">Quiet by default</div>
+      ${row('design-saved', 'Design saved', 'A record each time you save to your account.')}
+      ${row('design-saved-local', 'Saved on this device', 'When a design is kept only in this browser.')}
+      ${row('fabric-analysed', 'Fabric read', 'When colours and pattern type have been filled in.')}
+      ${row('sync-complete', 'Synced', 'When local designs finish moving to your account.')}
+      ${row('sign-in', 'Signed in', 'A record when a session starts on this device.')}
+    </div>
+    <div class="settings-group">
+      <div class="settings-head">Things you should know</div>
+      ${row('offline', 'Offline', 'When the connection drops, so you know why AI buttons pause.')}
+      ${row('quota-paused', 'Daily previews used up', 'When the free previews reset tomorrow.')}
+    </div>
+    <p class="small muted">Ntoma never sends marketing or "we miss you" messages. There is no newsletter here.</p>
+  </section>`;
 }
 
 function signedInCard(user) {

@@ -54,3 +54,8 @@ android/local.properties
 # Python tooling used only for local PDF verification
 __pycache__/
 .venv/
+
+# Raw downloaded photo masters. The optimised, credited derivatives that the app
+# actually ships live in app/public/photos/ and are committed; these 2.4 MB of
+# full-size originals are only needed when re-running scripts/build-photos.mjs.
+image-search/

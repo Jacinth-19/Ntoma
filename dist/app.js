@@ -1,28 +1,28 @@
-var ye=new Set,c={page:"home",history:[],session:null,profile:null,cloudStatus:"signed-out",cloudError:"",catalogue:[],catalogueStatus:"idle",catalogueError:"",catalogueSource:"static",feedFilter:{occasion:"All",garment:"All",q:""},likeBusy:new Set,design:null,designs:[],designsStatus:"idle",saveInProgress:!1,match:null,toast:null,busy:null,sheet:null};function l(e){let t=!1;for(let[a,s]of Object.entries(e))c[a]!==s&&(c[a]=s,t=!0);t&&ve()}function Pe(e){return ye.add(e),()=>ye.delete(e)}var be=!1;function ve(){be||(be=!0,queueMicrotask(()=>{be=!1;for(let e of ye)try{e(c)}catch(t){console.error("render subscriber failed",t)}}))}var _e=null;function v(e,t="info",a=4200){c.toast={message:String(e),tone:t,id:Date.now()},ve(),clearTimeout(_e),_e=setTimeout(()=>{c.toast=null,ve()},a)}var ua={"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"};function o(e){return String(e??"").replace(/[&<>"']/g,t=>ua[t])}function De(e){let t=String(e||"");return/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(t)||/^blob:/.test(t)||/^https:\/\//.test(t)?t:""}var Fe={kaba:"M65 30 L48 38 L38 63 L52 68 L57 54 L57 92 L93 92 L93 54 L98 68 L112 63 L102 38 L85 30 Q75 42 65 30 M60 96 L90 96 L98 165 L52 165 Z",dress:"M65 30 L48 38 L38 63 L52 68 L57 54 L55 165 L95 165 L93 54 L98 68 L112 63 L102 38 L85 30 Q75 42 65 30 Z",flare:"M65 30 L48 38 L38 63 L52 68 L57 54 L58 90 L37 165 L113 165 L92 90 L93 54 L98 68 L112 63 L102 38 L85 30 Q75 42 65 30 Z",shirt:"M65 30 L48 38 L38 63 L52 68 L57 54 L57 112 L93 112 L93 54 L98 68 L112 63 L102 38 L85 30 Q75 42 65 30 Z",pants:"M56 31 L94 31 L100 165 L80 165 L75 76 L70 165 L50 165 Z",set:"M65 25 L48 33 L38 58 L52 63 L57 49 L57 75 L93 75 L93 49 L98 63 L112 58 L102 33 L85 25 Q75 37 65 25 M56 82 L94 82 L100 165 L80 165 L75 110 L70 165 L50 165 Z",kaftan:"M65 28 L46 36 L34 62 L49 68 L56 52 L52 165 L98 165 L94 52 L101 68 L116 62 L104 36 L85 28 Q75 40 65 28 Z"},Re={clay:["#ead7c0","#a66d46","#f4d8a4"],sage:["#e3e9dc","#5f7351","#efe4c8"],sand:["#eadfcb","#9b7b4a","#f6e8c8"],indigo:["#dde4e6","#26415a","#e9c98f"],kenteGold:["#efe3c4","#b8860b","#1f5c3a"],slate:["#deded0","#4b5b52","#e8d7a8"]},Y=[{id:"kaba-slit",name:"Kaba and slit",blurb:"A timeless Ghanaian classic: fitted blouse with a long wrap skirt.",shape:"kaba",accent:"clay",tags:["Traditional","Bridal","Church","Occasion"],search:"kaba slit blouse skirt ankara traditional"},{id:"straight-dress",name:"Straight dress",blurb:"Simple and elegant, easy to dress up or down.",shape:"dress",accent:"sage",tags:["Everyday","Church","Work"],search:"straight shift sheath office"},{id:"flared-dress",name:"Flared dress",blurb:"A little extra movement in the skirt.",shape:"flare",accent:"sand",tags:["Everyday","Church","Occasion"],search:"flare a line swing"},{id:"classic-shirt",name:"Classic shirt",blurb:"A versatile favourite in your own fabric.",shape:"shirt",accent:"slate",tags:["Work","Everyday"],search:"shirt blouse top button up"},{id:"tailored-trousers",name:"Tailored trousers",blurb:"A polished everyday look.",shape:"pants",accent:"indigo",tags:["Work","Everyday"],search:"trousers pants palazzo wide leg"},{id:"two-piece",name:"Two-piece set",blurb:"Coordinated top and bottom, made to stand out.",shape:"set",accent:"kenteGold",tags:["Occasion","Church","Work"],search:"two piece co ord set matching"},{id:"kaftan",name:"Kaftan",blurb:"Flowing and relaxed, beautiful in soft fabric.",shape:"kaftan",accent:"sand",tags:["Everyday","Occasion"],search:"kaftan boubou bubu flowing loose"},{id:"smock-inspired",name:"Smock-inspired look",blurb:"Inspired by northern Ghanaian hand-woven cloth and smock silhouettes.",shape:"shirt",accent:"sage",tags:["Everyday","Work","Occasion"],search:"smock fugu batakari northern weaving"},{id:"evening-gown",name:"Evening gown",blurb:"A dramatic floor-length silhouette for special nights.",shape:"flare",accent:"indigo",tags:["Bridal","Occasion"],search:"gown evening formal red carpet"},{id:"matching-set",name:"Matching set",blurb:"Top and bottom cut from the same cloth, worn as a set.",shape:"set",accent:"clay",tags:["Everyday","Occasion"],search:"matching set two piece"},{id:"agbada-inspired",name:"Agbada-inspired outfit",blurb:"A flowing, layered formal look.",shape:"kaftan",accent:"kenteGold",tags:["Bridal","Occasion"],search:"agbada boubou layered grand"},{id:"wrap-skirt-set",name:"Wrap skirt set",blurb:"A coordinated blouse and wrap skirt.",shape:"set",accent:"slate",tags:["Church","Occasion","Everyday"],search:"wrap skirt blouse ankara"},{id:"a-line-gown",name:"A-line gown",blurb:"A gently flared silhouette for celebrations.",shape:"flare",accent:"sage",tags:["Bridal","Occasion","Church"],search:"a line gown celebration"},{id:"long-shirt",name:"Traditional long shirt",blurb:"A long relaxed shirt inspired by local tailoring.",shape:"shirt",accent:"clay",tags:["Work","Everyday"],search:"long shirt tunic dashiki"}];var Be=["Short sleeves","Long sleeves","Sleeveless","Puff sleeves","Bell sleeves","Cap sleeves","Off-shoulder"],je=["Round neck","V-neck","Collared","Sweetheart","Square","High neck","One-shoulder"],Ue=["Mini","Knee-length","Midi","Floor-length"],le=["Fitted","Loose","A-line","Mermaid","Flared"],Ge=["Classic top","Kaba","Blouse","Peplum top","Shirt"],Qe=["Straight skirt","Flared skirt","Slit skirt","Trousers","Wide-leg trousers"],He=["Pockets","Buttons","Zip","Belt","Pleats","Slit","Embroidery","Frills"];var de=["Front","Side","Back","Detail","Mannequin"];function I(e){return Y.find(t=>t.id===e)||Y[0]}function B(e,{accent:t,fabricColors:a}={}){let s=typeof e=="string"?I(e):e,n=Re[s.accent]||Re.clay,i=a?.[0]||n[0],r=a?.[1]||n[1],u=a?.[2]||n[2],d=`pat-${s.id}-${Math.random().toString(36).slice(2,7)}`,g=Fe[s.shape]||Fe.dress;return`<svg viewBox="0 0 150 190" role="img" aria-label="Illustration of a ${s.name}"><defs>
-    <pattern id="${d}" width="12" height="12" patternUnits="userSpaceOnUse">
+var Le=new Set,c={page:"home",history:[],session:null,profile:null,cloudStatus:"signed-out",cloudError:"",catalogue:[],catalogueStatus:"idle",catalogueError:"",catalogueSource:"static",feedFilter:{occasion:"All",garment:"All",q:""},likeBusy:new Set,design:null,designs:[],designsStatus:"idle",saveInProgress:!1,match:null,toast:null,busy:null,sheet:null};function l(e){let t=!1;for(let[a,n]of Object.entries(e))c[a]!==n&&(c[a]=n,t=!0);t&&Ne()}function Ze(e){return Le.add(e),()=>Le.delete(e)}var Ce=!1;function Ne(){Ce||(Ce=!0,queueMicrotask(()=>{Ce=!1;for(let e of Le)try{e(c)}catch(t){console.error("render subscriber failed",t)}}))}var Ke=null;function y(e,t="info",a=4200){c.toast={message:String(e),tone:t,id:Date.now()},Ne(),clearTimeout(Ke),Ke=setTimeout(()=>{c.toast=null,Ne()},a)}var Fa={"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"};function i(e){return String(e??"").replace(/[&<>"']/g,t=>Fa[t])}function Je(e){let t=String(e||"");return/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(t)||/^blob:/.test(t)||/^https:\/\//.test(t)?t:""}var ze={kaba:"M65 30 L48 38 L38 63 L52 68 L57 54 L57 92 L93 92 L93 54 L98 68 L112 63 L102 38 L85 30 Q75 42 65 30 M60 96 L90 96 L98 165 L52 165 Z",dress:"M65 30 L48 38 L38 63 L52 68 L57 54 L55 165 L95 165 L93 54 L98 68 L112 63 L102 38 L85 30 Q75 42 65 30 Z",flare:"M65 30 L48 38 L38 63 L52 68 L57 54 L58 90 L37 165 L113 165 L92 90 L93 54 L98 68 L112 63 L102 38 L85 30 Q75 42 65 30 Z",shirt:"M65 30 L48 38 L38 63 L52 68 L57 54 L57 112 L93 112 L93 54 L98 68 L112 63 L102 38 L85 30 Q75 42 65 30 Z",pants:"M56 31 L94 31 L100 165 L80 165 L75 76 L70 165 L50 165 Z",set:"M65 25 L48 33 L38 58 L52 63 L57 49 L57 75 L93 75 L93 49 L98 63 L112 58 L102 33 L85 25 Q75 37 65 25 M56 82 L94 82 L100 165 L80 165 L75 110 L70 165 L50 165 Z",kaftan:"M65 28 L46 36 L34 62 L49 68 L56 52 L52 165 L98 165 L94 52 L101 68 L116 62 L104 36 L85 28 Q75 40 65 28 Z"},Xe={clay:["#ead7c0","#a66d46","#f4d8a4"],sage:["#e3e9dc","#5f7351","#efe4c8"],sand:["#eadfcb","#9b7b4a","#f6e8c8"],indigo:["#dde4e6","#26415a","#e9c98f"],kenteGold:["#efe3c4","#b8860b","#1f5c3a"],slate:["#deded0","#4b5b52","#e8d7a8"]},q=[{id:"kaba-slit",name:"Kaba and slit",blurb:"A timeless Ghanaian classic: fitted blouse with a long wrap skirt.",shape:"kaba",accent:"clay",tags:["Traditional","Bridal","Church","Occasion"],search:"kaba slit blouse skirt ankara traditional"},{id:"straight-dress",name:"Straight dress",blurb:"Simple and elegant, easy to dress up or down.",shape:"dress",accent:"sage",tags:["Everyday","Church","Work"],search:"straight shift sheath office"},{id:"flared-dress",name:"Flared dress",blurb:"A little extra movement in the skirt.",shape:"flare",accent:"sand",tags:["Everyday","Church","Occasion"],search:"flare a line swing"},{id:"classic-shirt",name:"Classic shirt",blurb:"A versatile favourite in your own fabric.",shape:"shirt",accent:"slate",tags:["Work","Everyday"],search:"shirt blouse top button up"},{id:"tailored-trousers",name:"Tailored trousers",blurb:"A polished everyday look.",shape:"pants",accent:"indigo",tags:["Work","Everyday"],search:"trousers pants palazzo wide leg"},{id:"two-piece",name:"Two-piece set",blurb:"Coordinated top and bottom, made to stand out.",shape:"set",accent:"kenteGold",tags:["Occasion","Church","Work"],search:"two piece co ord set matching"},{id:"kaftan",name:"Kaftan",blurb:"Flowing and relaxed, beautiful in soft fabric.",shape:"kaftan",accent:"sand",tags:["Everyday","Occasion"],search:"kaftan boubou bubu flowing loose"},{id:"smock-inspired",name:"Smock-inspired look",blurb:"Inspired by northern Ghanaian hand-woven cloth and smock silhouettes.",shape:"shirt",accent:"sage",tags:["Everyday","Work","Occasion"],search:"smock fugu batakari northern weaving"},{id:"evening-gown",name:"Evening gown",blurb:"A dramatic floor-length silhouette for special nights.",shape:"flare",accent:"indigo",tags:["Bridal","Occasion"],search:"gown evening formal red carpet"},{id:"matching-set",name:"Matching set",blurb:"Top and bottom cut from the same cloth, worn as a set.",shape:"set",accent:"clay",tags:["Everyday","Occasion"],search:"matching set two piece"},{id:"agbada-inspired",name:"Agbada-inspired outfit",blurb:"A flowing, layered formal look.",shape:"kaftan",accent:"kenteGold",tags:["Bridal","Occasion"],search:"agbada boubou layered grand"},{id:"wrap-skirt-set",name:"Wrap skirt set",blurb:"A coordinated blouse and wrap skirt.",shape:"set",accent:"slate",tags:["Church","Occasion","Everyday"],search:"wrap skirt blouse ankara"},{id:"a-line-gown",name:"A-line gown",blurb:"A gently flared silhouette for celebrations.",shape:"flare",accent:"sage",tags:["Bridal","Occasion","Church"],search:"a line gown celebration"},{id:"long-shirt",name:"Traditional long shirt",blurb:"A long relaxed shirt inspired by local tailoring.",shape:"shirt",accent:"clay",tags:["Work","Everyday"],search:"long shirt tunic dashiki"}];var et=["Short sleeves","Long sleeves","Sleeveless","Puff sleeves","Bell sleeves","Cap sleeves","Off-shoulder"],tt=["Round neck","V-neck","Collared","Sweetheart","Square","High neck","One-shoulder"],at=["Mini","Knee-length","Midi","Floor-length"],ge=["Fitted","Loose","A-line","Mermaid","Flared"],nt=["Classic top","Kaba","Blouse","Peplum top","Shirt"],ot=["Straight skirt","Flared skirt","Slit skirt","Trousers","Wide-leg trousers"],st=["Pockets","Buttons","Zip","Belt","Pleats","Slit","Embroidery","Frills"];var me=["Front","Side","Back","Detail","Mannequin"];function I(e){return q.find(t=>t.id===e)||q[0]}var fe=new Map,Ba=256;function B(e,{accent:t,fabricColors:a}={}){let n=typeof e=="string"?I(e):e,o=Xe[n.accent]||Xe.clay,s=a?.[0]||o[0],r=a?.[1]||o[1],u=a?.[2]||o[2],d=`${n.id}|${s}|${r}|${u}`,f=fe.get(d);if(f)return f;let h=`pat-${n.id}`,g=ze[n.shape]||ze.dress,$=`<svg viewBox="0 0 150 190" role="img" aria-label="Illustration of a ${n.name}"><defs>
+    <pattern id="${h}" width="12" height="12" patternUnits="userSpaceOnUse">
       <rect width="12" height="12" fill="${r}"/>
       <path d="M0 6L6 0L12 6L6 12Z" fill="none" stroke="${u}" stroke-width="1"/>
       <circle cx="6" cy="6" r="1.4" fill="${u}"/>
     </pattern></defs>
-    <rect width="150" height="190" fill="${i}"/>
-    <path d="${g}" fill="url(#${d})" stroke="${r}" stroke-width="1.5"/>
-  </svg>`}var z=[{key:"fabric2",useKey:"fabricUse",label:"Second fabric",help:"Add lace, plain fabric, or a contrasting print."},{key:"fabric3",useKey:"fabricUse3",label:"Third fabric",help:"Choose another fabric and where it goes."},{key:"fabric4",useKey:"fabricUse4",label:"Fourth fabric",help:"Add a final contrasting fabric or trim."}],J=["fabric","fabric2","fabric3","fabric4","inspiration","garment","photo","generated"];function j(e={}){return{id:null,createdAt:null,styleId:"kaba-slit",sleeve:"Short sleeves",neck:"Round neck",length:"Midi",silhouette:le[0],top:"Classic top",bottom:"Straight skirt",details:[],description:"",view:de[0],fit:"Regular",fabric:null,fabric2:null,fabric3:null,fabric4:null,fabricUse:"Top",fabricUse3:"Skirt or trousers",fabricUse4:"Sleeves",fabricAnalysis:"",inspiration:null,garment:null,generated:null,generatedAt:null,characterMode:"character",characterId:null,characterConsent:!1,photo:null,photoConsent:!1,photoConsentVersion:null,photoConsentAt:null,tryOnMode:"Fabric to design",garmentCategory:"Dress / one-piece",generationStatus:"idle",generationError:"",measurements:{},notes:"",favourite:!1,assetPaths:null,...e}}function Ye(e){return JSON.parse(JSON.stringify(e))}var we=["styleId","sleeve","neck","length","silhouette","top","bottom","details","description","view","fit","fabricUse","fabricUse3","fabricUse4","fabricAnalysis","characterMode","characterId","tryOnMode","garmentCategory","measurements","notes","favourite","generatedAt","createdAt"];function $e(e,t=I){let a=t(e.styleId),s=z.filter(n=>e[n.key]).map(n=>`${n.label}: ${e[n.useKey]}`);return[`Style: ${a.name}`,`Sleeves: ${e.sleeve}; Neckline: ${e.neck}; Length: ${e.length}`,`Silhouette: ${e.silhouette}; Top: ${e.top}; Bottom: ${e.bottom}`,`Details: ${(e.details||[]).join(", ")||"None"}`,`Additional fabrics: ${s.join("; ")||"None"}`,`Idea: ${e.description||"None"}`,`Fit preference: ${e.fit||"Regular"}`,`Measurements (cm): ${Object.entries(e.measurements||{}).map(([n,i])=>`${n}: ${i}`).join(", ")||"Not supplied"}`,`Notes: ${e.notes||"None"}`,"AI preview is design inspiration. A tailor must verify fit and construction before cutting."]}var _="AI-generated fashion inspiration \u2014 not a guarantee of actual fit, tailoring accuracy, fabric behavior, or final garment appearance.";var qe="AI can describe visible colours, pattern and photo quality. It cannot reliably determine fibre, stretch, drape, fabric quantity or fit from a photo. Check these with a tailor.",Ve="Print matching compares photographed fabric. Only looks marked \u201CVerified exact print match\u201D have confirmed cloth identity. Everything else is a visual lead.",We="I have permission to use this photo. I agree to send it to Cloudflare Workers AI to generate this preview. I understand the result is inspiration, not a fit guarantee.",Ke="Use a fictional Ntoma character for this preview (no personal photo is sent).";var Ze={home:"Ntoma",discover:"Discover \xB7 Ntoma",style:"Choose a style \xB7 Ntoma",fabric:"Your fabric \xB7 Ntoma",character:"Your model \xB7 Ntoma",create:"Your look \xB7 Ntoma",saved:"Saved \xB7 Ntoma",account:"Account \xB7 Ntoma"};async function pa(e){let t=new Uint8Array(await e.slice(0,12).arrayBuffer());return t.length>=3&&t[0]===255&&t[1]===216&&t[2]===255?"image/jpeg":t.length>=8&&t[0]===137&&t[1]===80&&t[2]===78&&t[3]===71?"image/png":t.length>=12&&String.fromCharCode(t[0],t[1],t[2],t[3])==="RIFF"&&String.fromCharCode(t[8],t[9],t[10],t[11])==="WEBP"?"image/webp":null}async function ze(e){if(!e)return{ok:!1,reason:"No file was chosen."};if(e.size>12582912)return{ok:!1,reason:"That photo is larger than 12 MB. Choose a smaller one."};let t=await pa(e);return t?{ok:!0,type:t}:{ok:!1,reason:"That does not look like a JPG, PNG or WebP photo."}}function ke(e){return new Promise((t,a)=>{let s=new Image;s.crossOrigin="anonymous",s.onload=()=>t(s),s.onerror=()=>a(new Error("Could not read that photo. Try another file.")),s.src=e})}async function Je(e){return new Promise((t,a)=>{let s=new FileReader;s.onload=()=>t(String(s.result)),s.onerror=()=>a(new Error("Could not read that file.")),s.readAsDataURL(e)})}async function K(e,{maxSide:t=1200,quality:a=.82,background:s="#ffffff"}={}){let n=await ke(e),i=Math.min(1,t/Math.max(n.width||1,n.height||1)),r=Math.max(1,Math.round((n.width||1)*i)),u=Math.max(1,Math.round((n.height||1)*i)),d=document.createElement("canvas");d.width=r,d.height=u;let g=d.getContext("2d");return g.fillStyle=s,g.fillRect(0,0,r,u),g.drawImage(n,0,0,r,u),d.toDataURL("image/jpeg",a)}async function Xe(e,t=4){let a=await ke(e),s=48,n=document.createElement("canvas");n.width=s,n.height=s;let i=n.getContext("2d",{willReadFrequently:!0});i.drawImage(a,0,0,s,s);let{data:r}=i.getImageData(0,0,s,s),u=new Map;for(let d=0;d<r.length;d+=4){let g=r[d],h=r[d+1],f=r[d+2];if(r[d+3]<128)continue;let x=`${g>>5}-${h>>5}-${f>>5}`,w=u.get(x)||{r:0,g:0,b:0,n:0};w.r+=g,w.g+=h,w.b+=f,w.n+=1,u.set(x,w)}return[...u.values()].sort((d,g)=>g.n-d.n).slice(0,t).map(d=>{let g=Math.round(d.r/d.n),h=Math.round(d.g/d.n),f=Math.round(d.b/d.n);return{r:g,g:h,b:f,hex:ha(g,h,f),share:d.n/(s*s)}})}function ha(e,t,a){return"#"+[e,t,a].map(s=>Math.max(0,Math.min(255,Math.round(s))).toString(16).padStart(2,"0")).join("")}async function et(e,t=768){let a=[["fabric2",e.fabricUse],["fabric3",e.fabricUse3],["fabric4",e.fabricUse4]].filter(([u])=>e[u]);if(!a.length)return null;let s=t/2,n=Math.round(s*.14),i=document.createElement("canvas");i.width=t,i.height=t;let r=i.getContext("2d");r.fillStyle="#ffffff",r.fillRect(0,0,t,t);for(let u=0;u<a.length;u+=1){let[d,g]=a[u],h=await ke(e[d]),f=u%2*s,S=Math.floor(u/2)*s,x=s-n,w=Math.min(s/(h.width||1),x/(h.height||1)),C=(h.width||1)*w,L=(h.height||1)*w;r.drawImage(h,f+(s-C)/2,S+(x-L)/2,C,L),r.fillStyle="#111111",r.fillRect(f,S+x,s,n),r.fillStyle="#ffffff",r.font=`bold ${Math.round(n*.55)}px system-ui, sans-serif`,r.textBaseline="middle",r.fillText(String(g||"Fabric").slice(0,24),f+8,S+x+n/2,s-16)}return i.toDataURL("image/jpeg",.85)}var fa="ntoma-sim-a2";function Se({data:e,width:t,height:a}){let s=new Float32Array(512),n=new Float32Array(36),i=new Float32Array(36),r=0,u=t*a>25e4?2:1;for(let d=0;d<a;d+=u)for(let g=0;g<t;g+=u){let h=(d*t+g)*4;if(e[h+3]<128)continue;let S=e[h],x=e[h+1],w=e[h+2],C=Math.min(7,S*8>>8),L=Math.min(7,x*8>>8),E=Math.min(7,w*8>>8);s[(C*8+L)*8+E]+=1;let Q=Math.min(5,Math.floor(d/a*6))*6+Math.min(5,Math.floor(g/t*6));n[Q]+=.2126*S+.7152*x+.0722*w,i[Q]+=1,r+=1}if(r===0)return null;for(let d=0;d<s.length;d+=1)s[d]/=r;for(let d=0;d<n.length;d+=1)n[d]=i[d]?n[d]/i[d]/255:0;return{v:fa,colour:Array.from(s,d=>Math.round(d*1e4)/1e4),lum:Array.from(n,d=>Math.round(d*1e3)/1e3)}}function ga(e,t){let a=e?.colour,s=t?.colour;if(!Array.isArray(a)||!Array.isArray(s)||!a.length||a.length!==s.length)return 0;let n=0;for(let i=0;i<a.length;i+=1)n+=Math.min(a[i],s[i]);return Math.max(0,Math.min(1,n))}function ma(e,t){let a=e?.lum,s=t?.lum;if(!Array.isArray(a)||!Array.isArray(s)||!a.length||a.length!==s.length)return 0;let n=0;for(let i=0;i<a.length;i+=1)n+=Math.abs(a[i]-s[i]);return n/=a.length,Math.max(0,1-n*2.2)}function ba(e,t){return!e||!t||e.v!==t.v?0:.78*ga(e,t)+.22*ma(e,t)}var tt={verified:.999,exactCandidate:.86,similar:.62};function at(e,t){return t?"verified-exact":e>=tt.exactCandidate?"likely-same-print-unverified":e>=tt.similar?"visually-similar":"no-close-match"}var ue={"verified-exact":"Verified exact print match","likely-same-print-unverified":"Likely same print \u2014 unverified","visually-similar":"Visually similar \u2014 different print or palette","no-close-match":"No close match found"},st={"verified-exact":"This look uses the same printed fabric as a catalogue edition whose cloth identity was confirmed with the maker or distributor.","likely-same-print-unverified":"The colours and pattern are close to your photo, but the cloth identity was not confirmed. Treat it as a lead, not proof.","visually-similar":"The colours or motif feel are similar. This is almost certainly NOT the same cloth \u2014 useful only as inspiration.","no-close-match":"Nothing in the current catalogue is close to this photo. You can still use the style ideas or generate your own design."};function nt(e,t,{limit:a=12}={}){return e?t.map(s=>{let n=ba(e,s.descriptor),i=s.match==="verified-exact";return{look:s,score:n,band:at(n,i)}}).sort((s,n)=>n.score-s.score).slice(0,a):[]}var ya="catalogue/ntoma-catalogue.json";function ot(e){return!!(e?.id&&e?.image?.src&&e?.rights?.verified===!0)}function it(e){return{id:e.id,title:e.title,designer:e.designer||"Independent maker",place:e.place||"Ghana",occasions:e.occasions||[],garmentTypes:e.garmentTypes||[],styles:e.styles||[],fabricFamilies:e.fabricFamilies||[],image:{src:e.image.src,alt:e.image.alt||e.title,credit:e.image.credit||""},rights:{verified:!0,licence:e.rights.licence,credit:e.rights.credit,source:e.rights.source,verifiedAt:e.rights.verifiedAt,printLevel:!!e.rights.printLevel},match:e.match||"generated-inspiration",editionKey:e.editionKey||null,colourHint:e.colourHint||null,descriptor:e.descriptor||null}}async function rt({cloud:e,staticUrl:t=ya,fetchImpl:a=globalThis.fetch}={}){let s=async()=>{let n=await a(t,{cache:"no-cache"});if(!n.ok)throw new Error(`Snapshot unavailable (${n.status}).`);let i=await n.json();return{looks:(i.looks||[]).filter(ot).map(it),source:"static",blocked:i.blocked||null}};if(e?.enabled&&typeof e.listCatalogue=="function")try{let n=await e.listCatalogue();if(Array.isArray(n)&&n.length)return{looks:n.filter(ot).map(it),source:"live",blocked:null}}catch{}try{return await s()}catch(n){return{looks:[],source:"none",blocked:n.message}}}async function ct(e,t,a){let s=await a(e);if(!s)return{status:"error",reason:"The fabric photo could not be read for matching.",results:[]};let n=Se(s),i=[];for(let g of t){let h=g.descriptor||null;if(!h&&g.image?.src)try{let f=await a(g.image.src);f&&(h=Se(f))}catch{h=null}h&&i.push({...g,descriptor:h})}let u=nt(n,i).map(({look:g,score:h,band:f})=>({look:g,score:Math.round(h*1e3)/1e3,band:f,bandLabel:ue[f],bandExplanation:st[f]})),d=u[0]||null;return{status:u.length?"ok":"empty",source:"visual-similarity",algorithm:"ntoma-sim-a1",descriptor:n,results:u,best:d,summary:d?va(d):"No catalogue looks are available to compare yet.",compared:i.length,skipped:t.length-i.length}}function va(e){return e.band==="verified-exact"?"A catalogue look matches this cloth with verified print identity.":e.band==="likely-same-print-unverified"?"The closest look has similar colours and pattern, but the cloth identity is unverified. Treat it as a lead.":e.band==="visually-similar"?"Nothing is a verified print match. The closest looks are visually similar only.":"No close match in the current catalogue. You can still use a style idea or generate your own design."}var lt=["Everyday","Work","Church","Wedding","Engagement","Party"],dt=["Not sure","Wax print / cotton","Kente / woven","Lace","Stretch fabric","Lightweight flowing fabric"],ut=["Not sure","No stretch","Some stretch"],xe=["Regular","Loose","Fitted"],pt=["Any","Dress","Two-piece","Shirt or trousers","Flowing outfit"],ht=["Short sleeves","Long sleeves","Sleeveless","Puff sleeves","Bell sleeves","Cap sleeves","Off-shoulder"],wa=[{when:e=>e.garment==="Dress",add:[[1,5],[2,5],[8,5],[12,5]],reason:"Matches your dress preference"},{when:e=>e.garment==="Two-piece",add:[[0,5],[5,5],[9,5],[11,5]],reason:"Matches your two-piece preference"},{when:e=>e.garment==="Shirt or trousers",add:[[3,5],[4,5],[13,5]],reason:"Matches your shirt or trousers preference"},{when:e=>e.garment==="Flowing outfit",add:[[6,5],[7,5],[10,5]],reason:"Matches your preference for a flowing outfit"},{when:e=>["Wedding","Engagement","Party"].includes(e.occasion),add:[[0,2],[8,2],[10,2],[12,2]],reason:"A celebration style"},{when:e=>["Work","Everyday"].includes(e.occasion),add:[[1,2],[3,2],[4,2],[6,2],[9,2],[13,2]],reason:"A versatile style for {occasion}"},{when:e=>e.occasion==="Church",add:[[0,2],[1,2],[2,2],[11,2]],reason:"An option for church"},{when:e=>e.fit==="Loose",add:[[6,3],[7,3],[10,3],[13,3]],reason:"Has a relaxed silhouette"},{when:e=>e.fit==="Fitted",add:[[0,2],[1,2],[8,2],[11,2]],reason:"Can be tailored with a fitted silhouette"},{when:e=>e.fit==="Regular",add:[[1,1],[3,1],[5,1],[9,1]],reason:"Can be tailored to a regular fit"},{when:e=>e.fabric==="Wax print / cotton",add:[[0,2],[1,2],[3,2],[5,2],[9,2],[11,2]],reason:"Often considered for wax-print or cotton-inspired designs"},{when:e=>e.fabric==="Lightweight flowing fabric",add:[[2,2],[6,2],[8,2],[12,2]],reason:"A flowing design idea to discuss with your tailor"},{when:e=>e.fabric==="Kente / woven",add:[[0,1],[3,1],[9,1],[10,1]],reason:"A woven-fabric style idea"},{when:e=>e.fabric==="Lace",add:[[0,1],[8,1],[12,1]],reason:"A lace occasion-wear idea"},{when:e=>e.fabric==="Stretch fabric",add:[[1,1],[5,1]],reason:"A style idea for stretch fabric"}],$a={noStretchFitted:"Ask your tailor about ease for non-stretch fabric"};function ft(e,t=14){let a={occasion:"Everyday",fabric:"Not sure",stretch:"Not sure",fit:"Regular",garment:"Any",...e},s=new Array(t).fill(0),n=Array.from({length:t},()=>[]);for(let i of wa)if(i.when(a))for(let[r,u]of i.add)r>=t||(s[r]+=u,n[r].push(i.reason.replace("{occasion}",String(a.occasion).toLowerCase())));if(a.stretch==="No stretch"&&a.fit==="Fitted")for(let i of[0,1,8,11])i<t&&n[i].push($a.noStretchFitted);return s.map((i,r)=>({i:r,score:i,reasons:n[r]})).sort((i,r)=>r.score-i.score||i.i-r.i).slice(0,3).filter(i=>i.score>0)}var gt=595.28,Ae=841.89,pe=48,he=15.5,ka=new Map([["\u2014","\\226"],["\u2013","\\226"],["\u2018","\\221"],["\u2019","\\222"],["\u201C","\\223"],["\u201D","\\224"],["\u2026","\\205"],["\u2022","\\225"],["\xB7","\\267"]]);function Sa(e){return String(e??"").normalize("NFKD").replace(/[\u2014\u2013\u2018\u2019\u201C\u201D\u2026\u2022\u00b7]/g,t=>ka.get(t)).replace(/[^\x20-\x7E\n]/g,"")}function fe(e){return e.replace(/\(/g,"\\(").replace(/\)/g,"\\)")}function xa(e,t){let a=Sa(e).split(/\s+/).filter(Boolean),s=[],n="";for(let i of a)n?(n+" "+i).length<=t?n+=" "+i:(s.push(n),n=i):n=i;return n&&s.push(n),s.length?s:[""]}function Aa(e){let t=e?new Date(e):new Date,a=s=>String(s).padStart(2,"0");return`${t.getUTCFullYear()}${a(t.getUTCMonth()+1)}${a(t.getUTCDate())}${a(t.getUTCHours())}${a(t.getUTCMinutes())}${a(t.getUTCSeconds())}Z`}function mt(e){let t=Math.floor((Ae-2*pe)/he),a=[],s=[],n=(b,P=11)=>{let H=Math.max(20,Math.floor((gt-2*pe)/(P*.514))),D=xa(b,H),p=`${P}:${D.join(" ")}`;for(let y of D)s.length>=t&&(a.push(s),s=[]),s.push({text:y,size:P,para:p})},i=()=>{s.length>=t&&(a.push(s),s=[]),s.push({text:"",size:11})};n("NTOMA TAILOR DESIGN SHEET",17),i();for(let b of e.lines)n(b);i(),n("Visual references",12);let r=(e.images||[]).filter(b=>b&&b.label);n(r.length?`Images in this design: ${r.map(b=>b.label).join(", ")}. Images stay in the Ntoma app; show them to your tailor on your phone.`:"No images were attached to this design."),i(),n(_,9),n("Measurements must be taken by your tailor before cutting.",9),s.length&&a.push(s);let u=[],d=b=>(u.push(b),u.length),g=d("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>"),h=d("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>"),f=[],S=[];for(let b of a){let P="",H=Ae-pe,D=0;for(;D<b.length;){let p=b[D];if(!p.text){D+=1,H-=he;continue}let y=H,m=0,$=D;for(;$<b.length&&b[$].para===p.para&&b[$].text;){let T=b[$],F=T.size>=12?"F2":"F1";m===0?P+=`BT /${F} ${T.size} Tf ${pe} ${y.toFixed(2)} Td (${fe(T.text)}) Tj`:P+=` 0 ${(-he).toFixed(2)} Td (${fe(T.text)}) Tj`,m+=1,$+=1}P+=` ET
-`,H-=he*m,D=$}S.push(d(`<< /Length ${P.length} >>
+    <rect width="150" height="190" fill="${s}"/>
+    <path d="${g}" fill="url(#${h})" stroke="${r}" stroke-width="1.5"/>
+  </svg>`;return fe.size>=Ba&&fe.clear(),fe.set(d,$),$}var z=[{key:"fabric2",useKey:"fabricUse",label:"Second fabric",help:"Add lace, plain fabric, or a contrasting print."},{key:"fabric3",useKey:"fabricUse3",label:"Third fabric",help:"Choose another fabric and where it goes."},{key:"fabric4",useKey:"fabricUse4",label:"Fourth fabric",help:"Add a final contrasting fabric or trim."}],X=["fabric","fabric2","fabric3","fabric4","inspiration","garment","photo","generated"];function j(e={}){return{id:null,createdAt:null,styleId:"kaba-slit",sleeve:"Short sleeves",neck:"Round neck",length:"Midi",silhouette:ge[0],top:"Classic top",bottom:"Straight skirt",details:[],description:"",view:me[0],fit:"Regular",fabric:null,fabric2:null,fabric3:null,fabric4:null,fabricUse:"Top",fabricUse3:"Skirt or trousers",fabricUse4:"Sleeves",fabricAnalysis:"",inspiration:null,garment:null,generated:null,generatedAt:null,characterMode:"character",characterId:null,characterConsent:!1,photo:null,photoConsent:!1,photoConsentVersion:null,photoConsentAt:null,tryOnMode:"Fabric to design",garmentCategory:"Dress / one-piece",generationStatus:"idle",generationError:"",measurements:{},notes:"",favourite:!1,assetPaths:null,...e}}function it(e){return JSON.parse(JSON.stringify(e))}var Ee=["styleId","sleeve","neck","length","silhouette","top","bottom","details","description","view","fit","fabricUse","fabricUse3","fabricUse4","fabricAnalysis","characterMode","characterId","tryOnMode","garmentCategory","measurements","notes","favourite","generatedAt","createdAt"];function Me(e,t=I){let a=t(e.styleId),n=z.filter(o=>e[o.key]).map(o=>`${o.label}: ${e[o.useKey]}`);return[`Style: ${a.name}`,`Sleeves: ${e.sleeve}; Neckline: ${e.neck}; Length: ${e.length}`,`Silhouette: ${e.silhouette}; Top: ${e.top}; Bottom: ${e.bottom}`,`Details: ${(e.details||[]).join(", ")||"None"}`,`Additional fabrics: ${n.join("; ")||"None"}`,`Idea: ${e.description||"None"}`,`Fit preference: ${e.fit||"Regular"}`,`Measurements (cm): ${Object.entries(e.measurements||{}).map(([o,s])=>`${o}: ${s}`).join(", ")||"Not supplied"}`,`Notes: ${e.notes||"None"}`,"AI preview is design inspiration. A tailor must verify fit and construction before cutting."]}var _="AI-generated fashion inspiration \u2014 not a guarantee of actual fit, tailoring accuracy, fabric behavior, or final garment appearance.";var rt="AI can describe visible colours, pattern and photo quality. It cannot reliably determine fibre, stretch, drape, fabric quantity or fit from a photo. Check these with a tailor.",ct="Print matching compares photographed fabric. Only looks marked \u201CVerified exact print match\u201D have confirmed cloth identity. Everything else is a visual lead.",lt="I have permission to use this photo. I agree to send it to Cloudflare Workers AI to generate this preview. I understand the result is inspiration, not a fit guarantee.",dt="Use a fictional Ntoma character for this preview (no personal photo is sent).";var ut={home:"Ntoma",discover:"Discover \xB7 Ntoma",style:"Choose a style \xB7 Ntoma",fabric:"Your fabric \xB7 Ntoma",character:"Your model \xB7 Ntoma",create:"Your look \xB7 Ntoma",saved:"Saved \xB7 Ntoma",account:"Account \xB7 Ntoma"};async function ja(e){let t=new Uint8Array(await e.slice(0,12).arrayBuffer());return t.length>=3&&t[0]===255&&t[1]===216&&t[2]===255?"image/jpeg":t.length>=8&&t[0]===137&&t[1]===80&&t[2]===78&&t[3]===71?"image/png":t.length>=12&&String.fromCharCode(t[0],t[1],t[2],t[3])==="RIFF"&&String.fromCharCode(t[8],t[9],t[10],t[11])==="WEBP"?"image/webp":null}async function pt(e){if(!e)return{ok:!1,reason:"No file was chosen."};if(e.size>12582912)return{ok:!1,reason:"That photo is larger than 12 MB. Choose a smaller one."};let t=await ja(e);return t?{ok:!0,type:t}:{ok:!1,reason:"That does not look like a JPG, PNG or WebP photo."}}function Oe(e){return new Promise((t,a)=>{let n=new Image;n.crossOrigin="anonymous",n.onload=()=>t(n),n.onerror=()=>a(new Error("Could not read that photo. Try another file.")),n.src=e})}async function ht(e){return new Promise((t,a)=>{let n=new FileReader;n.onload=()=>t(String(n.result)),n.onerror=()=>a(new Error("Could not read that file.")),n.readAsDataURL(e)})}async function K(e,{maxSide:t=1200,quality:a=.82,background:n="#ffffff"}={}){let o=await Oe(e),s=Math.min(1,t/Math.max(o.width||1,o.height||1)),r=Math.max(1,Math.round((o.width||1)*s)),u=Math.max(1,Math.round((o.height||1)*s)),d=document.createElement("canvas");d.width=r,d.height=u;let f=d.getContext("2d");return f.fillStyle=n,f.fillRect(0,0,r,u),f.drawImage(o,0,0,r,u),d.toDataURL("image/jpeg",a)}async function ft(e,t=4){let a=await Oe(e),n=48,o=document.createElement("canvas");o.width=n,o.height=n;let s=o.getContext("2d",{willReadFrequently:!0});s.drawImage(a,0,0,n,n);let{data:r}=s.getImageData(0,0,n,n),u=new Map;for(let d=0;d<r.length;d+=4){let f=r[d],h=r[d+1],g=r[d+2];if(r[d+3]<128)continue;let x=`${f>>5}-${h>>5}-${g>>5}`,w=u.get(x)||{r:0,g:0,b:0,n:0};w.r+=f,w.g+=h,w.b+=g,w.n+=1,u.set(x,w)}return[...u.values()].sort((d,f)=>f.n-d.n).slice(0,t).map(d=>{let f=Math.round(d.r/d.n),h=Math.round(d.g/d.n),g=Math.round(d.b/d.n);return{r:f,g:h,b:g,hex:Ua(f,h,g),share:d.n/(n*n)}})}function Ua(e,t,a){return"#"+[e,t,a].map(n=>Math.max(0,Math.min(255,Math.round(n))).toString(16).padStart(2,"0")).join("")}async function gt(e,t=768){let a=[["fabric2",e.fabricUse],["fabric3",e.fabricUse3],["fabric4",e.fabricUse4]].filter(([u])=>e[u]);if(!a.length)return null;let n=t/2,o=Math.round(n*.14),s=document.createElement("canvas");s.width=t,s.height=t;let r=s.getContext("2d");r.fillStyle="#ffffff",r.fillRect(0,0,t,t);for(let u=0;u<a.length;u+=1){let[d,f]=a[u],h=await Oe(e[d]),g=u%2*n,$=Math.floor(u/2)*n,x=n-o,w=Math.min(n/(h.width||1),x/(h.height||1)),C=(h.width||1)*w,L=(h.height||1)*w;r.drawImage(h,g+(n-C)/2,$+(x-L)/2,C,L),r.fillStyle="#111111",r.fillRect(g,$+x,n,o),r.fillStyle="#ffffff",r.font=`bold ${Math.round(o*.55)}px system-ui, sans-serif`,r.textBaseline="middle",r.fillText(String(f||"Fabric").slice(0,24),g+8,$+x+o/2,n-16)}return s.toDataURL("image/jpeg",.85)}var Ga="ntoma-sim-a2";function _e({data:e,width:t,height:a}){let n=new Float32Array(512),o=new Float32Array(36),s=new Float32Array(36),r=0,u=t*a>25e4?2:1;for(let d=0;d<a;d+=u)for(let f=0;f<t;f+=u){let h=(d*t+f)*4;if(e[h+3]<128)continue;let $=e[h],x=e[h+1],w=e[h+2],C=Math.min(7,$*8>>8),L=Math.min(7,x*8>>8),N=Math.min(7,w*8>>8);n[(C*8+L)*8+N]+=1;let Y=Math.min(5,Math.floor(d/a*6))*6+Math.min(5,Math.floor(f/t*6));o[Y]+=.2126*$+.7152*x+.0722*w,s[Y]+=1,r+=1}if(r===0)return null;for(let d=0;d<n.length;d+=1)n[d]/=r;for(let d=0;d<o.length;d+=1)o[d]=s[d]?o[d]/s[d]/255:0;return{v:Ga,colour:Array.from(n,d=>Math.round(d*1e4)/1e4),lum:Array.from(o,d=>Math.round(d*1e3)/1e3)}}function Ya(e,t){let a=e?.colour,n=t?.colour;if(!Array.isArray(a)||!Array.isArray(n)||!a.length||a.length!==n.length)return 0;let o=0;for(let s=0;s<a.length;s+=1)o+=Math.min(a[s],n[s]);return Math.max(0,Math.min(1,o))}function Qa(e,t){let a=e?.lum,n=t?.lum;if(!Array.isArray(a)||!Array.isArray(n)||!a.length||a.length!==n.length)return 0;let o=0;for(let s=0;s<a.length;s+=1)o+=Math.abs(a[s]-n[s]);return o/=a.length,Math.max(0,1-o*2.2)}function qa(e,t){return!e||!t||e.v!==t.v?0:.78*Ya(e,t)+.22*Qa(e,t)}var mt={verified:.999,exactCandidate:.86,similar:.62};function bt(e,t){return t?"verified-exact":e>=mt.exactCandidate?"likely-same-print-unverified":e>=mt.similar?"visually-similar":"no-close-match"}var be={"verified-exact":"Verified exact print match","likely-same-print-unverified":"Likely same print \u2014 unverified","visually-similar":"Visually similar \u2014 different print or palette","no-close-match":"No close match found"},yt={"verified-exact":"This look uses the same printed fabric as a catalogue edition whose cloth identity was confirmed with the maker or distributor.","likely-same-print-unverified":"The colours and pattern are close to your photo, but the cloth identity was not confirmed. Treat it as a lead, not proof.","visually-similar":"The colours or motif feel are similar. This is almost certainly NOT the same cloth \u2014 useful only as inspiration.","no-close-match":"Nothing in the current catalogue is close to this photo. You can still use the style ideas or generate your own design."};function vt(e,t,{limit:a=12}={}){return e?t.map(n=>{let o=qa(e,n.descriptor),s=n.match==="verified-exact";return{look:n,score:o,band:bt(o,s)}}).sort((n,o)=>o.score-n.score).slice(0,a):[]}var Ha="catalogue/ntoma-catalogue.json";function wt(e){return!!(e?.id&&e?.image?.src&&e?.rights?.verified===!0)}function $t(e){return{id:e.id,title:e.title,designer:e.designer||"Independent maker",place:e.place||"Ghana",occasions:e.occasions||[],garmentTypes:e.garmentTypes||[],styles:e.styles||[],fabricFamilies:e.fabricFamilies||[],image:{src:e.image.src,alt:e.image.alt||e.title,credit:e.image.credit||""},rights:{verified:!0,licence:e.rights.licence,credit:e.rights.credit,source:e.rights.source,verifiedAt:e.rights.verifiedAt,printLevel:!!e.rights.printLevel},match:e.match||"generated-inspiration",editionKey:e.editionKey||null,colourHint:e.colourHint||null,descriptor:e.descriptor||null}}async function kt({cloud:e,staticUrl:t=Ha,fetchImpl:a=globalThis.fetch}={}){let n=async()=>{let o=await a(t,{cache:"no-cache"});if(!o.ok)throw new Error(`Snapshot unavailable (${o.status}).`);let s=await o.json();return{looks:(s.looks||[]).filter(wt).map($t),source:"static",blocked:s.blocked||null}};if(e?.enabled&&typeof e.listCatalogue=="function")try{let o=await e.listCatalogue();if(Array.isArray(o)&&o.length)return{looks:o.filter(wt).map($t),source:"live",blocked:null}}catch{}try{return await n()}catch(o){return{looks:[],source:"none",blocked:o.message}}}async function St(e,t,a){let n=await a(e);if(!n)return{status:"error",reason:"The fabric photo could not be read for matching.",results:[]};let o=_e(n),s=[];for(let f of t){let h=f.descriptor||null;if(!h&&f.image?.src)try{let g=await a(f.image.src);g&&(h=_e(g))}catch{h=null}h&&s.push({...f,descriptor:h})}let u=vt(o,s).map(({look:f,score:h,band:g})=>({look:f,score:Math.round(h*1e3)/1e3,band:g,bandLabel:be[g],bandExplanation:yt[g]})),d=u[0]||null;return{status:u.length?"ok":"empty",source:"visual-similarity",algorithm:"ntoma-sim-a1",descriptor:o,results:u,best:d,summary:d?Wa(d):"No catalogue looks are available to compare yet.",compared:s.length,skipped:t.length-s.length}}function Wa(e){return e.band==="verified-exact"?"A catalogue look matches this cloth with verified print identity.":e.band==="likely-same-print-unverified"?"The closest look has similar colours and pattern, but the cloth identity is unverified. Treat it as a lead.":e.band==="visually-similar"?"Nothing is a verified print match. The closest looks are visually similar only.":"No close match in the current catalogue. You can still use a style idea or generate your own design."}var xt=["Everyday","Work","Church","Wedding","Engagement","Party"],At=["Not sure","Wax print / cotton","Kente / woven","Lace","Stretch fabric","Lightweight flowing fabric"],It=["Not sure","No stretch","Some stretch"],Pe=["Regular","Loose","Fitted"],Tt=["Any","Dress","Two-piece","Shirt or trousers","Flowing outfit"],Ct=["Short sleeves","Long sleeves","Sleeveless","Puff sleeves","Bell sleeves","Cap sleeves","Off-shoulder"],Va=[{when:e=>e.garment==="Dress",add:[[1,5],[2,5],[8,5],[12,5]],reason:"Matches your dress preference"},{when:e=>e.garment==="Two-piece",add:[[0,5],[5,5],[9,5],[11,5]],reason:"Matches your two-piece preference"},{when:e=>e.garment==="Shirt or trousers",add:[[3,5],[4,5],[13,5]],reason:"Matches your shirt or trousers preference"},{when:e=>e.garment==="Flowing outfit",add:[[6,5],[7,5],[10,5]],reason:"Matches your preference for a flowing outfit"},{when:e=>["Wedding","Engagement","Party"].includes(e.occasion),add:[[0,2],[8,2],[10,2],[12,2]],reason:"A celebration style"},{when:e=>["Work","Everyday"].includes(e.occasion),add:[[1,2],[3,2],[4,2],[6,2],[9,2],[13,2]],reason:"A versatile style for {occasion}"},{when:e=>e.occasion==="Church",add:[[0,2],[1,2],[2,2],[11,2]],reason:"An option for church"},{when:e=>e.fit==="Loose",add:[[6,3],[7,3],[10,3],[13,3]],reason:"Has a relaxed silhouette"},{when:e=>e.fit==="Fitted",add:[[0,2],[1,2],[8,2],[11,2]],reason:"Can be tailored with a fitted silhouette"},{when:e=>e.fit==="Regular",add:[[1,1],[3,1],[5,1],[9,1]],reason:"Can be tailored to a regular fit"},{when:e=>e.fabric==="Wax print / cotton",add:[[0,2],[1,2],[3,2],[5,2],[9,2],[11,2]],reason:"Often considered for wax-print or cotton-inspired designs"},{when:e=>e.fabric==="Lightweight flowing fabric",add:[[2,2],[6,2],[8,2],[12,2]],reason:"A flowing design idea to discuss with your tailor"},{when:e=>e.fabric==="Kente / woven",add:[[0,1],[3,1],[9,1],[10,1]],reason:"A woven-fabric style idea"},{when:e=>e.fabric==="Lace",add:[[0,1],[8,1],[12,1]],reason:"A lace occasion-wear idea"},{when:e=>e.fabric==="Stretch fabric",add:[[1,1],[5,1]],reason:"A style idea for stretch fabric"}],Ka={noStretchFitted:"Ask your tailor about ease for non-stretch fabric"};function Lt(e,t=14){let a={occasion:"Everyday",fabric:"Not sure",stretch:"Not sure",fit:"Regular",garment:"Any",...e},n=new Array(t).fill(0),o=Array.from({length:t},()=>[]);for(let s of Va)if(s.when(a))for(let[r,u]of s.add)r>=t||(n[r]+=u,o[r].push(s.reason.replace("{occasion}",String(a.occasion).toLowerCase())));if(a.stretch==="No stretch"&&a.fit==="Fitted")for(let s of[0,1,8,11])s<t&&o[s].push(Ka.noStretchFitted);return n.map((s,r)=>({i:r,score:s,reasons:o[r]})).sort((s,r)=>r.score-s.score||s.i-r.i).slice(0,3).filter(s=>s.score>0)}var Nt=595.28,De=841.89,ye=48,ve=15.5,Za=new Map([["\u2014","\\226"],["\u2013","\\226"],["\u2018","\\221"],["\u2019","\\222"],["\u201C","\\223"],["\u201D","\\224"],["\u2026","\\205"],["\u2022","\\225"],["\xB7","\\267"]]);function Ja(e){return String(e??"").normalize("NFKD").replace(/[\u2014\u2013\u2018\u2019\u201C\u201D\u2026\u2022\u00b7]/g,t=>Za.get(t)).replace(/[^\x20-\x7E\n]/g,"")}function we(e){return e.replace(/\(/g,"\\(").replace(/\)/g,"\\)")}function za(e,t){let a=Ja(e).split(/\s+/).filter(Boolean),n=[],o="";for(let s of a)o?(o+" "+s).length<=t?o+=" "+s:(n.push(o),o=s):o=s;return o&&n.push(o),n.length?n:[""]}function Xa(e){let t=e?new Date(e):new Date,a=n=>String(n).padStart(2,"0");return`${t.getUTCFullYear()}${a(t.getUTCMonth()+1)}${a(t.getUTCDate())}${a(t.getUTCHours())}${a(t.getUTCMinutes())}${a(t.getUTCSeconds())}Z`}function Et(e){let t=Math.floor((De-2*ye)/ve),a=[],n=[],o=(b,P=11)=>{let Q=Math.max(20,Math.floor((Nt-2*ye)/(P*.514))),R=za(b,Q),p=`${P}:${R.join(" ")}`;for(let v of R)n.length>=t&&(a.push(n),n=[]),n.push({text:v,size:P,para:p})},s=()=>{n.length>=t&&(a.push(n),n=[]),n.push({text:"",size:11})};o("NTOMA TAILOR DESIGN SHEET",17),s();for(let b of e.lines)o(b);s(),o("Visual references",12);let r=(e.images||[]).filter(b=>b&&b.label);o(r.length?`Images in this design: ${r.map(b=>b.label).join(", ")}. Images stay in the Ntoma app; show them to your tailor on your phone.`:"No images were attached to this design."),s(),o(_,9),o("Measurements must be taken by your tailor before cutting.",9),n.length&&a.push(n);let u=[],d=b=>(u.push(b),u.length),f=d("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>"),h=d("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>"),g=[],$=[];for(let b of a){let P="",Q=De-ye,R=0;for(;R<b.length;){let p=b[R];if(!p.text){R+=1,Q-=ve;continue}let v=Q,m=0,k=R;for(;k<b.length&&b[k].para===p.para&&b[k].text;){let T=b[k],F=T.size>=12?"F2":"F1";m===0?P+=`BT /${F} ${T.size} Tf ${ye} ${v.toFixed(2)} Td (${we(T.text)}) Tj`:P+=` 0 ${(-ve).toFixed(2)} Td (${we(T.text)}) Tj`,m+=1,k+=1}P+=` ET
+`,Q-=ve*m,R=k}$.push(d(`<< /Length ${P.length} >>
 stream
-${P}endstream`))}let x=u.length+a.length+1;for(let b=0;b<a.length;b+=1)f.push(d(`<< /Type /Page /Parent ${x} 0 R /MediaBox [0 0 ${gt.toFixed(2)} ${Ae.toFixed(2)}] /Resources << /Font << /F1 ${g} 0 R /F2 ${h} 0 R >> >> /Contents ${S[b]} 0 R >>`));let w=d(`<< /Type /Pages /Count ${f.length} /Kids [${f.map(b=>`${b} 0 R`).join(" ")}] >>`);if(w!==x)for(let b of f)u[b-1]=u[b-1].replace(`/Parent ${x} 0 R`,`/Parent ${w} 0 R`);let C=d(`<< /Type /Catalog /Pages ${w} 0 R >>`),L=d(`<< /Title (${fe("Ntoma tailor design sheet")}) /Producer (${fe("Ntoma")}) /CreationDate (D:${Aa(e.createdAt)}) >>`),E=`%PDF-1.4
+${P}endstream`))}let x=u.length+a.length+1;for(let b=0;b<a.length;b+=1)g.push(d(`<< /Type /Page /Parent ${x} 0 R /MediaBox [0 0 ${Nt.toFixed(2)} ${De.toFixed(2)}] /Resources << /Font << /F1 ${f} 0 R /F2 ${h} 0 R >> >> /Contents ${$[b]} 0 R >>`));let w=d(`<< /Type /Pages /Count ${g.length} /Kids [${g.map(b=>`${b} 0 R`).join(" ")}] >>`);if(w!==x)for(let b of g)u[b-1]=u[b-1].replace(`/Parent ${x} 0 R`,`/Parent ${w} 0 R`);let C=d(`<< /Type /Catalog /Pages ${w} 0 R >>`),L=d(`<< /Title (${we("Ntoma tailor design sheet")}) /Producer (${we("Ntoma")}) /CreationDate (D:${Xa(e.createdAt)}) >>`),N=`%PDF-1.4
 %\xE2\xE3\xCF\xD3
-`,Q=[];for(let b=0;b<u.length;b+=1)Q.push(E.length),E+=`${b+1} 0 obj
+`,Y=[];for(let b=0;b<u.length;b+=1)Y.push(N.length),N+=`${b+1} 0 obj
 ${u[b]}
 endobj
-`;let ie=E.length;E+=`xref
+`;let ue=N.length;N+=`xref
 0 ${u.length+1}
 0000000000 65535 f 
-`;for(let b of Q)E+=`${String(b).padStart(10,"0")} 00000 n 
-`;E+=`trailer
+`;for(let b of Y)N+=`${String(b).padStart(10,"0")} 00000 n 
+`;N+=`trailer
 << /Size ${u.length+1} /Root ${C} 0 R /Info ${L} 0 R >>
 startxref
-${ie}
-%%EOF`;let re=new Uint8Array(E.length);for(let b=0;b<E.length;b+=1)re[b]=E.charCodeAt(b)&255;return re}function Ie(e){let[t,a]=String(e).split(","),s=/data:([^;]+)/.exec(t)?.[1]||"application/octet-stream",n=atob(a||""),i=new Uint8Array(n.length);for(let r=0;r<n.length;r+=1)i[r]=n.charCodeAt(r);return new Blob([i],{type:s})}async function bt(e,{maxSide:t=1400}={}){if(!e.generated)throw new Error("Generate a preview first.");let a=await new Promise((w,C)=>{let L=new Image;L.onload=()=>w(L),L.onerror=()=>C(new Error("Could not read the preview image.")),L.src=e.generated}),s=Math.min(1,t/Math.max(a.width,a.height)),n=Math.round(a.width*s),i=Math.max(64,Math.round(n*.11)),r=document.createElement("canvas");r.width=n,r.height=a.height*s+i;let u=r.getContext("2d");u.fillStyle="#ffffff",u.fillRect(0,0,r.width,r.height),u.drawImage(a,0,0,n,a.height*s),u.fillStyle="#2b2118",u.fillRect(0,r.height-i,n,i),u.fillStyle="#f6efe4";let d=Math.max(11,Math.round(n*.021));u.font=`600 ${d}px system-ui, sans-serif`;let g=(_+" ntomafashion.app").split(" "),h="",f=[];for(let w of g){let C=h?`${h} ${w}`:w;u.measureText(C).width>n-28?(f.push(h),h=w):h=C}h&&f.push(h);let S=d*1.25,x=r.height-i+(i-f.length*S)/2+d;for(let w of f)u.fillText(w,14,x,n-28),x+=S;return r.toDataURL("image/png")}function yt(e,t){let a=URL.createObjectURL(e),s=document.createElement("a");s.href=a,s.download=t,s.rel="noopener",document.body.appendChild(s),s.click(),s.remove(),setTimeout(()=>URL.revokeObjectURL(a),6e4)}async function vt(e){let t=await bt(e);yt(Ie(t),`ntoma-preview-${Te()}.png`)}async function wt(e){yt(new Blob([e],{type:"application/pdf"}),`ntoma-tailor-sheet-${Te()}.pdf`)}async function Ia(e,{title:t,text:a}={}){if(!navigator.canShare||!navigator.share)return{shared:!1,reason:"This browser cannot open a share sheet."};if(!navigator.canShare({files:e}))return{shared:!1,reason:"This browser cannot share files directly."};try{return await navigator.share({title:t||"Ntoma design",text:a||_,files:e}),{shared:!0}}catch(s){return s.name==="AbortError"?{shared:!1,cancelled:!0}:{shared:!1,reason:"Sharing failed on this device."}}}async function $t(e){let t=[];if(e.generated){let a=await bt(e);t.push(new File([Ie(a)],`ntoma-preview-${Te()}.png`,{type:"image/png"}))}return e.fabric&&t.push(new File([Ie(e.fabric)],"ntoma-fabric.jpg",{type:"image/jpeg"})),t.length?Ia(t,{title:"My Ntoma look"}):{shared:!1,reason:"Nothing to share yet."}}function Te(e=new Date){let t=a=>String(a).padStart(2,"0");return`${e.getFullYear()}${t(e.getMonth()+1)}${t(e.getDate())}-${t(e.getHours())}${t(e.getMinutes())}`}var X=[{id:"adjoa",name:"Adjoa",skin:"#6b4226",hair:"#1d1410",hairstyle:"wrap",outfit:"#7c4a2d",height:"average",build:"curvy"},{id:"esi",name:"Esi",skin:"#8d5a3b",hair:"#241a12",hairstyle:"braids",outfit:"#3f5d4a",height:"tall",build:"slim"},{id:"abena",name:"Abena",skin:"#4a2c1a",hair:"#171008",hairstyle:"afro",outfit:"#8a5a3c",height:"average",build:"full"},{id:"akua",name:"Akua",skin:"#a5714c",hair:"#2a1b12",hairstyle:"locs",outfit:"#4a4a6a",height:"average",build:"athletic"},{id:"ama",name:"Ama",skin:"#5c3823",hair:"#20150e",hairstyle:"wrap",outfit:"#6a4b6e",height:"petite",build:"slim"},{id:"yara",name:"Yara",skin:"#3c2415",hair:"#0f0a06",hairstyle:"braids",outfit:"#7a3b3b",height:"tall",build:"curvy"},{id:"serwaa",name:"Serwaa",skin:"#9a6644",hair:"#26180f",hairstyle:"bun",outfit:"#556b4f",height:"average",build:"average"},{id:"kofi",name:"Kofi",skin:"#6f4529",hair:"#191009",hairstyle:"short",outfit:"#3b4e63",height:"tall",build:"athletic"}];function ee(e){return X.find(t=>t.id===e)||null}function q(e){return`assets/characters/${e}.svg`}var Ce="ntoma.session.v2",St="ntoma.local-designs.v2";function xt(e=window.NTOMA_CONFIG||{}){let{supabaseUrl:t,supabasePublishableKey:a,gatewayUrl:s}=e,n=!!(t&&a),i=null,r=null,u=new Set;function d(){for(let p of u)p(c.session)}function g(p){i=p,l({session:p?{user:p.user,expires_at:p.expires_at}:null});try{p?localStorage.setItem(Ce,JSON.stringify(p)):localStorage.removeItem(Ce)}catch{}h(),d()}function h(){if(clearTimeout(r),!i?.refresh_token)return;let p=Math.max(15e3,(i.expires_at||0)*1e3-Date.now()-6e4);r=setTimeout(()=>w().catch(()=>{}),Math.min(p,55*6e4))}async function f(p,{method:y="GET",body:m,headers:$={},token:T,prefer:F}={}){if(!n)throw new Error("Cloud is not configured.");let O={apikey:a,...$},W=T||i?.access_token;W&&(O.Authorization=`Bearer ${W}`),m!==void 0&&(O["Content-Type"]="application/json"),F&&(O.Prefer=F);let U=await fetch(`${t}${p}`,{method:y,headers:O,body:m===void 0?void 0:JSON.stringify(m)}),ce=await U.text(),M=null;try{M=ce?JSON.parse(ce):null}catch{M=null}if(!U.ok){let da=M?.msg||M?.message||M?.error_description||M?.error||`Request failed (${U.status}).`,me=new Error(da);throw me.status=U.status,me.code=M?.error_code||M?.code,me}return M}async function S(p,y){let m=await f("/auth/v1/token?grant_type=password",{method:"POST",body:{email:p,password:y},prefer:void 0});return g({access_token:m.access_token,refresh_token:m.refresh_token,expires_at:Math.floor(Date.now()/1e3)+(m.expires_in||3600),user:m.user}),m.user}async function x(p,y){let m=await f("/auth/v1/signup",{method:"POST",body:{email:p,password:y}});return m?.access_token?(g({access_token:m.access_token,refresh_token:m.refresh_token,expires_at:Math.floor(Date.now()/1e3)+(m.expires_in||3600),user:m.user}),{user:m.user,needsConfirmation:!1}):{user:null,needsConfirmation:!0}}async function w(){if(!i?.refresh_token)return null;try{let p=await f("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:{refresh_token:i.refresh_token}});return g({access_token:p.access_token,refresh_token:p.refresh_token,expires_at:Math.floor(Date.now()/1e3)+(p.expires_in||3600),user:p.user}),i}catch(p){throw g(null),p}}async function C(){let p=i?.access_token;if(g(null),p)try{await f("/auth/v1/logout",{method:"POST",token:p})}catch{}}async function L(){if(!i)return null;if(i.expires_at*1e3-Date.now()<3e4)try{await w()}catch{return null}return i?.access_token||null}async function E(){if(!n)return null;let p=null;try{p=JSON.parse(localStorage.getItem(Ce)||"null")}catch{p=null}if(!p?.refresh_token)return null;i=p;try{return await w(),c.session}catch{return g(null),null}}async function Q(){let p=await f("/rest/v1/ntoma_designs?select=id,design,assets,created_at&order=created_at.desc");return Promise.all((p||[]).map(async y=>{let m={};return await Promise.all(J.map(async $=>{let T=y.assets?.[$];m[$]=T?await ie(T):null})),{...y.design,id:y.id,createdAt:y.created_at,assetPaths:y.assets||{},...m}}))}async function ie(p,y=3600){try{let m=await f(`/storage/v1/object/sign/ntoma-private/${kt(p)}`,{method:"POST",body:{expiresIn:y}}),$=m?.signedURL||m?.signedUrl;return $?`${t}/storage/v1${$}`:null}catch{return null}}async function re(p,y){let m=await fetch(`${t}/storage/v1/object/ntoma-private/${kt(p)}`,{method:"POST",headers:{apikey:a,Authorization:`Bearer ${i.access_token}`,"Content-Type":y.type||"image/jpeg","x-upsert":"false"},body:y});if(!m.ok){let $=`Upload failed (${m.status}).`;try{let T=await m.json();$=T.message||T.error||$}catch{}throw new Error($)}}async function b(p){return(await fetch(p)).blob()}async function P(p){let y=i?.user;if(!y)throw new Error("Sign in to save to your account.");let m=p.id||crypto.randomUUID(),$=[],T={...p.assetPaths||{}};try{for(let O of J){let W=p[O];if(!W||!String(W).startsWith("data:"))continue;let U=await b(W),ce=U.type==="image/png"?"png":U.type==="image/webp"?"webp":"jpg",M=`${y.id}/${m}/${O}.${ce}`;await re(M,U),T[O]=M,$.push(M)}let F={};for(let O of we)p[O]!==void 0&&(F[O]=p[O]);return p.id?await f(`/rest/v1/ntoma_designs?id=eq.${encodeURIComponent(p.id)}`,{method:"PATCH",body:{design:F,assets:T},prefer:"return=minimal"}):await f("/rest/v1/ntoma_designs",{method:"POST",body:{id:m,user_id:y.id,design:F,assets:T},prefer:"return=minimal"}),m}catch(F){throw $.length&&await fetch(`${t}/storage/v1/object/ntoma-private`,{method:"DELETE",headers:{apikey:a,Authorization:`Bearer ${i.access_token}`,"Content-Type":"application/json"},body:JSON.stringify({prefixes:$})}).catch(()=>{}),F}}async function H(p){let y=Object.values(p.assetPaths||{});if(y.length){let m=await fetch(`${t}/storage/v1/object/ntoma-private`,{method:"DELETE",headers:{apikey:a,Authorization:`Bearer ${i?.access_token}`,"Content-Type":"application/json"},body:JSON.stringify({prefixes:y})});if(!m.ok)throw new Error(`Could not delete the photos (${m.status}).`)}await f(`/rest/v1/ntoma_designs?id=eq.${encodeURIComponent(p.id)}`,{method:"DELETE"})}async function D(p){let y={};for(let m of we)p[m]!==void 0&&(y[m]=p[m]);y.favourite=!!p.favourite,await f(`/rest/v1/ntoma_designs?id=eq.${encodeURIComponent(p.id)}`,{method:"PATCH",body:{design:y},prefer:"return=minimal"})}return{enabled:n,supabaseUrl:t,gatewayUrl:s,get session(){return i},get user(){return i?.user||null},onAuthChange(p){return u.add(p),()=>u.delete(p)},signIn:S,signUp:x,signOut:C,refresh:w,restore:E,accessToken:L,listDesigns:Q,saveDesign:P,deleteDesign:H,setFavourite:D,signedUrl:ie}}function kt(e){return String(e).split("/").map(encodeURIComponent).join("/")}function R(){try{let e=JSON.parse(localStorage.getItem(St)||"[]");return Array.isArray(e)?e:[]}catch{return[]}}function Le(e){try{return localStorage.setItem(St,JSON.stringify(e)),{ok:!0}}catch{return{ok:!1,reason:"Your browser storage is full. Delete an old design or sign in to keep designs in the cloud."}}}function At(e){let t=R(),a={...e,id:e.id||`local-${crypto.randomUUID()}`,createdAt:e.createdAt||new Date().toISOString()},s=t.findIndex(i=>i.id===a.id);s>=0?t[s]=a:t.unshift(a);let n=Le(t);return n.ok||v(n.reason,"error"),n}function It(e){let t=R().filter(a=>a.id!==e);return Le(t),t}function Tt(e,t){let a=R(),s=a.find(n=>n.id===e);return s&&(s.favourite=t),Le(a),a}function Lt({baseUrl:e,getToken:t}){async function a(s,n,{signal:i}={}){let r=await t();if(!r){let f=new Error("Please sign in to create AI previews.");throw f.code="auth_required",f}let u=new AbortController,d=setTimeout(()=>u.abort(),9e4);i&&i.addEventListener("abort",()=>u.abort(),{once:!0});let g;try{g=await fetch(`${e}${s}`,{method:"POST",headers:{"Content-Type":"application/json",Authorization:`Bearer ${r}`},body:JSON.stringify(n),signal:u.signal})}catch(f){throw clearTimeout(d),f.name==="AbortError"?te("timeout"):te("network")}clearTimeout(d);let h=null;try{h=await g.json()}catch{h=null}if(!g.ok){let f=h?.code,S=te(f,g.status,h?.error);throw S.status=g.status,S.retryAfter=Number(g.headers.get("retry-after")||0)||null,S}return h}return{call:a,analyseFabric({fabricDataUrl:s,consent:n}){return a("/api/analyze-fabric",{consent:!!n,fabric:s})},generate({payload:s}){return a("/api/try-on",s)}}}var Ct={auth_required:"Please sign in to create AI previews.",session_expired:"Your session expired. Sign in again to continue.",account_locked:"This account is locked for deletion, so new previews are paused.",quota_user:"You have used today\u2019s previews for this account. Try again after midnight UTC.",quota_global:"Ntoma has hit its daily AI allowance. Please try again later.",concurrency:"A preview is already being created. Wait for it to finish, then try again.",busy:"A preview is already being created. Give it a moment.",image_rejected:"One of your photos could not be read safely. Try a JPG, PNG or WebP under 8 MB.",consent_required:"Please confirm consent before sending photos for a preview.",invalid_request:"Some design choices were not recognised. Adjust them and try again.",provider_error:"The image service could not finish this preview. Your fabric was not changed. Try again.",model_unavailable:"The image service is unavailable right now. Please try again later.",misconfigured:"AI previews are not configured on the server. This is a setup issue, not your photos.",cors:"This site is not allowed to call the AI service from here.",network:"Could not reach Ntoma. Check your connection and try again.",timeout:"The preview took too long. Try again \u2014 it may be busy.",unknown:"Something went wrong creating the preview. Nothing was saved."};function te(e,t,a){let s=Ct[e]?e:t===401?"session_expired":t===429?"quota_user":"unknown",n=new Error(Ct[s]);return n.code=e||s,s==="unknown"&&a&&(n.detail=String(a).slice(0,200)),n}function k(e,t,{cls:a="",loading:s="lazy",sizes:n}={}){let i=De(e);return i?`<img src="${i}" alt="${o(t)}" class="${o(a)}" loading="${o(s)}" decoding="async" ${n?`sizes="${o(n)}"`:""}>`:`<div class="img-fallback" role="img" aria-label="${o(t)} \u2014 image unavailable">Image unavailable</div>`}function Et(e){let t=new Date(e).getTime();if(!Number.isFinite(t))return"";let a=Date.now()-t,s=Math.round(a/6e4);if(s<1)return"just now";if(s<60)return`${s} min ago`;let n=Math.round(s/60);if(n<24)return`${n} h ago`;let i=Math.round(n/24);return i<30?`${i} d ago`:new Date(e).toLocaleDateString(void 0,{day:"numeric",month:"short",year:"numeric"})}function Mt(e,t){let a=s=>{let n=s.target.closest("[data-action]");if(!n||!e.contains(n)||s.target.closest("[data-stop]")&&!s.target.closest("[data-stop]").contains(n))return;let{dataset:i}=n;n.disabled||(n.tagName==="A"&&n.getAttribute("href")==="#"&&s.preventDefault(),t(i.action,i,s,n))};return e.addEventListener("click",a),()=>e.removeEventListener("click",a)}function Nt(e,t){let a=s=>{let n=s.target.closest("[data-input]");!n||!e.contains(n)||t(n.dataset.input,n.dataset,s,n)};return e.addEventListener("input",a),e.addEventListener("change",a),()=>{e.removeEventListener("input",a),e.removeEventListener("change",a)}}function Ot(e){let t=!!e.session?.user;return`
+${ue}
+%%EOF`;let pe=new Uint8Array(N.length);for(let b=0;b<N.length;b+=1)pe[b]=N.charCodeAt(b)&255;return pe}function Re(e){let[t,a]=String(e).split(","),n=/data:([^;]+)/.exec(t)?.[1]||"application/octet-stream",o=atob(a||""),s=new Uint8Array(o.length);for(let r=0;r<o.length;r+=1)s[r]=o.charCodeAt(r);return new Blob([s],{type:n})}async function Mt(e,{maxSide:t=1400}={}){if(!e.generated)throw new Error("Generate a preview first.");let a=await new Promise((w,C)=>{let L=new Image;L.onload=()=>w(L),L.onerror=()=>C(new Error("Could not read the preview image.")),L.src=e.generated}),n=Math.min(1,t/Math.max(a.width,a.height)),o=Math.round(a.width*n),s=Math.max(64,Math.round(o*.11)),r=document.createElement("canvas");r.width=o,r.height=a.height*n+s;let u=r.getContext("2d");u.fillStyle="#ffffff",u.fillRect(0,0,r.width,r.height),u.drawImage(a,0,0,o,a.height*n),u.fillStyle="#2b2118",u.fillRect(0,r.height-s,o,s),u.fillStyle="#f6efe4";let d=Math.max(11,Math.round(o*.021));u.font=`600 ${d}px system-ui, sans-serif`;let f=(_+" ntomafashion.app").split(" "),h="",g=[];for(let w of f){let C=h?`${h} ${w}`:w;u.measureText(C).width>o-28?(g.push(h),h=w):h=C}h&&g.push(h);let $=d*1.25,x=r.height-s+(s-g.length*$)/2+d;for(let w of g)u.fillText(w,14,x,o-28),x+=$;return r.toDataURL("image/png")}function Ot(e,t){let a=URL.createObjectURL(e),n=document.createElement("a");n.href=a,n.download=t,n.rel="noopener",document.body.appendChild(n),n.click(),n.remove(),setTimeout(()=>URL.revokeObjectURL(a),6e4)}async function _t(e){let t=await Mt(e);Ot(Re(t),`ntoma-preview-${Fe()}.png`)}async function Pt(e){Ot(new Blob([e],{type:"application/pdf"}),`ntoma-tailor-sheet-${Fe()}.pdf`)}async function en(e,{title:t,text:a}={}){if(!navigator.canShare||!navigator.share)return{shared:!1,reason:"This browser cannot open a share sheet."};if(!navigator.canShare({files:e}))return{shared:!1,reason:"This browser cannot share files directly."};try{return await navigator.share({title:t||"Ntoma design",text:a||_,files:e}),{shared:!0}}catch(n){return n.name==="AbortError"?{shared:!1,cancelled:!0}:{shared:!1,reason:"Sharing failed on this device."}}}async function Dt(e){let t=[];if(e.generated){let a=await Mt(e);t.push(new File([Re(a)],`ntoma-preview-${Fe()}.png`,{type:"image/png"}))}return e.fabric&&t.push(new File([Re(e.fabric)],"ntoma-fabric.jpg",{type:"image/jpeg"})),t.length?en(t,{title:"My Ntoma look"}):{shared:!1,reason:"Nothing to share yet."}}function Fe(e=new Date){let t=a=>String(a).padStart(2,"0");return`${e.getFullYear()}${t(e.getMonth()+1)}${t(e.getDate())}-${t(e.getHours())}${t(e.getMinutes())}`}var ee=[{id:"adjoa",name:"Adjoa",skin:"#6b4226",hair:"#1d1410",hairstyle:"wrap",outfit:"#7c4a2d",height:"average",build:"curvy"},{id:"esi",name:"Esi",skin:"#8d5a3b",hair:"#241a12",hairstyle:"braids",outfit:"#3f5d4a",height:"tall",build:"slim"},{id:"abena",name:"Abena",skin:"#4a2c1a",hair:"#171008",hairstyle:"afro",outfit:"#8a5a3c",height:"average",build:"full"},{id:"akua",name:"Akua",skin:"#a5714c",hair:"#2a1b12",hairstyle:"locs",outfit:"#4a4a6a",height:"average",build:"athletic"},{id:"ama",name:"Ama",skin:"#5c3823",hair:"#20150e",hairstyle:"wrap",outfit:"#6a4b6e",height:"petite",build:"slim"},{id:"yara",name:"Yara",skin:"#3c2415",hair:"#0f0a06",hairstyle:"braids",outfit:"#7a3b3b",height:"tall",build:"curvy"},{id:"serwaa",name:"Serwaa",skin:"#9a6644",hair:"#26180f",hairstyle:"bun",outfit:"#556b4f",height:"average",build:"average"},{id:"kofi",name:"Kofi",skin:"#6f4529",hair:"#191009",hairstyle:"short",outfit:"#3b4e63",height:"tall",build:"athletic"}];function te(e){return ee.find(t=>t.id===e)||null}function H(e){return`assets/characters/${e}.svg`}var Be="ntoma.session.v2",Ft="ntoma.local-designs.v2";function Bt(e=window.NTOMA_CONFIG||{}){let{supabaseUrl:t,supabasePublishableKey:a,gatewayUrl:n}=e,o=!!(t&&a),s=null,r=null,u=new Set;function d(){for(let p of u)p(c.session)}function f(p){s=p,l({session:p?{user:p.user,expires_at:p.expires_at}:null});try{p?localStorage.setItem(Be,JSON.stringify(p)):localStorage.removeItem(Be)}catch{}h(),d()}function h(){if(clearTimeout(r),!s?.refresh_token)return;let p=Math.max(15e3,(s.expires_at||0)*1e3-Date.now()-6e4);r=setTimeout(()=>w().catch(()=>{}),Math.min(p,55*6e4))}async function g(p,{method:v="GET",body:m,headers:k={},token:T,prefer:F}={}){if(!o)throw new Error("Cloud is not configured.");let O={apikey:a,...k},V=T||s?.access_token;V&&(O.Authorization=`Bearer ${V}`),m!==void 0&&(O["Content-Type"]="application/json"),F&&(O.Prefer=F);let U=await fetch(`${t}${p}`,{method:v,headers:O,body:m===void 0?void 0:JSON.stringify(m)}),he=await U.text(),E=null;try{E=he?JSON.parse(he):null}catch{E=null}if(!U.ok){let Ra=E?.msg||E?.message||E?.error_description||E?.error||`Request failed (${U.status}).`,Te=new Error(Ra);throw Te.status=U.status,Te.code=E?.error_code||E?.code,Te}return E}async function $(p,v){let m=await g("/auth/v1/token?grant_type=password",{method:"POST",body:{email:p,password:v},prefer:void 0});return f({access_token:m.access_token,refresh_token:m.refresh_token,expires_at:Math.floor(Date.now()/1e3)+(m.expires_in||3600),user:m.user}),m.user}async function x(p,v){let m=await g("/auth/v1/signup",{method:"POST",body:{email:p,password:v}});return m?.access_token?(f({access_token:m.access_token,refresh_token:m.refresh_token,expires_at:Math.floor(Date.now()/1e3)+(m.expires_in||3600),user:m.user}),{user:m.user,needsConfirmation:!1}):{user:null,needsConfirmation:!0}}async function w(){if(!s?.refresh_token)return null;try{let p=await g("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:{refresh_token:s.refresh_token}});return f({access_token:p.access_token,refresh_token:p.refresh_token,expires_at:Math.floor(Date.now()/1e3)+(p.expires_in||3600),user:p.user}),s}catch(p){throw f(null),p}}async function C(){let p=s?.access_token;if(f(null),p)try{await g("/auth/v1/logout",{method:"POST",token:p})}catch{}}async function L(){if(!s)return null;if(s.expires_at*1e3-Date.now()<3e4)try{await w()}catch{return null}return s?.access_token||null}async function N(){if(!o)return null;let p=null;try{p=JSON.parse(localStorage.getItem(Be)||"null")}catch{p=null}if(!p?.refresh_token)return null;s=p;try{return await w(),c.session}catch{return f(null),null}}async function Y(){let p=await g("/rest/v1/ntoma_designs?select=id,design,assets,created_at&order=created_at.desc");return Promise.all((p||[]).map(async v=>{let m={};return await Promise.all(X.map(async k=>{let T=v.assets?.[k];m[k]=T?await ue(T):null})),{...v.design,id:v.id,createdAt:v.created_at,assetPaths:v.assets||{},...m}}))}async function ue(p,v=3600){try{let m=await g(`/storage/v1/object/sign/ntoma-private/${Rt(p)}`,{method:"POST",body:{expiresIn:v}}),k=m?.signedURL||m?.signedUrl;return k?`${t}/storage/v1${k}`:null}catch{return null}}async function pe(p,v){let m=await fetch(`${t}/storage/v1/object/ntoma-private/${Rt(p)}`,{method:"POST",headers:{apikey:a,Authorization:`Bearer ${s.access_token}`,"Content-Type":v.type||"image/jpeg","x-upsert":"false"},body:v});if(!m.ok){let k=`Upload failed (${m.status}).`;try{let T=await m.json();k=T.message||T.error||k}catch{}throw new Error(k)}}async function b(p){return(await fetch(p)).blob()}async function P(p){let v=s?.user;if(!v)throw new Error("Sign in to save to your account.");let m=p.id||crypto.randomUUID(),k=[],T={...p.assetPaths||{}};try{for(let O of X){let V=p[O];if(!V||!String(V).startsWith("data:"))continue;let U=await b(V),he=U.type==="image/png"?"png":U.type==="image/webp"?"webp":"jpg",E=`${v.id}/${m}/${O}.${he}`;await pe(E,U),T[O]=E,k.push(E)}let F={};for(let O of Ee)p[O]!==void 0&&(F[O]=p[O]);return p.id?await g(`/rest/v1/ntoma_designs?id=eq.${encodeURIComponent(p.id)}`,{method:"PATCH",body:{design:F,assets:T},prefer:"return=minimal"}):await g("/rest/v1/ntoma_designs",{method:"POST",body:{id:m,user_id:v.id,design:F,assets:T},prefer:"return=minimal"}),m}catch(F){throw k.length&&await fetch(`${t}/storage/v1/object/ntoma-private`,{method:"DELETE",headers:{apikey:a,Authorization:`Bearer ${s.access_token}`,"Content-Type":"application/json"},body:JSON.stringify({prefixes:k})}).catch(()=>{}),F}}async function Q(p){let v=Object.values(p.assetPaths||{});if(v.length){let m=await fetch(`${t}/storage/v1/object/ntoma-private`,{method:"DELETE",headers:{apikey:a,Authorization:`Bearer ${s?.access_token}`,"Content-Type":"application/json"},body:JSON.stringify({prefixes:v})});if(!m.ok)throw new Error(`Could not delete the photos (${m.status}).`)}await g(`/rest/v1/ntoma_designs?id=eq.${encodeURIComponent(p.id)}`,{method:"DELETE"})}async function R(p){let v={};for(let m of Ee)p[m]!==void 0&&(v[m]=p[m]);v.favourite=!!p.favourite,await g(`/rest/v1/ntoma_designs?id=eq.${encodeURIComponent(p.id)}`,{method:"PATCH",body:{design:v},prefer:"return=minimal"})}return{enabled:o,supabaseUrl:t,gatewayUrl:n,get session(){return s},get user(){return s?.user||null},onAuthChange(p){return u.add(p),()=>u.delete(p)},signIn:$,signUp:x,signOut:C,refresh:w,restore:N,accessToken:L,listDesigns:Y,saveDesign:P,deleteDesign:Q,setFavourite:R,signedUrl:ue}}function Rt(e){return String(e).split("/").map(encodeURIComponent).join("/")}function D(){try{let e=JSON.parse(localStorage.getItem(Ft)||"[]");return Array.isArray(e)?e:[]}catch{return[]}}function je(e){try{return localStorage.setItem(Ft,JSON.stringify(e)),{ok:!0}}catch{return{ok:!1,reason:"Your browser storage is full. Delete an old design or sign in to keep designs in the cloud."}}}function jt(e){let t=D(),a={...e,id:e.id||`local-${crypto.randomUUID()}`,createdAt:e.createdAt||new Date().toISOString()},n=t.findIndex(s=>s.id===a.id);n>=0?t[n]=a:t.unshift(a);let o=je(t);return o.ok||y(o.reason,"error"),o}function Ut(e){let t=D().filter(a=>a.id!==e);return je(t),t}function Gt(e,t){let a=D(),n=a.find(o=>o.id===e);return n&&(n.favourite=t),je(a),a}function Qt({baseUrl:e,getToken:t}){async function a(n,o,{signal:s}={}){let r=await t();if(!r){let g=new Error("Please sign in to create AI previews.");throw g.code="auth_required",g}let u=new AbortController,d=setTimeout(()=>u.abort(),9e4);s&&s.addEventListener("abort",()=>u.abort(),{once:!0});let f;try{f=await fetch(`${e}${n}`,{method:"POST",headers:{"Content-Type":"application/json",Authorization:`Bearer ${r}`},body:JSON.stringify(o),signal:u.signal})}catch(g){throw clearTimeout(d),g.name==="AbortError"?ae("timeout"):ae("network")}clearTimeout(d);let h=null;try{h=await f.json()}catch{h=null}if(!f.ok){let g=h?.code,$=ae(g,f.status,h?.error);throw $.status=f.status,$.retryAfter=Number(f.headers.get("retry-after")||0)||null,$}return h}return{call:a,analyseFabric({fabricDataUrl:n,consent:o}){return a("/api/analyze-fabric",{consent:!!o,fabric:n})},generate({payload:n}){return a("/api/try-on",n)}}}var Yt={auth_required:"Please sign in to create AI previews.",session_expired:"Your session expired. Sign in again to continue.",account_locked:"This account is locked for deletion, so new previews are paused.",quota_user:"You have used today\u2019s previews for this account. Try again after midnight UTC.",quota_global:"Ntoma has hit its daily AI allowance. Please try again later.",concurrency:"A preview is already being created. Wait for it to finish, then try again.",busy:"A preview is already being created. Give it a moment.",image_rejected:"One of your photos could not be read safely. Try a JPG, PNG or WebP under 8 MB.",consent_required:"Please confirm consent before sending photos for a preview.",invalid_request:"Some design choices were not recognised. Adjust them and try again.",provider_error:"The image service could not finish this preview. Your fabric was not changed. Try again.",model_unavailable:"The image service is unavailable right now. Please try again later.",misconfigured:"AI previews are not configured on the server. This is a setup issue, not your photos.",cors:"This site is not allowed to call the AI service from here.",network:"Could not reach Ntoma. Check your connection and try again.",timeout:"The preview took too long. Try again \u2014 it may be busy.",unknown:"Something went wrong creating the preview. Nothing was saved."};function ae(e,t,a){let n=Yt[e]?e:t===401?"session_expired":t===429?"quota_user":"unknown",o=new Error(Yt[n]);return o.code=e||n,n==="unknown"&&a&&(o.detail=String(a).slice(0,200)),o}function S(e,t,{cls:a="",loading:n="lazy",sizes:o}={}){let s=Je(e);return s?`<img src="${s}" alt="${i(t)}" class="${i(a)}" loading="${i(n)}" decoding="async" ${o?`sizes="${i(o)}"`:""}>`:`<div class="img-fallback" role="img" aria-label="${i(t)} \u2014 image unavailable">Image unavailable</div>`}function qt(e){let t=new Date(e).getTime();if(!Number.isFinite(t))return"";let a=Date.now()-t,n=Math.round(a/6e4);if(n<1)return"just now";if(n<60)return`${n} min ago`;let o=Math.round(n/60);if(o<24)return`${o} h ago`;let s=Math.round(o/24);return s<30?`${s} d ago`:new Date(e).toLocaleDateString(void 0,{day:"numeric",month:"short",year:"numeric"})}function Ht(e,t){let a=n=>{let o=n.target.closest("[data-action]");if(!o||!e.contains(o)||n.target.closest("[data-stop]")&&!n.target.closest("[data-stop]").contains(o))return;let{dataset:s}=o;o.disabled||(o.tagName==="A"&&o.getAttribute("href")==="#"&&n.preventDefault(),t(s.action,s,n,o))};return e.addEventListener("click",a),()=>e.removeEventListener("click",a)}function Wt(e,t){let a=n=>{let o=n.target.closest("[data-input]");!o||!e.contains(o)||t(o.dataset.input,o.dataset,n,o)};return e.addEventListener("input",a),e.addEventListener("change",a),()=>{e.removeEventListener("input",a),e.removeEventListener("change",a)}}function Vt(e){let t=!!e.session?.user,a=Number(e.unreadCount||0);return`
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="topbar">
     <button class="brand" data-action="nav" data-page="home" aria-label="Ntoma home">ntoma<span>.</span></button>
@@ -34,39 +34,39 @@ ${ie}
       </button>
       <button class="btn btn-primary nav-cta" data-action="start-design">Start a design</button>
     </nav>
-  </header>`}function _t(e){return`
-  <nav class="bottomnav" aria-label="Primary">
-    ${[["home","Home","home"],["discover","Discover","grid"],["create","Create","spark"],["saved","Saved","heart"],["account","You","person"]].map(([a,s,n])=>`
-      <button class="tab ${e.page===a||a==="create"&&["style","fabric","character","create"].includes(e.page)?"active":""}"
-        data-action="nav" data-page="${a}" aria-current="${e.page===a?"page":"false"}">
-        <span class="tab-icon" aria-hidden="true">${Ta[n]}</span>
-        <span class="tab-label">${s}</span>
-      </button>`).join("")}
-  </nav>`}var Ta={home:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',grid:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',spark:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.9 5.4L19 10l-5.1 1.6L12 17l-1.9-5.4L5 10l5.1-1.6z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>',heart:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.6-7-9.5A4 4 0 0 1 12 7a4 4 0 0 1 7 3.5C19 15.4 12 20 12 20z"/></svg>',person:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5S20 17 20 21"/></svg>'};function Pt({compact:e=!1}={}){return`<p class="ai-notice" role="note"><span class="ai-dot" aria-hidden="true">\u2726</span> ${o(_)}${e?"":'<span class="ai-notice-extra">AI can change faces, proportions and print placement. Always check the original photo beside the result.</span>'}</p>`}function Dt(e){return e.toast?`<div class="toast-region" role="status" aria-live="polite">
-    <div class="toast toast-${o(e.toast.tone)}">${o(e.toast.message)}
+    <button class="icon-btn bell-btn" data-action="notif-open-panel" aria-label="${a?`${a} unread notification${a===1?"":"s"}`:"Notifications"}">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M6.5 10a5.5 5.5 0 0 1 11 0c0 4 1.4 5.4 1.9 6H4.6c.5-.6 1.9-2 1.9-6Z"/>
+        <path d="M10 19.2a2.2 2.2 0 0 0 4 0"/>
+      </svg>
+      ${a?'<span class="unread-dot" aria-hidden="true"></span>':""}
+    </button>
+  </header>`}function Kt({compact:e=!1}={}){return`<p class="ai-notice" role="note"><span class="ai-dot" aria-hidden="true">\u2726</span> ${i(_)}${e?"":'<span class="ai-notice-extra">AI can change faces, proportions and print placement. Always check the original photo beside the result.</span>'}</p>`}function Zt(e){return e.toast?`<div class="toast-region" role="status" aria-live="polite">
+    <div class="toast toast-${i(e.toast.tone)}">${i(e.toast.message)}
       <button class="toast-close" data-action="dismiss-toast" aria-label="Dismiss message">\xD7</button>
     </div>
-  </div>`:'<div class="toast-region" role="status" aria-live="polite"></div>'}function Ft(e){return e.busy?`<div class="busy" role="status" aria-live="assertive" aria-busy="true">
+  </div>`:'<div class="toast-region" role="status" aria-live="polite"></div>'}function Jt(e){return e.busy?`<div class="busy" role="status" aria-live="assertive" aria-busy="true">
     <div class="busy-card">
       <div class="spinner" aria-hidden="true"></div>
-      <p>${o(e.busy)}</p>
+      <p>${i(e.busy)}</p>
       <p class="small">Keep this screen open. Your photo is only sent to Cloudflare Workers AI with your consent.</p>
     </div>
-  </div>`:""}function Rt(e){return`<div class="character-strip" role="radiogroup" aria-label="Choose a Ntoma character">
-    ${X.map(t=>`
+  </div>`:""}function zt(e){return`<div class="character-strip" role="radiogroup" aria-label="Choose a Ntoma character">
+    ${ee.map(t=>`
       <button class="character-chip ${e===t.id?"selected":""}" role="radio" aria-checked="${e===t.id}"
-        data-action="pick-character" data-id="${o(t.id)}">
-        ${k(q(t.id),`${t.name}, a fictional Ntoma model`,{cls:"character-img"})}
-        <span>${o(t.name)}</span>
+        data-action="pick-character" data-id="${i(t.id)}">
+        ${S(H(t.id),`${t.name}, a fictional Ntoma model`,{cls:"character-img"})}
+        <span>${i(t.name)}</span>
       </button>`).join("")}
-  </div>`}function Ee(e,t="sm"){let a=e.generated||e.fabric;return a?k(a,`${I(e.styleId).name} preview`,{cls:`thumb ${t}`}):`<div class="thumb-art ${t}" aria-hidden="true">${B(e.styleId)}</div>`}function Me(e,{active:t,action:a,dataKey:s="value"}={}){return`<div class="chips" role="group">
-    ${e.map(n=>`<button class="chip ${t===n?"active":""}" data-action="${o(a)}" data-${s}="${o(n)}" aria-pressed="${t===n}">${o(n)}</button>`).join("")}
-  </div>`}function Bt(e=6){return`<div class="feed" aria-hidden="true">${Array.from({length:e}).map(()=>'<div class="skeleton-card"><div class="skeleton"></div></div>').join("")}</div>`}function Z({icon:e="\u2661",title:t,body:a,action:s}){return`<div class="empty">
+  </div>`}function Ue(e,t="sm"){let a=e.generated||e.fabric;return a?S(a,`${I(e.styleId).name} preview`,{cls:`thumb ${t}`}):`<div class="thumb-art ${t}" aria-hidden="true">${B(e.styleId)}</div>`}function Ge(e,{active:t,action:a,dataKey:n="value"}={}){return`<div class="chips" role="group">
+    ${e.map(o=>`<button class="chip ${t===o?"active":""}" data-action="${i(a)}" data-${n}="${i(o)}" aria-pressed="${t===o}">${i(o)}</button>`).join("")}
+  </div>`}function Xt(e=6){return`<div class="feed" aria-hidden="true">${Array.from({length:e}).map(()=>'<div class="skeleton-card"><div class="skeleton"></div></div>').join("")}</div>`}function Z({icon:e="\u2661",title:t,body:a,action:n}){return`<div class="empty">
     <div class="empty-icon" aria-hidden="true">${e}</div>
-    <h2>${o(t)}</h2>
-    <p>${o(a)}</p>
-    ${s||""}
-  </div>`}function jt(){return`<footer class="site-footer">
+    <h2>${i(t)}</h2>
+    <p>${i(a)}</p>
+    ${n||""}
+  </div>`}function ea(){return`<footer class="site-footer">
     <div>
       <strong>ntoma.</strong>
       <p>Ghana-inspired fashion inspiration, made on your phone.</p>
@@ -78,31 +78,79 @@ ${ie}
       <button class="link" data-action="nav" data-page="support">Support</button>
     </nav>
     <p class="small">AI-generated fashion inspiration \u2014 not a guarantee of actual fit, tailoring accuracy, fabric behavior, or final garment appearance.</p>
-  </footer>`}function ae(e,t,{title:a,help:s,useKey:n}={}){let i=e[t];return`<div class="card fabric-slot">
+  </footer>`}function ne(e,t,{title:a,help:n,useKey:o}={}){let s=e[t];return`<div class="card fabric-slot">
     <div class="fabric-slot-head">
-      <h3>${o(a)}</h3>
-      ${i?'<span class="pill pill-ok">Added</span>':'<span class="pill">Optional</span>'}
+      <h3>${i(a)}</h3>
+      ${s?'<span class="pill pill-ok">Added</span>':'<span class="pill">Optional</span>'}
     </div>
-    <p class="small">${o(s)}</p>
-    ${i?`<div class="fabric-preview">
-            ${k(i,a,{cls:"fabric-img"})}
+    <p class="small">${i(n)}</p>
+    ${s?`<div class="fabric-preview">
+            ${S(s,a,{cls:"fabric-img"})}
             <div class="fabric-actions">
               <label class="btn btn-secondary btn-sm">
                 Change photo
-                <input type="file" accept="image/jpeg,image/png,image/webp" data-input="pick-image" data-key="${o(t)}" hidden>
+                <input type="file" accept="image/jpeg,image/png,image/webp" data-input="pick-image" data-key="${i(t)}" hidden>
               </label>
-              <button class="btn btn-ghost btn-sm" data-action="remove-asset" data-key="${o(t)}">Remove</button>
+              <button class="btn btn-ghost btn-sm" data-action="remove-asset" data-key="${i(t)}">Remove</button>
             </div>
           </div>`:`<label class="uploader">
             <span class="uploader-icon" aria-hidden="true">\uFF0B</span>
             <span><strong>Add fabric photo</strong><small>JPG, PNG or WebP \xB7 up to 12 MB</small></span>
-            <input type="file" accept="image/jpeg,image/png,image/webp" data-input="pick-image" data-key="${o(t)}" hidden>
+            <input type="file" accept="image/jpeg,image/png,image/webp" data-input="pick-image" data-key="${i(t)}" hidden>
           </label>`}
-    ${n?`<label class="field"><span>Use this fabric for</span>
-            <select data-input="set-field" data-field="${o(n)}">
-              ${["Top","Skirt or trousers","Sleeves","Border or trim","Whole outfit"].map(r=>`<option ${e[n]===r?"selected":""}>${o(r)}</option>`).join("")}
+    ${o?`<label class="field"><span>Use this fabric for</span>
+            <select data-input="set-field" data-field="${i(o)}">
+              ${["Top","Skirt or trousers","Sleeves","Border or trim","Whole outfit"].map(r=>`<option ${e[o]===r?"selected":""}>${i(r)}</option>`).join("")}
             </select></label>`:""}
-  </div>`}function Ut(e){let t=e.catalogue.slice(0,4);return`<main id="main" class="wrap page page-home">
+  </div>`}var $e=[{page:"home",icon:"home",label:"Home"},{page:"discover",icon:"grid",label:"Discover"},{page:"create",icon:"plus",label:"Create a look",primary:!0},{page:"saved",icon:"heart",label:"Saved"},{page:"account",icon:"person",label:"You"}],tn=["style","fabric","character","create","compare","match"],an={home:'<path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6.2h-5V21H5a1 1 0 0 1-1-1z"/>',grid:'<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>',plus:'<path d="M12 5.5v13M5.5 12h13"/>',heart:'<path d="M12 20.3 4.9 13.4A4.6 4.6 0 0 1 11.4 6.8L12 7.4l.6-.6a4.6 4.6 0 0 1 6.5 6.6z"/>',person:'<circle cx="12" cy="8" r="3.7"/><path d="M4.8 20.5c0-3.8 3.3-6.2 7.2-6.2s7.2 2.4 7.2 6.2"/>'};function nn(e,t=""){return`<svg class="${t}" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor"
+    stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${an[e]}</svg>`}function on(e){let t=$e.findIndex(a=>a.page===e);return t>=0?t:tn.includes(e)?$e.findIndex(a=>a.page==="create"):-1}function ta(e){let t=on(e.page),n=100/$e.length,o=t<0?0:t*n+n/2;return`<nav class="curved-nav" aria-label="Primary" data-active="${t}">
+    <svg class="curved-nav-bg" viewBox="0 0 100 64" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="navSheen" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
+          <stop offset="1" stop-color="#ffffff" stop-opacity="1"/>
+        </linearGradient>
+      </defs>
+      <path d="M0,14 C18,14 20,44 50,44 C80,44 82,14 100,14 L100,64 L0,64 Z" fill="url(#navSheen)" stroke="rgba(36,26,18,0.09)" stroke-width="0.4" vector-effect="non-scaling-stroke"/>
+    </svg>
+
+    ${t>=0?`<span class="curved-nav-indicator" style="--x:${o}%" aria-hidden="true"></span>`:""}
+
+    <div class="curved-nav-slots">
+      ${$e.map((r,u)=>`<button
+          class="curved-nav-btn ${r.primary?"is-primary":""} ${u===t?"is-active":""}"
+          data-action="nav" data-page="${r.page}"
+          aria-label="${i(r.label)}"
+          aria-current="${u===t?"page":"false"}">
+          <span class="curved-nav-icon">${nn(r.icon)}</span>
+        </button>`).join("")}
+    </div>
+  </nav>`}var Qe="ntoma.onboarded.v1",Ye={id:"kente-portrait",src:"photos/kente-portrait-840.webp",srcset:"photos/kente-portrait-420.webp 420w, photos/kente-portrait-840.webp 840w",placeholder:"photos/kente-portrait-lqip.webp",alt:"Portrait of a Ghanaian woman in vibrant kente cloth with an afro hairstyle",credit:{photographer:"Pexels contributor"}},ke=[{photo:"kente-portrait",kicker:"Welcome to Ntoma",title:"Your cloth. Your story.",body:"Ntoma means cloth. Take a photo of your fabric and see it on a look before you cut."},{photo:"yellow-print-dress",kicker:"How it works",title:"Three taps to a look.",body:"Pick a style, add your fabric, choose a model. You get a preview and a tailor sheet you can share."},{photo:"blue-headwrap",kicker:"Made for you",title:"No photo of yourself needed.",body:"Start with a fictional model. Add your own photo only if you want to, and only with your consent."}];function aa({step:e=0,photos:t=[]}={}){let a=new Map(t.map(n=>[n.id,n]));return a.has(Ye.id)||a.set(Ye.id,Ye),`<div class="onboard" role="dialog" aria-modal="true" aria-label="Welcome to Ntoma">
+    <div class="onboard-track" style="--step:${e}">
+      ${ke.map((n,o)=>{let s=a.get(n.photo);return`<section class="onboard-slide ${o===e?"current":""}" aria-hidden="${o===e?"false":"true"}" ${o===e?"":"inert"}>
+          <div class="onboard-art" style="${s?`background-image:url(${i(s.placeholder)})`:""}">
+            ${s?`<img src="${i(s.src)}" srcset="${i(s.srcset)}" sizes="100vw" alt="${i(s.alt)}" fetchpriority="${o===0?"high":"low"}" decoding="async" width="840" height="1120">`:""}
+            <span class="onboard-credit">Licensed photo \xB7 ${s?i(s.credit.photographer):"Ntoma"}</span>
+          </div>
+          <div class="onboard-copy">
+            <p class="onboard-kicker">${i(n.kicker)}</p>
+            <h1 class="onboard-title">${i(n.title)}</h1>
+            <p class="onboard-body">${i(n.body)}</p>
+          </div>
+        </section>`}).join("")}
+    </div>
+
+    <div class="onboard-foot">
+      <div class="onboard-dots" role="tablist" aria-label="Onboarding steps">
+        ${ke.map((n,o)=>`<button class="onboard-dot ${o===e?"on":""}" role="tab" aria-selected="${o===e}" aria-label="Step ${o+1}" data-action="onboard-go" data-step="${o}"></button>`).join("")}
+      </div>
+      <div class="onboard-actions">
+        <button class="btn btn-ghost" data-action="onboard-skip">Skip</button>
+        ${e<ke.length-1?`<button class="btn btn-primary" data-action="onboard-next" data-step="${e+1}">Next</button>`:'<button class="btn btn-primary" data-action="onboard-done">Start designing</button>'}
+      </div>
+      <p class="onboard-legal">Photos are licensed stock, not Ntoma customers. Ntoma never implies they endorse it.</p>
+    </div>
+  </div>`}var qe=ke.length;var na="ntoma.notifications.v1";function oa(e,t){try{let a=localStorage.getItem(e);return a?JSON.parse(a):t}catch{return t}}function sa(e,t){try{return localStorage.setItem(e,JSON.stringify(t)),!0}catch{return!1}}var Se={"design-saved":{title:"Design saved",body:"Your design is in Saved. You can open it and make a tailor sheet any time."},"design-saved-local":{title:"Saved on this device",body:"Saved here only until you sign in. Sign in to keep it on all your devices."},"preview-ready":{title:"Your preview is ready",body:"The generated look is on screen. Read the notice below it before you take it to a tailor."},"sheet-ready":{title:"Tailor sheet ready",body:"Your sheet is ready to share. A tailor should still check fit and measure you before cutting."},"fabric-analysed":{title:"Fabric read",body:"Colours and pattern type are filled in. You can correct anything that looks wrong."},"sync-complete":{title:"Synced",body:"Your saved designs from this device are now on your account."},"sign-in":{title:"Signed in",body:"Your designs now follow you to any device you sign in on."},offline:{title:"You are offline",body:"Saved designs still open. Anything that needs the internet is paused until you reconnect."},"quota-paused":{title:"Daily previews used up",body:"The free previews reset tomorrow. Everything else still works."}};function J(){let e=oa(na,null);return Array.isArray(e)?e.filter(t=>t&&typeof t.id=="string"&&Se[t.kind]):[]}function oe(e){return sa(na,e.slice(0,40)),e.slice(0,40)}function ia(e,{dedupeKey:t=null,detail:a=""}={}){if(!Se[e])return J();let n=J();if(t){let o=n.find(s=>s.dedupeKey===t&&!s.read);if(o)return o.at=Date.now(),a&&(o.detail=String(a).slice(0,200)),oe(n)}return n.unshift({id:`${Date.now().toString(36)}-${Math.random().toString(36).slice(2,7)}`,kind:e,at:Date.now(),read:!1,dedupeKey:t,detail:a?String(a).slice(0,200):""}),oe(n)}function xe(){return J()}function se(e=J()){return e.filter(t=>!t.read).length}function ra(e){let t=J(),a=t.find(n=>n.id===e);return a&&!a.read&&(a.read=!0,oe(t)),t}function ca(){return oe(J().map(e=>({...e,read:!0})))}function la(){return oe([])}var da="ntoma.notifprefs.v1",sn=Object.freeze({"preview-ready":!0,"sheet-ready":!0,"design-saved":!1,"design-saved-local":!1,"fabric-analysed":!1,"sync-complete":!1,"sign-in":!1,offline:!0,"quota-paused":!0});function ie(){let e=oa(da,null);return{...sn,...e&&typeof e=="object"?e:{}}}function He(e,t){let a={...ie(),[e]:!!t};return sa(da,a),a}function ua(e,t=ie()){return t[e]!==!1}function pa(e,t=Date.now()){let a=Math.max(0,t-Number(e||0)),n=Math.floor(a/6e4);if(n<1)return"just now";if(n<60)return`${n} min ago`;let o=Math.floor(n/60);if(o<24)return o===1?"1 hour ago":`${o} hours ago`;let s=Math.floor(o/24);return s===1?"yesterday":s<7?`${s} days ago`:new Date(Number(e)).toLocaleDateString(void 0,{day:"numeric",month:"short"})}function ha(e){let t=e.catalogue.slice(0,4);return`<main id="main" class="wrap page page-home">
     <section class="hero">
       <div class="hero-copy">
         <p class="eyebrow">Ghana-inspired \xB7 made for your phone</p>
@@ -143,7 +191,7 @@ ${ie}
         </div>
         <button class="btn btn-ghost" data-action="nav" data-page="discover">See all \u2192</button>
       </div>
-      ${t.length?`<div class="feed feed-home">${t.map(Ne).join("")}</div>`:`<div class="card notice-card"><p><strong>The catalogue is still being verified.</strong> Ntoma only shows outfit photographs whose reuse rights and source we can evidence. A designer-uploaded catalogue is built and ready; it fills as makers publish their own looks.</p><button class="btn btn-secondary btn-sm" data-action="nav" data-page="discover">See what's available</button></div>`}
+      ${t.length?`<div class="feed feed-home">${t.map(We).join("")}</div>`:`<div class="card notice-card"><p><strong>The catalogue is still being verified.</strong> Ntoma only shows outfit photographs whose reuse rights and source we can evidence. A designer-uploaded catalogue is built and ready; it fills as makers publish their own looks.</p><button class="btn btn-secondary btn-sm" data-action="nav" data-page="discover">See what's available</button></div>`}
     </section>
 
     <section class="characters-teaser">
@@ -153,7 +201,7 @@ ${ie}
         <p class="sub">Eight fictional models in a range of skin tones and body shapes, drawn for Ntoma. No real person's face is used or scraped.</p>
       </div>
       <div class="character-row">
-        ${X.slice(0,6).map(a=>`<figure class="character-fig">${k(q(a.id),`${a.name}, a fictional Ntoma model`)}<figcaption>${o(a.name)}</figcaption></figure>`).join("")}
+        ${ee.slice(0,6).map(a=>`<figure class="character-fig">${S(H(a.id),`${a.name}, a fictional Ntoma model`)}<figcaption>${i(a.name)}</figcaption></figure>`).join("")}
       </div>
       <button class="btn btn-primary" data-action="start-design">Design with a character</button>
     </section>
@@ -164,37 +212,37 @@ ${ie}
         <h2>14 styles to make your own</h2>
       </div>
       <div class="styles-mini">
-        ${["kaba-slit","kaftan","evening-gown","smock-inspired","two-piece","a-line-gown"].map(a=>{let s=I(a);return`<button class="style-mini" data-action="start-style" data-style="${o(a)}">
-              <span class="style-mini-art">${B(s)}</span>
-              <strong>${o(s.name)}</strong>
+        ${["kaba-slit","kaftan","evening-gown","smock-inspired","two-piece","a-line-gown"].map(a=>{let n=I(a);return`<button class="style-mini" data-action="start-style" data-style="${i(a)}">
+              <span class="style-mini-art">${B(n)}</span>
+              <strong>${i(n.name)}</strong>
             </button>`}).join("")}
       </div>
     </section>
-  </main>`}function Ne(e){let t=e.match==="verified-exact"?'<span class="badge badge-verified">Verified exact</span>':e.match==="designer-submitted"?'<span class="badge badge-maker">Maker</span>':e.match==="verified-open"?'<span class="badge badge-open">Open licence</span>':'<span class="badge">Inspiration</span>';return`<article class="look-card">
-    <button class="look-image" data-action="open-look" data-id="${o(e.id)}" aria-label="Open ${o(e.title)}">
-      ${k(e.image.src,e.image.alt,{cls:"look-img",sizes:"(max-width:640px) 50vw, 260px"})}
+  </main>`}function We(e){let t=e.match==="verified-exact"?'<span class="badge badge-verified">Verified exact</span>':e.match==="designer-submitted"?'<span class="badge badge-maker">Maker</span>':e.match==="verified-open"?'<span class="badge badge-open">Open licence</span>':'<span class="badge">Inspiration</span>';return`<article class="look-card">
+    <button class="look-image" data-action="open-look" data-id="${i(e.id)}" aria-label="Open ${i(e.title)}">
+      ${S(e.image.src,e.image.alt,{cls:"look-img",sizes:"(max-width:640px) 50vw, 260px"})}
       ${t}
     </button>
     <div class="look-meta">
-      <strong>${o(e.title)}</strong>
-      <span>${o(e.designer)}${e.place?` \xB7 ${o(e.place)}`:""}</span>
-      <button class="icon-btn" data-action="like-look" data-id="${o(e.id)}" aria-label="Like ${o(e.title)}" aria-pressed="false">\u2661</button>
+      <strong>${i(e.title)}</strong>
+      <span>${i(e.designer)}${e.place?` \xB7 ${i(e.place)}`:""}</span>
+      <button class="icon-btn" data-action="like-look" data-id="${i(e.id)}" aria-label="Like ${i(e.title)}" aria-pressed="false">\u2661</button>
     </div>
-  </article>`}var Ca=["All","Traditional","Bridal","Church","Work","Occasion","Everyday"],La=["All","Dress","Two-piece","Top","Bottom","Outerwear"];function Ht(e){let{looks:t,source:a,blocked:s}={looks:_a(e),source:e.catalogueSource,blocked:e.catalogueError};return`<main id="main" class="wrap page">
+  </article>`}var rn=["All","Traditional","Bridal","Church","Work","Occasion","Everyday"],cn=["All","Dress","Two-piece","Top","Bottom","Outerwear"];function ma(e){let{looks:t,source:a,blocked:n}={looks:hn(e),source:e.catalogueSource,blocked:e.catalogueError};return`<main id="main" class="wrap page">
     ${G("Discover","Real looks, with their sources","Outfits from makers who listed them, and openly licensed cloth photography. Tap any look for its source and licence. Ntoma never hotlinks or hides where an image came from.")}
 
     <div class="filterbar" role="group" aria-label="Filter looks">
       <div class="filter-scroll">
-        ${Me(Ca,{active:e.feedFilter.occasion,action:"filter-occasion"})}
+        ${Ge(rn,{active:e.feedFilter.occasion,action:"filter-occasion"})}
       </div>
       <div class="row-between">
         <label class="field inline">
           <span class="sr-only">Search looks</span>
-          <input type="search" placeholder="Search kaba, kente, gown\u2026" value="${o(e.feedFilter.q)}" data-input="filter-q">
+          <input type="search" placeholder="Search kaba, kente, gown\u2026" value="${i(e.feedFilter.q)}" data-input="filter-q">
         </label>
         <span class="small muted">${t.length} look${t.length===1?"":"s"}</span>
       </div>
-      <div class="filter-scroll">${Me(La,{active:e.feedFilter.garment,action:"filter-garment"})}</div>
+      <div class="filter-scroll">${Ge(cn,{active:e.feedFilter.garment,action:"filter-garment"})}</div>
     </div>
 
     <div class="match-cta card card-tint">
@@ -205,20 +253,20 @@ ${ie}
       <button class="btn btn-primary" data-action="nav" data-page="match">Match my fabric</button>
     </div>
 
-    ${e.catalogueStatus==="loading"?Bt(6):""}
-    ${e.catalogueStatus==="ready"&&t.length?`<div class="feed">${t.map(Ne).join("")}</div>`:""}
+    ${e.catalogueStatus==="loading"?Xt(6):""}
+    ${e.catalogueStatus==="ready"&&t.length?`<div class="feed">${t.map(We).join("")}</div>`:""}
     ${e.catalogueStatus==="ready"&&!t.length?Z({icon:"\u25C7",title:"No looks match those filters",body:"Try \u201CAll\u201D or clear the search. The catalogue grows as makers publish their own outfits.",action:'<button class="btn btn-secondary" data-action="clear-filters">Clear filters</button>'}):""}
-    ${e.catalogueStatus==="error"?Z({icon:"!",title:"The catalogue could not load",body:s||"Check your connection and try again.",action:'<button class="btn btn-secondary" data-action="reload-catalogue">Try again</button>'}):""}
+    ${e.catalogueStatus==="error"?Z({icon:"!",title:"The catalogue could not load",body:n||"Check your connection and try again.",action:'<button class="btn btn-secondary" data-action="reload-catalogue">Try again</button>'}):""}
 
     <p class="source-note">
       ${a==="live"?"Listings are published by their makers to Ntoma. Rights are declared at upload and can be withdrawn at any time.":a==="static"?"Showing the bundled, reviewed snapshot. Publisher-submitted listings appear once the catalogue table is live.":"Catalogue unavailable."}
-      ${s?` <strong>${o(s)}</strong>`:""}
+      ${n?` <strong>${i(n)}</strong>`:""}
     </p>
-  </main>`}function Yt(e){let t=e.design,a=e.match;return`<main id="main" class="wrap page">
+  </main>`}function ba(e){let t=e.design,a=e.match;return`<main id="main" class="wrap page">
     ${G("Fabric match","Find looks in the same cloth","We compare the photo with catalogue looks using a simple, explainable colour-and-pattern signature. It can be wrong about folds, lighting and scale \u2014 so a match is only \u201Cverified exact\u201D when the cloth identity itself was confirmed.")}
     <div class="two-col">
       <div>
-        ${ae(t,"fabric",{title:"Your fabric photo",help:"Lay the cloth flat or hold it evenly lit. Include enough of the repeat pattern to see the motif."})}
+        ${ne(t,"fabric",{title:"Your fabric photo",help:"Lay the cloth flat or hold it evenly lit. Include enough of the repeat pattern to see the motif."})}
         <div class="card">
           <h3>Permission</h3>
           <label class="check">
@@ -228,18 +276,18 @@ ${ie}
           <button class="btn btn-primary btn-block" data-action="run-match" ${t.fabric?"":"disabled"} ${t.matchConsent?"":"disabled"}>
             ${a?.status==="ok"?"Match again":"Compare with catalogue"}
           </button>
-          <p class="small muted">${o(Ve)}</p>
+          <p class="small muted">${i(ct)}</p>
         </div>
       </div>
       <div>
-        ${Ea(e)}
+        ${ln(e)}
       </div>
     </div>
     <div class="sticky-actions">
       <button class="btn btn-secondary" data-action="nav" data-page="discover">Back to discover</button>
       <button class="btn btn-primary" data-action="design-from-fabric">Design my own version</button>
     </div>
-  </main>`}function Ea(e){let t=e.match;if(!t)return`<div class="card placeholder-card">
+  </main>`}function ln(e){let t=e.match;if(!t)return`<div class="card placeholder-card">
       <h3>No comparison yet</h3>
       <p class="small">Add a fabric photo and agree to the comparison. Results show three honest states:</p>
       <ul class="legend">
@@ -247,67 +295,67 @@ ${ie}
         <li><span class="dot dot-unverified"></span><strong>Visually similar \u2014 unverified</strong> \u2014 looks alike; not proven to be the same cloth.</li>
         <li><span class="dot dot-none"></span><strong>No exact match found</strong> \u2014 nothing close in the catalogue.</li>
       </ul>
-    </div>`;if(t.status==="error")return`<div class="card notice-card"><h3>Could not compare</h3><p>${o(t.reason)}</p></div>`;let a=t.results.some(n=>n.band==="verified-exact"),s=t.results.filter(n=>n.band!=="verified-exact");return`<div class="card">
-      <div class="match-summary band-${o(t.best?.band||"no-close-match")}">
-        <strong>${o(t.best?ue[t.best.band]:"No exact match found")}</strong>
-        <p>${o(t.summary)}</p>
+    </div>`;if(t.status==="error")return`<div class="card notice-card"><h3>Could not compare</h3><p>${i(t.reason)}</p></div>`;let a=t.results.some(o=>o.band==="verified-exact"),n=t.results.filter(o=>o.band!=="verified-exact");return`<div class="card">
+      <div class="match-summary band-${i(t.best?.band||"no-close-match")}">
+        <strong>${i(t.best?be[t.best.band]:"No exact match found")}</strong>
+        <p>${i(t.summary)}</p>
       </div>
       ${a?`<h3 class="mt">Verified exact matches</h3>
-             <div class="result-list">${t.results.filter(n=>n.band==="verified-exact").map(Gt).join("")}</div>`:'<p class="small note-none">No verified exact match was found. The looks below are leads only.</p>'}
-      ${s.length&&!a?`<h3 class="mt">Visually similar \u2014 unverified</h3><div class="result-list">${s.map(Gt).join("")}</div>`:""}
-      <p class="small muted">Compared ${t.compared} look${t.compared===1?"":"s"}${t.skipped?`; ${t.skipped} had no comparable image`:""}. Signature version ${o(t.algorithm)}. Similarity is a visual ranking, not a probability that the cloth is identical.</p>
-    </div>`}function Gt(e){return`<div class="result-row">
-    ${k(e.look.image.src,e.look.image.alt,{cls:"result-img"})}
+             <div class="result-list">${t.results.filter(o=>o.band==="verified-exact").map(fa).join("")}</div>`:'<p class="small note-none">No verified exact match was found. The looks below are leads only.</p>'}
+      ${n.length&&!a?`<h3 class="mt">Visually similar \u2014 unverified</h3><div class="result-list">${n.map(fa).join("")}</div>`:""}
+      <p class="small muted">Compared ${t.compared} look${t.compared===1?"":"s"}${t.skipped?`; ${t.skipped} had no comparable image`:""}. Signature version ${i(t.algorithm)}. Similarity is a visual ranking, not a probability that the cloth is identical.</p>
+    </div>`}function fa(e){return`<div class="result-row">
+    ${S(e.look.image.src,e.look.image.alt,{cls:"result-img"})}
     <div class="result-body">
-      <strong>${o(e.look.title)}</strong>
-      <span class="small">${o(e.look.designer)} \xB7 ${o(e.look.rights.licence)}</span>
-      <span class="band-tag band-${o(e.band)}">${o(e.bandLabel)}</span>
-      <details class="why"><summary>Why this result?</summary><p class="small">${o(e.bandExplanation)}</p><p class="small">Colour-and-pattern similarity ${(e.score*100).toFixed(0)}%.</p></details>
+      <strong>${i(e.look.title)}</strong>
+      <span class="small">${i(e.look.designer)} \xB7 ${i(e.look.rights.licence)}</span>
+      <span class="band-tag band-${i(e.band)}">${i(e.bandLabel)}</span>
+      <details class="why"><summary>Why this result?</summary><p class="small">${i(e.bandExplanation)}</p><p class="small">Colour-and-pattern similarity ${(e.score*100).toFixed(0)}%.</p></details>
       <div class="row-actions">
-        <button class="btn btn-secondary btn-sm" data-action="open-look" data-id="${o(e.look.id)}">See details</button>
-        <button class="btn btn-primary btn-sm" data-action="use-look-style" data-id="${o(e.look.id)}">Design like this</button>
+        <button class="btn btn-secondary btn-sm" data-action="open-look" data-id="${i(e.look.id)}">See details</button>
+        <button class="btn btn-primary btn-sm" data-action="use-look-style" data-id="${i(e.look.id)}">Design like this</button>
       </div>
     </div>
-  </div>`}function qt(e,t){if(!t)return"";let a=(t.styles||[]).map(s=>I(s).name).join(", ");return`<div class="sheet-backdrop" data-action="close-sheet">
+  </div>`}function ya(e,t){if(!t)return"";let a=(t.styles||[]).map(n=>I(n).name).join(", ");return`<div class="sheet-backdrop" data-action="close-sheet">
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="look-title" data-stop>
       <button class="sheet-close" data-action="close-sheet" aria-label="Close">\xD7</button>
-      <div class="sheet-media">${k(t.image.src,t.image.alt,{cls:"sheet-img",loading:"eager"})}</div>
+      <div class="sheet-media">${S(t.image.src,t.image.alt,{cls:"sheet-img",loading:"eager"})}</div>
       <div class="sheet-body">
-        <span class="band-tag band-${o(t.match)}">${o(Na(t.match))}</span>
-        <h2 id="look-title">${o(t.title)}</h2>
-        <p class="sub">${o(t.designer)}${t.place?` \xB7 ${o(t.place)}`:""}</p>
-        ${t.occasions?.length?`<p class="small">Occasions: ${o(t.occasions.join(", "))}</p>`:""}
-        ${t.garmentTypes?.length?`<p class="small">Garment: ${o(t.garmentTypes.join(", "))}</p>`:""}
-        ${Ma(t)?'<p class="small muted">Illustrated house look \u2014 drawn by Ntoma, not a photograph of a real garment or a real person.</p>':""}
-        ${a?`<p class="small">Ntoma styles: ${o(a)}</p>`:""}
+        <span class="band-tag band-${i(t.match)}">${i(un(t.match))}</span>
+        <h2 id="look-title">${i(t.title)}</h2>
+        <p class="sub">${i(t.designer)}${t.place?` \xB7 ${i(t.place)}`:""}</p>
+        ${t.occasions?.length?`<p class="small">Occasions: ${i(t.occasions.join(", "))}</p>`:""}
+        ${t.garmentTypes?.length?`<p class="small">Garment: ${i(t.garmentTypes.join(", "))}</p>`:""}
+        ${dn(t)?'<p class="small muted">Illustrated house look \u2014 drawn by Ntoma, not a photograph of a real garment or a real person.</p>':""}
+        ${a?`<p class="small">Ntoma styles: ${i(a)}</p>`:""}
         <div class="rights-box">
           <h3>Image rights &amp; source</h3>
-          <p class="small"><strong>Licence:</strong> ${o(t.rights.licence)}</p>
-          <p class="small"><strong>Credit:</strong> ${o(t.rights.credit)}</p>
-          <p class="small"><strong>Source:</strong> <a href="${o(t.rights.source)}" target="_blank" rel="noopener noreferrer">${o(Oa(t.rights.source))}</a></p>
-          ${t.rights.verifiedAt?`<p class="small"><strong>Rights verified:</strong> ${o(t.rights.verifiedAt)}</p>`:""}
+          <p class="small"><strong>Licence:</strong> ${i(t.rights.licence)}</p>
+          <p class="small"><strong>Credit:</strong> ${i(t.rights.credit)}</p>
+          <p class="small"><strong>Source:</strong> <a href="${i(t.rights.source)}" target="_blank" rel="noopener noreferrer">${i(pn(t.rights.source))}</a></p>
+          ${t.rights.verifiedAt?`<p class="small"><strong>Rights verified:</strong> ${i(t.rights.verifiedAt)}</p>`:""}
           ${t.match==="verified-exact"?`<p class="small"><strong>Print identity:</strong> confirmed against the maker's cloth record.</p>`:'<p class="small"><strong>Print identity:</strong> not confirmed. This is inspiration, not proof of the same cloth.</p>'}
         </div>
         <div class="sheet-actions">
-          <button class="btn btn-primary" data-action="try-this-look" data-id="${o(t.id)}">Try this style on</button>
-          <button class="btn btn-secondary" data-action="use-look-style" data-id="${o(t.id)}">Design a look like this</button>
-          <button class="btn btn-secondary" data-action="like-look" data-id="${o(t.id)}" aria-pressed="${Qt(e,t.id)}">${Qt(e,t.id)?"\u2665 Saved":"\u2661 Save to favourites"}</button>
+          <button class="btn btn-primary" data-action="try-this-look" data-id="${i(t.id)}">Try this style on</button>
+          <button class="btn btn-secondary" data-action="use-look-style" data-id="${i(t.id)}">Design a look like this</button>
+          <button class="btn btn-secondary" data-action="like-look" data-id="${i(t.id)}" aria-pressed="${ga(e,t.id)}">${ga(e,t.id)?"\u2665 Saved":"\u2661 Save to favourites"}</button>
         </div>
         <p class="small muted">Ntoma does not host or copy unlicensed photography. If you own an image here and want it removed, use Support and it will be unpublished.</p>
       </div>
     </div>
-  </div>`}function Ma(e){return!!(e&&/Ntoma original illustration/i.test(String(e.rights?.licence||"")))}function Na(e){return{"verified-exact":"Verified exact print match","verified-open":"Openly licensed photograph","designer-submitted":"Submitted by the maker","generated-inspiration":"Inspiration"}[e]||"Inspiration"}function Oa(e){try{let t=new URL(e);return`${t.host}${t.pathname==="/"?"":t.pathname}`.slice(0,60)}catch{return e}}function Qt(e,t){return e.designs.some(a=>a.likedLookIds?.includes(t))}function G(e,t,a){return`<div class="page-head">
-    <p class="eyebrow">${o(e)}</p>
-    <h1>${o(t)}</h1>
-    ${a?`<p class="sub">${o(a)}</p>`:""}
-  </div>`}function _a(e){let{occasion:t,garment:a,q:s}=e.feedFilter,n=s.trim().toLowerCase();return e.catalogue.filter(i=>!(t!=="All"&&!(i.occasions||[]).includes(t)||a!=="All"&&!(i.garmentTypes||[]).includes(a)||n&&![i.title,i.designer,...i.styles||[],...i.fabricFamilies||[],...i.occasions||[]].join(" ").toLowerCase().includes(n)))}var Vt=[["style","Style"],["fabric","Fabric"],["character","Model"],["create","Preview"]];function ge(e){let t=Vt.findIndex(([a])=>a===e);return`<nav class="step-rail" aria-label="Design steps">
-    ${Vt.map(([a,s],n)=>`
-      <button class="step ${a===e?"active":""} ${n<t?"done":""}"
-        data-action="nav" data-page="${a}" ${n>t+0?'aria-disabled="true" tabindex="-1"':""}>
-        <span class="step-num">${n<t?"\u2713":n+1}</span><span>${s}</span>
+  </div>`}function dn(e){return!!(e&&/Ntoma original illustration/i.test(String(e.rights?.licence||"")))}function un(e){return{"verified-exact":"Verified exact print match","verified-open":"Openly licensed photograph","designer-submitted":"Submitted by the maker","generated-inspiration":"Inspiration"}[e]||"Inspiration"}function pn(e){try{let t=new URL(e);return`${t.host}${t.pathname==="/"?"":t.pathname}`.slice(0,60)}catch{return e}}function ga(e,t){return e.designs.some(a=>a.likedLookIds?.includes(t))}function G(e,t,a){return`<div class="page-head">
+    <p class="eyebrow">${i(e)}</p>
+    <h1>${i(t)}</h1>
+    ${a?`<p class="sub">${i(a)}</p>`:""}
+  </div>`}function hn(e){let{occasion:t,garment:a,q:n}=e.feedFilter,o=n.trim().toLowerCase();return e.catalogue.filter(s=>!(t!=="All"&&!(s.occasions||[]).includes(t)||a!=="All"&&!(s.garmentTypes||[]).includes(a)||o&&![s.title,s.designer,...s.styles||[],...s.fabricFamilies||[],...s.occasions||[]].join(" ").toLowerCase().includes(o)))}var va=[["style","Style"],["fabric","Fabric"],["character","Model"],["create","Preview"]];function Ae(e){let t=va.findIndex(([a])=>a===e);return`<nav class="step-rail" aria-label="Design steps">
+    ${va.map(([a,n],o)=>`
+      <button class="step ${a===e?"active":""} ${o<t?"done":""}"
+        data-action="nav" data-page="${a}" ${o>t+0?'aria-disabled="true" tabindex="-1"':""}>
+        <span class="step-num">${o<t?"\u2713":o+1}</span><span>${n}</span>
       </button>`).join('<span class="step-line" aria-hidden="true"></span>')}
-  </nav>`}function Wt(e){let t=e.design,a=e.recommendAnswers||{},s=e.suggestions||[];return`<main id="main" class="wrap page">
-    ${ge("style")}
+  </nav>`}function wa(e){let t=e.design,a=e.recommendAnswers||{},n=e.suggestions||[];return`<main id="main" class="wrap page">
+    ${Ae("style")}
     <div class="page-head">
       <p class="eyebrow">Step 1 \xB7 Style</p>
       <h1>Choose your look</h1>
@@ -320,54 +368,54 @@ ${ie}
         <p class="small">These are starting ideas based on your answers \u2014 not an analysis of your fabric photo, and never a promise that you have enough fabric. Confirm with your tailor before cutting.</p>
         <div class="grid-2">
           <label class="field"><span>Occasion</span>
-            <select data-input="set-recommend" data-key="occasion">${lt.map(n=>`<option ${a.occasion===n?"selected":""}>${o(n)}</option>`).join("")}</select>
+            <select data-input="set-recommend" data-key="occasion">${xt.map(o=>`<option ${a.occasion===o?"selected":""}>${i(o)}</option>`).join("")}</select>
           </label>
           <label class="field"><span>Fabric type</span>
-            <select data-input="set-recommend" data-key="fabric">${dt.map(n=>`<option ${a.fabric===n?"selected":""}>${o(n)}</option>`).join("")}</select>
+            <select data-input="set-recommend" data-key="fabric">${At.map(o=>`<option ${a.fabric===o?"selected":""}>${i(o)}</option>`).join("")}</select>
           </label>
           <label class="field"><span>Does it stretch?</span>
-            <select data-input="set-recommend" data-key="stretch">${ut.map(n=>`<option ${a.stretch===n?"selected":""}>${o(n)}</option>`).join("")}</select>
+            <select data-input="set-recommend" data-key="stretch">${It.map(o=>`<option ${a.stretch===o?"selected":""}>${i(o)}</option>`).join("")}</select>
           </label>
           <label class="field"><span>Preferred fit</span>
-            <select data-input="set-recommend" data-key="fit">${xe.map(n=>`<option ${a.fit===n?"selected":""}>${o(n)}</option>`).join("")}</select>
+            <select data-input="set-recommend" data-key="fit">${Pe.map(o=>`<option ${a.fit===o?"selected":""}>${i(o)}</option>`).join("")}</select>
           </label>
           <label class="field"><span>Outfit preference</span>
-            <select data-input="set-recommend" data-key="garment">${pt.map(n=>`<option ${a.garment===n?"selected":""}>${o(n)}</option>`).join("")}</select>
+            <select data-input="set-recommend" data-key="garment">${Tt.map(o=>`<option ${a.garment===o?"selected":""}>${i(o)}</option>`).join("")}</select>
           </label>
           <label class="field"><span>Preferred sleeves</span>
-            <select data-input="set-recommend" data-key="sleeve">${ht.map(n=>`<option ${a.sleeve===n?"selected":""}>${o(n)}</option>`).join("")}</select>
+            <select data-input="set-recommend" data-key="sleeve">${Ct.map(o=>`<option ${a.sleeve===o?"selected":""}>${i(o)}</option>`).join("")}</select>
           </label>
         </div>
         <button class="btn btn-secondary" data-action="suggest-styles">Suggest styles</button>
-        ${s.length?`<div class="suggestions">${s.map(({i:n,reasons:i})=>{let r=Y[n];return`<button class="suggestion" data-action="pick-style" data-style="${o(r.id)}" data-apply-sleeve="${o(a.sleeve||"")}">
+        ${n.length?`<div class="suggestions">${n.map(({i:o,reasons:s})=>{let r=q[o];return`<button class="suggestion" data-action="pick-style" data-style="${i(r.id)}" data-apply-sleeve="${i(a.sleeve||"")}">
                     <span class="suggestion-art">${B(r)}</span>
-                    <span><strong>${o(r.name)}</strong><small>${o(i.slice(0,2).join(" \xB7 ")||"An idea from our collection")}</small></span>
+                    <span><strong>${i(r.name)}</strong><small>${i(s.slice(0,2).join(" \xB7 ")||"An idea from our collection")}</small></span>
                   </button>`}).join("")}</div>`:""}
       </details>
     </section>
 
     <div class="chips" role="group" aria-label="Filter by occasion">
-      ${Pa.map(n=>`<button class="chip ${e.styleFilter===n?"active":""}" data-action="filter-styles" data-value="${o(n)}">${o(n)}</button>`).join("")}
+      ${fn.map(o=>`<button class="chip ${e.styleFilter===o?"active":""}" data-action="filter-styles" data-value="${i(o)}">${i(o)}</button>`).join("")}
     </div>
 
     <div class="style-grid">
-      ${Y.filter(n=>e.styleFilter==="All"||n.tags.includes(e.styleFilter)).map(n=>Da(n,t.styleId===n.id)).join("")}
+      ${q.filter(o=>e.styleFilter==="All"||o.tags.includes(e.styleFilter)).map(o=>gn(o,t.styleId===o.id)).join("")}
     </div>
 
     <div class="sticky-actions">
       <button class="btn btn-ghost" data-action="nav" data-page="home">Cancel</button>
       <button class="btn btn-primary" data-action="nav" data-page="fabric">Next: fabric \u2192</button>
     </div>
-  </main>`}var Pa=["All","Traditional","Bridal","Church","Work","Occasion","Everyday"];function Da(e,t){return`<button class="style-card ${t?"selected":""}" data-action="pick-style" data-style="${o(e.id)}" aria-pressed="${t}">
+  </main>`}var fn=["All","Traditional","Bridal","Church","Work","Occasion","Everyday"];function gn(e,t){return`<button class="style-card ${t?"selected":""}" data-action="pick-style" data-style="${i(e.id)}" aria-pressed="${t}">
     <span class="style-card-art">${B(e)}</span>
     <span class="style-card-body">
-      <strong>${o(e.name)}</strong>
-      <span class="small">${o(e.blurb)}</span>
-      <span class="tag-row">${e.tags.slice(0,2).map(a=>`<span class="tag">${o(a)}</span>`).join("")}</span>
+      <strong>${i(e.name)}</strong>
+      <span class="small">${i(e.blurb)}</span>
+      <span class="tag-row">${e.tags.slice(0,2).map(a=>`<span class="tag">${i(a)}</span>`).join("")}</span>
     </span>
     ${t?'<span class="style-check" aria-hidden="true">\u2713</span>':""}
-  </button>`}function Kt(e){let t=e.design;return`<main id="main" class="wrap page">
-    ${ge("fabric")}
+  </button>`}function $a(e){let t=e.design;return`<main id="main" class="wrap page">
+    ${Ae("fabric")}
     <div class="page-head">
       <p class="eyebrow">Step 2 \xB7 Fabric</p>
       <h1>Add your fabric</h1>
@@ -375,16 +423,16 @@ ${ie}
     </div>
     <div class="two-col">
       <div>
-        ${ae(t,"fabric",{title:"Main fabric",help:"Lay it flat and smooth, in daylight if possible. Show enough repeats of the pattern to see the motif."})}
+        ${ne(t,"fabric",{title:"Main fabric",help:"Lay it flat and smooth, in daylight if possible. Show enough repeats of the pattern to see the motif."})}
         ${e.fabricColours?.length?`<div class="card">
               <h3>Colours we can see</h3>
               <p class="small">A visual aid from your photo \u2014 not fabric identification.</p>
-              <div class="swatches">${e.fabricColours.map(a=>`<span class="swatch" style="background:${o(a.hex)}" title="${o(a.hex)}"><span class="sr-only">${o(a.hex)}</span></span>`).join("")}</div>
+              <div class="swatches">${e.fabricColours.map(a=>`<span class="swatch" style="background:${i(a.hex)}" title="${i(a.hex)}"><span class="sr-only">${i(a.hex)}</span></span>`).join("")}</div>
             </div>`:""}
-        ${Fa(t)}
+        ${mn(t)}
       </div>
       <aside>
-        ${Ra(t)}
+        ${bn(t)}
         <div class="card">
           <h3>Tips for a useful photo</h3>
           <ul class="tips">
@@ -402,15 +450,15 @@ ${ie}
         ${t.fabric?"Next: model \u2192":"Add a fabric photo to continue"}
       </button>
     </div>
-  </main>`}function Fa(e){return`<details class="card extras" ${z.some(t=>e[t.key])?"open":""}>
+  </main>`}function mn(e){return`<details class="card extras" ${z.some(t=>e[t.key])?"open":""}>
     <summary><h3>Add more fabrics <span class="pill">Optional</span></h3>
       <p class="small">Up to three more: lace, plain fabric, or a contrasting print. Say where each one goes.</p>
     </summary>
-    ${z.map(t=>ae(e,t.key,{title:t.label,help:t.help,useKey:t.useKey})).join("")}
-  </details>`}function Ra(e){return`<div class="card">
+    ${z.map(t=>ne(e,t.key,{title:t.label,help:t.help,useKey:t.useKey})).join("")}
+  </details>`}function bn(e){return`<div class="card">
     <p class="eyebrow">Optional AI fabric analysis</p>
     <h3>Explore your fabric</h3>
-    <p class="small">${o(qe)}</p>
+    <p class="small">${i(rt)}</p>
     <label class="check">
       <input type="checkbox" data-input="toggle-fabric-analysis-consent" ${e.fabricAnalysisConsent?"checked":""}>
       <span>I agree to send this fabric photo to Cloudflare Workers AI for analysis.</span>
@@ -419,11 +467,11 @@ ${ie}
       ${e.fabric?"":"disabled"} ${e.fabricAnalysisConsent?"":"disabled"}>
       ${e.fabricAnalysisStatus==="working"?"Analysing\u2026":"Analyse fabric photo"}
     </button>
-    ${e.fabricAnalysisStatus==="error"?`<p class="inline-error" role="alert">${o(e.fabricAnalysisError||"Analysis failed.")}</p>`:""}
-    ${e.fabricAnalysis?`<div class="notice"><strong>AI visual observations \u2014 please check them</strong><p class="prewrap">${o(e.fabricAnalysis)}</p>
+    ${e.fabricAnalysisStatus==="error"?`<p class="inline-error" role="alert">${i(e.fabricAnalysisError||"Analysis failed.")}</p>`:""}
+    ${e.fabricAnalysis?`<div class="notice"><strong>AI visual observations \u2014 please check them</strong><p class="prewrap">${i(e.fabricAnalysis)}</p>
            <button class="btn btn-ghost btn-sm" data-action="clear-fabric-analysis">Clear</button></div>`:""}
-  </div>`}function Zt(e){let t=e.design,a=ee(t.characterId);return`<main id="main" class="wrap page">
-    ${ge("character")}
+  </div>`}function ka(e){let t=e.design,a=te(t.characterId);return`<main id="main" class="wrap page">
+    ${Ae("character")}
     <div class="page-head">
       <p class="eyebrow">Step 3 \xB7 Model</p>
       <h1>Who wears it?</h1>
@@ -442,16 +490,16 @@ ${ie}
     ${t.characterMode==="character"?`<section class="card">
             <h2>Choose a character</h2>
             <p class="small">Eight fictional models with different skin tones and body shapes, drawn for Ntoma. No real face is used, scraped, or trained on.</p>
-            ${Rt(t.characterId)}
+            ${zt(t.characterId)}
             ${a?`<div class="character-detail">
-                    ${k(q(a.id),`${a.name}, a fictional Ntoma model`,{cls:"character-hero"})}
+                    ${S(H(a.id),`${a.name}, a fictional Ntoma model`,{cls:"character-hero"})}
                     <div>
-                      <h3>${o(a.name)}</h3>
-                      <p class="small">Height: ${o(a.height)} \xB7 Build: ${o(a.build)}. These proportions are fixed and shown honestly; the preview will not reshape them.</p>
-                      <label class="check"><input type="checkbox" data-input="toggle-character-consent" ${t.characterConsent?"checked":""}><span>${o(Ke)}</span></label>
+                      <h3>${i(a.name)}</h3>
+                      <p class="small">Height: ${i(a.height)} \xB7 Build: ${i(a.build)}. These proportions are fixed and shown honestly; the preview will not reshape them.</p>
+                      <label class="check"><input type="checkbox" data-input="toggle-character-consent" ${t.characterConsent?"checked":""}><span>${i(dt)}</span></label>
                     </div>
                   </div>`:'<p class="small muted">Pick a character to continue.</p>'}
-          </section>`:Ba(t)}
+          </section>`:yn(t)}
 
     <div class="sticky-actions">
       <button class="btn btn-secondary" data-action="nav" data-page="fabric">\u2190 Fabric</button>
@@ -460,7 +508,7 @@ ${ie}
         Next: preview \u2192
       </button>
     </div>
-  </main>`}function Ba(e){return`<section class="card">
+  </main>`}function yn(e){return`<section class="card">
     <h2>Use your own photo</h2>
     <p class="small">A full-body, front-facing photo in good light works best. You keep control: the preview is generated with your consent and is saved only if you ask.</p>
     <label class="uploader">
@@ -468,12 +516,12 @@ ${ie}
       <span><strong>${e.photo?"Change photo":"Add your photo"}</strong><small>JPG, PNG or WebP \xB7 up to 12 MB</small></span>
       <input type="file" accept="image/jpeg,image/png,image/webp" data-input="pick-image" data-key="photo" hidden>
     </label>
-    ${e.photo?`<div class="photo-preview">${k(e.photo,"Your photo",{cls:"photo-img"})}<button class="btn btn-ghost btn-sm" data-action="remove-asset" data-key="photo">Remove</button></div>`:""}
+    ${e.photo?`<div class="photo-preview">${S(e.photo,"Your photo",{cls:"photo-img"})}<button class="btn btn-ghost btn-sm" data-action="remove-asset" data-key="photo">Remove</button></div>`:""}
     <div class="consent-box">
       <h3>Before you generate</h3>
       <label class="check">
         <input type="checkbox" data-input="toggle-photo-consent" ${e.photoConsent?"checked":""}>
-        <span>${o(We)}</span>
+        <span>${i(lt)}</span>
       </label>
       ${e.photoConsent?`<p class="small muted">Consent recorded ${e.photoConsentAt?new Date(e.photoConsentAt).toLocaleString():"now"}. You can withdraw it by removing your photo.</p>`:""}
     </div>
@@ -486,8 +534,8 @@ ${ie}
         <li>You can delete a saved design, and its photos, from My designs at any time.</li>
       </ul>
     </details>
-  </section>`}function zt(e){let t=e.design,a=I(t.styleId),s=ee(t.characterId),n=ja(t);return`<main id="main" class="wrap page">
-    ${ge("create")}
+  </section>`}function Sa(e){let t=e.design,a=I(t.styleId),n=te(t.characterId),o=vn(t);return`<main id="main" class="wrap page">
+    ${Ae("create")}
     <div class="page-head">
       <p class="eyebrow">Step 4 \xB7 Preview</p>
       <h1>Your look, imagined</h1>
@@ -496,185 +544,218 @@ ${ie}
     <div class="create-grid">
       <div class="preview-column">
         <div class="result-box" id="result-box">
-          ${Ua(e,t,a)}
+          ${wn(e,t,a)}
         </div>
-        ${Ga(e,t,n)}
+        ${$n(e,t,o)}
       </div>
       <aside class="summary-column">
-        ${Ha(t,a,s)}
-        ${Ya(t)}
-        ${qa(t)}
+        ${Sn(t,a,n)}
+        ${xn(t)}
+        ${An(t)}
       </aside>
     </div>
     <div class="sticky-actions">
       <button class="btn btn-secondary" data-action="nav" data-page="character">\u2190 Model</button>
-      <button class="btn btn-primary" data-action="generate" ${n.length||t.generationStatus==="working"?"disabled":""}>
+      <button class="btn btn-primary" data-action="generate" ${o.length||t.generationStatus==="working"?"disabled":""}>
         ${t.generationStatus==="working"?"Creating your preview\u2026":t.generated?"Generate again \u2728":"Generate preview \u2728"}
       </button>
     </div>
-  </main>`}function ja(e){let t=[];return e.fabric||t.push("Add a fabric photo."),e.characterMode==="character"&&(!e.characterId||!e.characterConsent)&&t.push("Choose and confirm a character."),e.characterMode==="photo"&&(!e.photo||!e.photoConsent)&&t.push("Add your photo and confirm consent."),t}function Ua(e,t,a){return t.generationStatus==="working"?`<div class="generating" role="status" aria-live="polite">
+  </main>`}function vn(e){let t=[];return e.fabric||t.push("Add a fabric photo."),e.characterMode==="character"&&(!e.characterId||!e.characterConsent)&&t.push("Choose and confirm a character."),e.characterMode==="photo"&&(!e.photo||!e.photoConsent)&&t.push("Add your photo and confirm consent."),t}function wn(e,t,a){return t.generationStatus==="working"?`<div class="generating" role="status" aria-live="polite">
       <div class="spinner" aria-hidden="true"></div>
       <h3>Creating your preview\u2026</h3>
       <p class="small">This usually takes 5\u201320 seconds. You are limited to a few previews per day.</p>
       <div class="progress-med"><span></span></div>
     </div>`:t.generated?`<figure class="result-figure">
       <div class="result-badge">AI-generated</div>
-      ${k(t.generated,"AI-generated preview of your outfit",{cls:"result-img-lg",loading:"eager"})}
-      <figcaption>${o(_)}</figcaption>
+      ${S(t.generated,"AI-generated preview of your outfit",{cls:"result-img-lg",loading:"eager"})}
+      <figcaption>${i(_)}</figcaption>
     </figure>`:`<div class="sample">
     <div class="sample-art" aria-hidden="true">${B(a)}</div>
     <p class="eyebrow">Style illustration, not a try-on</p>
-    <h3>${o(a.name)}</h3>
-    <p class="small">${o(a.blurb)}</p>
+    <h3>${i(a.name)}</h3>
+    <p class="small">${i(a.blurb)}</p>
     <p class="small muted">Your AI preview will appear here.</p>
-  </div>`}function Ga(e,t,a){return`<div class="card gen-controls">
-    ${t.generationStatus==="error"?`<div class="inline-error" role="alert"><strong>Preview failed.</strong> ${o(t.generationError)}
+  </div>`}function $n(e,t,a){return`<div class="card gen-controls">
+    ${t.generationStatus==="error"?`<div class="inline-error" role="alert"><strong>Preview failed.</strong> ${i(t.generationError)}
       <button class="btn btn-ghost btn-sm" data-action="generate">Try again</button></div>`:""}
-    ${a.length?`<p class="small muted">Before generating: ${o(a.join(" "))}</p>`:""}
+    ${a.length?`<p class="small muted">Before generating: ${i(a.join(" "))}</p>`:""}
     <div class="row-between">
       <label class="field inline"><span>View</span>
-        <select data-input="set-field" data-field="view">${de.map(s=>`<option ${t.view===s?"selected":""}>${o(s)}</option>`).join("")}</select>
+        <select data-input="set-field" data-field="view">${me.map(n=>`<option ${t.view===n?"selected":""}>${i(n)}</option>`).join("")}</select>
       </label>
       <span class="small muted">Side and back views are AI interpretations and can invent details.</span>
     </div>
-    ${t.generated?Qa(t):""}
+    ${t.generated?kn(t):""}
     ${t.generated?`<div class="result-actions">
       <button class="btn btn-secondary btn-sm" data-action="download-preview">Download labelled PNG</button>
       <button class="btn btn-secondary btn-sm" data-action="share-design">Share</button>
       <button class="btn btn-secondary btn-sm" data-action="tailor-pdf">Tailor sheet PDF</button>
       <button class="btn btn-primary btn-sm" data-action="save-design">Save to my designs</button>
     </div>`:""}
-    <p class="small muted">${o("Previews are limited per account each day to keep the service fair and affordable. Existing designs are never changed by a failed preview.")}</p>
-  </div>`}function Qa(e){let t=e.characterMode==="photo"?e.photo:q(e.characterId);return`<div class="compare">
+    <p class="small muted">${i("Previews are limited per account each day to keep the service fair and affordable. Existing designs are never changed by a failed preview.")}</p>
+  </div>`}function kn(e){let t=e.characterMode==="photo"?e.photo:H(e.characterId);return`<div class="compare">
     <h3>Check against the original</h3>
     <p class="small">Compare identity, body shape, pose and the print. AI changes clothes, but it can also change faces and proportions.</p>
     <div class="compare-grid">
-      <figure><figcaption>Original</figcaption>${k(t,"Original source image",{cls:"compare-img"})}</figure>
-      <figure><figcaption>AI preview</figcaption>${k(e.generated,"AI preview",{cls:"compare-img"})}</figure>
+      <figure><figcaption>Original</figcaption>${S(t,"Original source image",{cls:"compare-img"})}</figure>
+      <figure><figcaption>AI preview</figcaption>${S(e.generated,"AI preview",{cls:"compare-img"})}</figure>
     </div>
-  </div>`}function Ha(e,t,a){let s=e.characterMode==="character"?a?.name||"Not chosen":"Your photo";return`<div class="card">
+  </div>`}function Sn(e,t,a){let n=e.characterMode==="character"?a?.name||"Not chosen":"Your photo";return`<div class="card">
     <h3>Your design</h3>
     <dl class="summary">
-      <div><dt>Style</dt><dd>${o(t.name)}</dd></div>
-      <div><dt>Sleeves</dt><dd>${o(e.sleeve)}</dd></div>
-      <div><dt>Neckline</dt><dd>${o(e.neck)}</dd></div>
-      <div><dt>Length</dt><dd>${o(e.length)}</dd></div>
-      <div><dt>Silhouette</dt><dd>${o(e.silhouette)}</dd></div>
-      <div><dt>Top / bottom</dt><dd>${o(e.top)} / ${o(e.bottom)}</dd></div>
-      <div><dt>Details</dt><dd>${o((e.details||[]).join(", ")||"None")}</dd></div>
-      <div><dt>Model</dt><dd>${o(s)}</dd></div>
+      <div><dt>Style</dt><dd>${i(t.name)}</dd></div>
+      <div><dt>Sleeves</dt><dd>${i(e.sleeve)}</dd></div>
+      <div><dt>Neckline</dt><dd>${i(e.neck)}</dd></div>
+      <div><dt>Length</dt><dd>${i(e.length)}</dd></div>
+      <div><dt>Silhouette</dt><dd>${i(e.silhouette)}</dd></div>
+      <div><dt>Top / bottom</dt><dd>${i(e.top)} / ${i(e.bottom)}</dd></div>
+      <div><dt>Details</dt><dd>${i((e.details||[]).join(", ")||"None")}</dd></div>
+      <div><dt>Model</dt><dd>${i(n)}</dd></div>
     </dl>
     <div class="thumb-row">
-      ${e.fabric?`<figure class="thumb-fig">${k(e.fabric,"Your fabric",{cls:"thumb"})}<figcaption>Fabric</figcaption></figure>`:""}
-      ${e.characterMode==="photo"&&e.photo?`<figure class="thumb-fig">${k(e.photo,"Your photo",{cls:"thumb"})}<figcaption>You</figcaption></figure>`:""}
-      ${z.filter(n=>e[n.key]).map(n=>`<figure class="thumb-fig">${k(e[n.key],n.label,{cls:"thumb"})}<figcaption>${o(n.useKey?e[n.useKey]:n.label)}</figcaption></figure>`).join("")}
+      ${e.fabric?`<figure class="thumb-fig">${S(e.fabric,"Your fabric",{cls:"thumb"})}<figcaption>Fabric</figcaption></figure>`:""}
+      ${e.characterMode==="photo"&&e.photo?`<figure class="thumb-fig">${S(e.photo,"Your photo",{cls:"thumb"})}<figcaption>You</figcaption></figure>`:""}
+      ${z.filter(o=>e[o.key]).map(o=>`<figure class="thumb-fig">${S(e[o.key],o.label,{cls:"thumb"})}<figcaption>${i(o.useKey?e[o.useKey]:o.label)}</figcaption></figure>`).join("")}
     </div>
-    ${Pt({compact:!0})}
-  </div>`}function Ya(e){return`<details class="card">
+    ${Kt({compact:!0})}
+  </div>`}function xn(e){return`<details class="card">
     <summary><h3>Make it yours</h3><span class="small">Sleeves, neckline, details\u2026</span></summary>
     <div class="grid-2">
-      ${V("sleeve","Sleeves",Be,e)}
-      ${V("neck","Neckline",je,e)}
-      ${V("length","Length",Ue,e)}
-      ${V("silhouette","Silhouette",le,e)}
-      ${V("top","Top style",Ge,e)}
-      ${V("bottom","Bottom style",Qe,e)}
+      ${W("sleeve","Sleeves",et,e)}
+      ${W("neck","Neckline",tt,e)}
+      ${W("length","Length",at,e)}
+      ${W("silhouette","Silhouette",ge,e)}
+      ${W("top","Top style",nt,e)}
+      ${W("bottom","Bottom style",ot,e)}
     </div>
     <p class="small">Top and bottom choices matter most for two-piece outfits.</p>
     <fieldset class="detail-checks"><legend>Details</legend>
-      ${He.map(t=>`<label class="check-inline"><input type="checkbox" data-input="toggle-detail" data-value="${o(t)}" ${(e.details||[]).includes(t)?"checked":""}> ${o(t)}</label>`).join("")}
+      ${st.map(t=>`<label class="check-inline"><input type="checkbox" data-input="toggle-detail" data-value="${i(t)}" ${(e.details||[]).includes(t)?"checked":""}> ${i(t)}</label>`).join("")}
     </fieldset>
     <label class="field"><span>Describe your idea</span>
-      <textarea maxlength="400" data-input="set-field" data-field="description" placeholder="For example: a fitted midi dress with puff sleeves and a square neckline">${o(e.description)}</textarea>
+      <textarea maxlength="400" data-input="set-field" data-field="description" placeholder="For example: a fitted midi dress with puff sleeves and a square neckline">${i(e.description)}</textarea>
     </label>
-  </details>`}function qa(e){return`<details class="card">
+  </details>`}function An(e){return`<details class="card">
     <summary><h3>Measurements for your tailor</h3><span class="small">Optional</span></summary>
     <p class="small">In centimetres. These go on the tailor sheet and do not make the AI preview a fit simulation.</p>
     <div class="grid-2">
-      ${["Bust / chest","Waist","Hips","Shoulders","Garment length"].map(a=>`<label class="field"><span>${o(a)}</span>
-            <input type="number" min="1" max="300" step="0.1" inputmode="decimal" value="${o(e.measurements?.[a]||"")}"
-              data-input="set-measurement" data-key="${o(a)}"></label>`).join("")}
-      ${V("fit","Fit preference",xe,e)}
+      ${["Bust / chest","Waist","Hips","Shoulders","Garment length"].map(a=>`<label class="field"><span>${i(a)}</span>
+            <input type="number" min="1" max="300" step="0.1" inputmode="decimal" value="${i(e.measurements?.[a]||"")}"
+              data-input="set-measurement" data-key="${i(a)}"></label>`).join("")}
+      ${W("fit","Fit preference",Pe,e)}
     </div>
     <label class="field"><span>Notes for your tailor</span>
-      <textarea maxlength="400" data-input="set-field" data-field="notes">${o(e.notes)}</textarea>
+      <textarea maxlength="400" data-input="set-field" data-field="notes">${i(e.notes)}</textarea>
     </label>
-  </details>`}function V(e,t,a,s){return`<label class="field"><span>${o(t)}</span>
-    <select data-input="set-field" data-field="${o(e)}">
-      ${a.map(n=>`<option ${s[e]===n?"selected":""}>${o(n)}</option>`).join("")}
-    </select></label>`}function Jt(e){let{designs:t,designsStatus:a,savedTab:s}=e,n=s==="favourites"?t.filter(r=>r.favourite):t,i=!!e.session?.user;return`<main id="main" class="wrap page">
-    ${G("Your collection","My designs",i?"Saved privately to your account. Only you can see these.":"Saved on this browser only. Sign in to keep designs across devices.")}
+  </details>`}function W(e,t,a,n){return`<label class="field"><span>${i(t)}</span>
+    <select data-input="set-field" data-field="${i(e)}">
+      ${a.map(o=>`<option ${n[e]===o?"selected":""}>${i(o)}</option>`).join("")}
+    </select></label>`}function xa(e){let{designs:t,designsStatus:a,savedTab:n}=e,o=n==="favourites"?t.filter(r=>r.favourite):t,s=!!e.session?.user;return`<main id="main" class="wrap page">
+    ${G("Your collection","My designs",s?"Saved privately to your account. Only you can see these.":"Saved on this browser only. Sign in to keep designs across devices.")}
 
     <div class="segmented" role="tablist" aria-label="Saved designs">
-      <button role="tab" aria-selected="${s==="all"}" class="${s==="all"?"active":""}" data-action="saved-tab" data-tab="all">All <span class="count">${t.length}</span></button>
-      <button role="tab" aria-selected="${s==="favourites"}" class="${s==="favourites"?"active":""}" data-action="saved-tab" data-tab="favourites">\u2665 Favourites <span class="count">${t.filter(r=>r.favourite).length}</span></button>
+      <button role="tab" aria-selected="${n==="all"}" class="${n==="all"?"active":""}" data-action="saved-tab" data-tab="all">All <span class="count">${t.length}</span></button>
+      <button role="tab" aria-selected="${n==="favourites"}" class="${n==="favourites"?"active":""}" data-action="saved-tab" data-tab="favourites">\u2665 Favourites <span class="count">${t.filter(r=>r.favourite).length}</span></button>
       ${e.compare.length?`<button class="btn btn-secondary btn-sm" data-action="compare-open">Compare (${e.compare.length})</button>`:""}
     </div>
 
     ${a==="loading"?'<div class="feed"><div class="skeleton-card"><div class="skeleton tall"></div></div></div>':""}
-    ${a!=="loading"&&n.length?`<div class="saved-grid">${n.map(r=>Va(r,e)).join("")}</div>`:""}
-    ${a!=="loading"&&!n.length?s==="favourites"?Z({icon:"\u2661",title:"No favourites yet",body:"Tap the \u2665 on a saved design to keep your best ideas together.",action:'<button class="btn btn-secondary" data-action="saved-tab" data-tab="all">See all designs</button>'}):Z({icon:"\u2726",title:"Nothing saved just yet",body:"Your outfit ideas will live here. Start with a fabric photo and create your first look.",action:'<button class="btn btn-primary" data-action="start-design">Create your first look</button>'}):""}
-    ${e.compare.length===2?Wa(e):""}
+    ${a!=="loading"&&o.length?`<div class="saved-grid">${o.map(r=>In(r,e)).join("")}</div>`:""}
+    ${a!=="loading"&&!o.length?n==="favourites"?Z({icon:"\u2661",title:"No favourites yet",body:"Tap the \u2665 on a saved design to keep your best ideas together.",action:'<button class="btn btn-secondary" data-action="saved-tab" data-tab="all">See all designs</button>'}):Z({icon:"\u2726",title:"Nothing saved just yet",body:"Your outfit ideas will live here. Start with a fabric photo and create your first look.",action:'<button class="btn btn-primary" data-action="start-design">Create your first look</button>'}):""}
+    ${e.compare.length===2?Tn(e):""}
     ${t.length>=2?'<p class="small muted">Select up to two designs with the compare button on each card.</p>':""}
-  </main>`}function Va(e,t){let a=I(e.styleId),s=t.compare.includes(e.id),n=e.characterMode==="character"?ee(e.characterId)?.name:"Your photo";return`<article class="saved-card ${s?"compare-selected":""}">
-    <button class="saved-media" data-action="open-saved" data-id="${o(e.id)}" aria-label="Open ${o(a.name)}">
-      ${Ee(e,"lg")}
+  </main>`}function In(e,t){let a=I(e.styleId),n=t.compare.includes(e.id),o=e.characterMode==="character"?te(e.characterId)?.name:"Your photo";return`<article class="saved-card ${n?"compare-selected":""}">
+    <button class="saved-media" data-action="open-saved" data-id="${i(e.id)}" aria-label="Open ${i(a.name)}">
+      ${Ue(e,"lg")}
       ${e.generated?'<span class="result-badge small">AI</span>':""}
     </button>
     <div class="saved-body">
-      <h3>${o(a.name)}</h3>
-      <p class="small">${o(e.sleeve)} \xB7 ${o(e.neck)} \xB7 ${o(e.length)}</p>
-      <p class="small muted">${o(n||"")}${e.createdAt?` \xB7 ${o(Et(e.createdAt))}`:""}</p>
+      <h3>${i(a.name)}</h3>
+      <p class="small">${i(e.sleeve)} \xB7 ${i(e.neck)} \xB7 ${i(e.length)}</p>
+      <p class="small muted">${i(o||"")}${e.createdAt?` \xB7 ${i(qt(e.createdAt))}`:""}</p>
       <div class="saved-actions">
-        <button class="icon-btn ${e.favourite?"active":""}" data-action="toggle-favourite" data-id="${o(e.id)}"
+        <button class="icon-btn ${e.favourite?"active":""}" data-action="toggle-favourite" data-id="${i(e.id)}"
           aria-pressed="${!!e.favourite}" aria-label="${e.favourite?"Remove from favourites":"Add to favourites"}">${e.favourite?"\u2665":"\u2661"}</button>
-        <button class="btn btn-ghost btn-sm" data-action="toggle-compare" data-id="${o(e.id)}" aria-pressed="${s}">Compare</button>
-        <button class="btn btn-ghost btn-sm danger" data-action="delete-saved" data-id="${o(e.id)}">Delete</button>
+        <button class="btn btn-ghost btn-sm" data-action="toggle-compare" data-id="${i(e.id)}" aria-pressed="${n}">Compare</button>
+        <button class="btn btn-ghost btn-sm danger" data-action="delete-saved" data-id="${i(e.id)}">Delete</button>
       </div>
     </div>
-  </article>`}function Wa(e){let[t,a]=e.compare,s=e.designs.find(r=>r.id===t),n=e.designs.find(r=>r.id===a);if(!s||!n)return"";let i=r=>{let u=I(r.styleId);return`<div class="card compare-card">
-      <div class="compare-img-wrap">${r.generated?k(r.generated,"Generated preview",{cls:"compare-img"}):Ee(r,"lg")}</div>
-      <h3>${o(u.name)}</h3>
-      <p class="small">${o(r.sleeve)} \xB7 ${o(r.neck)} \xB7 ${o(r.length)}</p>
-      <p class="small">${o(r.silhouette)} \xB7 ${o(r.top)} / ${o(r.bottom)}</p>
-      <p class="small">${o((r.details||[]).join(", ")||"No extra details")}</p>
+  </article>`}function Tn(e){let[t,a]=e.compare,n=e.designs.find(r=>r.id===t),o=e.designs.find(r=>r.id===a);if(!n||!o)return"";let s=r=>{let u=I(r.styleId);return`<div class="card compare-card">
+      <div class="compare-img-wrap">${r.generated?S(r.generated,"Generated preview",{cls:"compare-img"}):Ue(r,"lg")}</div>
+      <h3>${i(u.name)}</h3>
+      <p class="small">${i(r.sleeve)} \xB7 ${i(r.neck)} \xB7 ${i(r.length)}</p>
+      <p class="small">${i(r.silhouette)} \xB7 ${i(r.top)} / ${i(r.bottom)}</p>
+      <p class="small">${i((r.details||[]).join(", ")||"No extra details")}</p>
     </div>`};return`<section class="card compare-section" id="compare">
     <div class="row-between">
       <h2>Comparing two designs</h2>
       <button class="btn btn-ghost btn-sm" data-action="compare-clear">Clear</button>
     </div>
-    <p class="small">${o(_)}</p>
-    <div class="compare-grid">${i(s)}${i(n)}</div>
-  </section>`}function Xt(e){let t=e.session?.user;return`<main id="main" class="wrap page">
+    <p class="small">${i(_)}</p>
+    <div class="compare-grid">${s(n)}${s(o)}</div>
+  </section>`}function Aa(e){let t=e.session?.user;return`<main id="main" class="wrap page">
     ${G("Your account",t?"Account":"Sign in to Ntoma",t?"Your designs, favourites and tailor sheets, on every device.":"Sign in to save designs privately and create AI previews. Signed out, designs stay on this browser only.")}
     <div class="two-col">
       <div>
-        ${t?Ka(t):Za(e)}
-        ${za()}
+        ${t?Ln(t):Nn(e)}
+        ${En()}
       </div>
       <aside>
-        ${t?Ja():Xa()}
+        ${t?Mn():On()}
+        ${Cn(e)}
       </aside>
     </div>
-  </main>`}function Ka(e){return`<section class="card">
+  </main>`}function Cn(e){let t=e.notifPrefs||{},a=(n,o,s)=>`<div class="setting-row">
+      <div>
+        <div class="setting-label">${i(o)}</div>
+        <div class="setting-hint">${i(s)}</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" data-input="notif-pref" data-kind="${i(n)}" ${t[n]!==!1?"checked":""}
+          aria-label="${i(o)}">
+        <span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true"></span>
+      </label>
+    </div>`;return`<section class="card" style="margin-top:14px">
+    <h2>Settings</h2>
+    <p class="sub">Notifications are in-app only. Nothing is pushed to your phone and nothing leaves this device.</p>
+    <div class="settings-group">
+      <div class="settings-head">When you finish something</div>
+      ${a("preview-ready","A preview is ready","Only when you asked for one and it finished.")}
+      ${a("sheet-ready","A tailor sheet is made","When a sheet has been built and is ready to share.")}
+    </div>
+    <div class="settings-group">
+      <div class="settings-head">Quiet by default</div>
+      ${a("design-saved","Design saved","A record each time you save to your account.")}
+      ${a("design-saved-local","Saved on this device","When a design is kept only in this browser.")}
+      ${a("fabric-analysed","Fabric read","When colours and pattern type have been filled in.")}
+      ${a("sync-complete","Synced","When local designs finish moving to your account.")}
+      ${a("sign-in","Signed in","A record when a session starts on this device.")}
+    </div>
+    <div class="settings-group">
+      <div class="settings-head">Things you should know</div>
+      ${a("offline","Offline","When the connection drops, so you know why AI buttons pause.")}
+      ${a("quota-paused","Daily previews used up","When the free previews reset tomorrow.")}
+    </div>
+    <p class="small muted">Ntoma never sends marketing or "we miss you" messages. There is no newsletter here.</p>
+  </section>`}function Ln(e){return`<section class="card">
     <h2>Signed in</h2>
-    <p class="sub">${o(e.email||"")}</p>
+    <p class="sub">${i(e.email||"")}</p>
     <p class="small">Your designs are stored in your private account space. Ntoma staff cannot browse your photos through the app.</p>
     <div class="actions">
       <button class="btn btn-secondary" data-action="sign-out">Sign out</button>
       <button class="btn btn-ghost danger" data-action="nav" data-page="delete-account">Delete my account\u2026</button>
     </div>
-  </section>`}function Za(e){return`<section class="card">
+  </section>`}function Nn(e){return`<section class="card">
     <h2>${e.authMode==="signup"?"Create an account":"Sign in"}</h2>
     <form data-input="auth-submit" novalidate>
       <label class="field"><span>Email</span>
-        <input id="auth-email" type="email" autocomplete="email" inputmode="email" required data-input="auth-email" value="${o(e.authEmail||"")}">
+        <input id="auth-email" type="email" autocomplete="email" inputmode="email" required data-input="auth-email" value="${i(e.authEmail||"")}">
       </label>
       <label class="field"><span>Password</span>
         <input id="auth-password" type="password" autocomplete="${e.authMode==="signup"?"new-password":"current-password"}" minlength="6" required data-input="auth-password">
       </label>
-      ${e.authError?`<p class="inline-error" role="alert">${o(e.authError)}</p>`:""}
-      ${e.authNotice?`<p class="notice-ok" role="status">${o(e.authNotice)}</p>`:""}
+      ${e.authError?`<p class="inline-error" role="alert">${i(e.authError)}</p>`:""}
+      ${e.authNotice?`<p class="notice-ok" role="status">${i(e.authNotice)}</p>`:""}
       <button class="btn btn-primary btn-block" type="submit" data-action="auth-submit">
         ${e.authBusy?"Please wait\u2026":e.authMode==="signup"?"Create account":"Sign in"}
       </button>
@@ -684,7 +765,7 @@ ${ie}
       <button class="link" data-action="toggle-auth-mode">${e.authMode==="signup"?"Sign in":"Create an account"}</button>
     </p>
     <p class="small muted">If sign-up is closed during private testing, ask the Ntoma team for an invite.</p>
-  </section>`}function za(){return`<section class="card">
+  </section>`}function En(){return`<section class="card">
     <h2>Your photos &amp; privacy</h2>
     <ul class="tips">
       <li>Fabric and personal photos are processed in your browser before anything is sent.</li>
@@ -693,13 +774,13 @@ ${ie}
       <li>You can delete any saved design and its photos. Account deletion requests are handled through Support.</li>
     </ul>
     <button class="btn btn-ghost" data-action="nav" data-page="privacy">Read the privacy notice</button>
-  </section>`}function Ja(){return`<div class="card">
+  </section>`}function Mn(){return`<div class="card">
     <h3>Your data</h3>
     <p class="small">Export a PDF tailor sheet for any design from its page. Delete individual designs from My designs.</p>
     <button class="btn btn-secondary btn-block" data-action="nav" data-page="saved">Go to my designs</button>
     <button class="btn btn-ghost btn-block" data-action="nav" data-page="support">Contact support</button>
     <button class="btn btn-ghost btn-block danger" data-action="nav" data-page="delete-account">Request account deletion</button>
-  </div>`}function Xa(){return`<div class="card">
+  </div>`}function On(){return`<div class="card">
     <h3>Why sign in?</h3>
     <ul class="tips">
       <li>Keep designs across phone and laptop.</li>
@@ -707,7 +788,7 @@ ${ie}
       <li>Favourites that survive clearing your browser.</li>
     </ul>
     <p class="small muted">Signed-out designs stay in this browser and may disappear if you clear site data.</p>
-  </div>`}function ea(e){return`<main id="main" class="wrap page narrow">
+  </div>`}function Ia(e){return`<main id="main" class="wrap page narrow">
     ${G("Help","Support","Tell us what went wrong and we will reply. Never send your password or another person\u2019s photo.")}
     <section class="card">
       <h2>What do you need help with?</h2>
@@ -720,7 +801,7 @@ ${ie}
       <p class="small">A monitored support inbox is being set up for launch. Until it is published here, requests through the test channel are collected manually.</p>
       <a class="btn btn-secondary" href="mailto:support@ntoma.example?subject=Ntoma%20support">Email support</a>
     </section>
-  </main>`}function ta(){return`<main id="main" class="wrap page narrow">
+  </main>`}function Ta(){return`<main id="main" class="wrap page narrow">
     ${G("Legal","Privacy & AI notice","A plain-language summary of what Ntoma does with your photos.")}
     <section class="card">
       <h2>Photos you upload</h2>
@@ -728,13 +809,13 @@ ${ie}
       <h2>What is stored</h2>
       <p class="small">Signed-in designs are stored in your private Supabase account space, protected by per-user rules. Signed-out designs stay in your browser. Ntoma does not sell your photos or use them to train models.</p>
       <h2>AI notice</h2>
-      <p class="small">${o(_)}</p>
+      <p class="small">${i(_)}</p>
       <h2>Deleting your data</h2>
       <p class="small">Delete a saved design and its photos from My designs. For account deletion, use the Account screen. Deletion is not instant while the process is being finished for launch; a request is acknowledged and carried out after the operator confirms your identity.</p>
       <h2>Contact</h2>
       <p class="small">Operator contact and the audited legal version of this notice will be published here before public launch.</p>
     </section>
-  </main>`}function aa(e){return`<main id="main" class="wrap page narrow">
+  </main>`}function Ca(e){return`<main id="main" class="wrap page narrow">
     ${G("Account","Delete your account","This removes your designs, photos and profile. It cannot be undone.")}
     <section class="card">
       ${e.session?.user?`<p class="small">We will show exactly what is removed, ask you to re-enter your password, and schedule deletion. Until the automated process is finished, requests are handled by the Ntoma team after identity confirmation.</p>
@@ -744,4 +825,27 @@ ${ie}
              <button class="btn btn-primary" data-action="nav" data-page="account">Go to sign in</button>`}
       <p class="small muted">Deletion does not remove copies that may be in your own downloads or shared with a tailor.</p>
     </section>
-  </main>`}var oa=window.NTOMA_CONFIG||{},A=xt(oa),ia=Lt({baseUrl:oa.gatewayUrl||"",getToken:()=>A.accessToken()});Object.assign(c,{design:j(),compare:[],savedTab:"all",styleFilter:"All",recommendAnswers:{occasion:"Everyday",fabric:"Not sure",stretch:"Not sure",fit:"Regular",garment:"Any",sleeve:"Short sleeves"},suggestions:[],helpOpen:!1,authMode:"signin",authError:"",authNotice:"",authBusy:!1,authEmail:"",fabricColours:[],deleteAck:!1,deleteRequested:!1,openLookId:null});var es=document.getElementById("app"),ne=new Map,ra=new Set(["home","discover","match","style","fabric","character","create","saved","account","support","privacy","delete-account"]);function N(e){ra.has(e)||(e="home"),l({page:e,openLookId:e==="discover"?c.openLookId:null,toast:e===c.page?c.toast:null}),document.title=Ze[e]||"Ntoma",window.scrollTo({top:0,behavior:"instant"in window?"instant":"auto"})}function sa(){let e=c.page,t="";switch(e){case"discover":t=Ht(c);break;case"match":t=Yt(c);break;case"style":t=Wt(c);break;case"fabric":t=Kt(c);break;case"character":t=Zt(c);break;case"create":t=zt(c);break;case"saved":t=Jt(c);break;case"account":t=Xt(c);break;case"support":t=ea(c);break;case"privacy":t=ta();break;case"delete-account":t=aa(c);break;default:t=Ut(c)}let a=c.openLookId?qt(c,ne.get(c.openLookId)):"";es.innerHTML=`${Ot(c)}${t}${jt()}${a}${Dt(c)}${Ft(c)}${_t(c)}`}var ts={nav(e){N(e.page)},"start-design"(){l({design:j({fabric:c.design.fabric||null})}),N("style")},"start-style"(e){l({design:{...j({fabric:c.design.fabric||null}),styleId:e.style}}),N("fabric")},"pick-style"(e){let t={...c.design,styleId:e.style};e.applySleeve&&(t.sleeve=e.applySleeve),l({design:t})},"filter-styles"(e){l({styleFilter:e.value})},"pick-character"(e){l({design:{...c.design,characterId:e.id,characterMode:"character"}})},"set-mode"(e){l({design:{...c.design,characterMode:e.mode}})},"remove-asset"(e){let t={...c.design,[e.key]:null};e.key==="fabric"&&Object.assign(t,{fabricAnalysis:"",fabricAnalysisStatus:"idle",fabricColours:[]}),e.key==="photo"&&Object.assign(t,{photoConsent:!1,photoConsentAt:null,photoConsentVersion:null}),l({design:t,fabricColours:e.key==="fabric"?[]:c.fabricColours})},"suggest-styles"(){l({suggestions:ft(c.recommendAnswers,Y.length)})},"open-look"(e){l({openLookId:e.id})},"close-sheet"(){l({openLookId:null})},"filter-occasion"(e){l({feedFilter:{...c.feedFilter,occasion:e.value}})},"filter-garment"(e){l({feedFilter:{...c.feedFilter,garment:e.value}})},"clear-filters"(){l({feedFilter:{occasion:"All",garment:"All",q:""}})},"reload-catalogue"(){la()},"like-look"(e){us(e.id)},"try-this-look"(e){let t=ne.get(e.id),a=t?.styles?.[0]||"kaba-slit",s={...j({fabric:c.design.fabric||null}),styleId:a,inspiration:t?.image?.src||null};l({design:s,openLookId:null}),v(s.fabric?"Style selected. Choose how to model it.":"Style selected. Add your fabric photo next."),N(s.fabric?"character":"fabric")},"use-look-style"(e){let t=ne.get(e.id),a=t?.styles?.[0]||"kaba-slit";l({design:{...j({fabric:c.design.fabric||null}),styleId:a,inspiration:t?.image?.src||null},openLookId:null}),N("fabric")},"design-from-fabric"(){N("style")},"run-match"(){ns()},"dismiss-toast"(){l({toast:null})},"saved-tab"(e){l({savedTab:e.tab})},"toggle-favourite"(e){ds(e.id)},"toggle-compare"(e){let t=e.id,a=[...c.compare];a.includes(t)?a=a.filter(s=>s!==t):(a.push(t),a.length>2&&(a=a.slice(-2))),l({compare:a})},"compare-open"(){document.getElementById("compare")?.scrollIntoView({behavior:"smooth",block:"start"})},"compare-clear"(){l({compare:[]})},"delete-saved"(e){ls(e.id)},"open-saved"(e){let t=c.designs.find(a=>a.id===e.id);t&&(l({design:{...j(),...t}}),N("create"))},generate(){is()},"analyse-fabric"(){os()},"clear-fabric-analysis"(){l({design:{...c.design,fabricAnalysis:""}})},"download-preview"(){se("Preparing your download\u2026",async()=>{await vt(c.design),v("Labelled PNG downloaded.","ok")})},"share-design"(){se(null,async()=>{let e=await $t(c.design);e.cancelled||v(e.shared?"Shared.":e.reason||"Sharing is not available here.",e.shared?"ok":"error")})},"tailor-pdf"(){se("Building your tailor sheet\u2026",async()=>{let e=c.design,t=mt({lines:$e(e,I(e.styleId)),images:J.filter(a=>e[a]).map(a=>({label:as(a)})),createdAt:new Date().toISOString()});await wt(t),v("Tailor sheet downloaded.","ok")})},"save-design"(){cs()},"toggle-auth-mode"(){l({authMode:c.authMode==="signup"?"signin":"signup",authError:"",authNotice:""})},"auth-submit"(){ca()},"sign-out"(){ps()},"request-deletion"(){l({deleteRequested:!0}),v("Deletion request recorded. Support will confirm by email.","ok")}};function as(e){return{fabric:"Main fabric",fabric2:"Second fabric",fabric3:"Third fabric",fabric4:"Fourth fabric",inspiration:"Style inspiration",garment:"Finished garment",photo:"Original photo",generated:"AI preview"}[e]||e}async function se(e,t){e&&l({busy:e});try{await t()}catch(a){v(a.message||"Something went wrong.","error")}finally{l({busy:null})}}async function ss(e,t){let a=t.files?.[0];if(t.value="",!a)return;let s=await ze(a);if(!s.ok){v(s.reason,"error");return}try{await se("Preparing your photo\u2026",async()=>{let n=await Je(a),i=await K(n,{maxSide:1400,quality:.85}),r={...c.design,[e]:i};if(e==="fabric"){Object.assign(r,{fabricAnalysis:"",fabricAnalysisStatus:"idle",fabricAnalysisError:""});let u=await Xe(i,5);l({design:r,fabricColours:u})}else e==="photo"?(Object.assign(r,{photoConsent:!1,photoConsentAt:null}),l({design:r})):l({design:r});e==="fabric"&&l({match:null}),v("Photo added.","ok",1800)})}catch(n){v(n.message,"error")}}async function ns(){let e=c.design;e.fabric&&await se("Comparing your fabric\u2026",async()=>{let t=async s=>{let n=await new Promise((d,g)=>{let h=new Image;h.crossOrigin="anonymous",h.onload=()=>d(h),h.onerror=()=>g(new Error("image")),h.src=s}),i=document.createElement("canvas"),r=Math.min(1,160/Math.max(n.width,n.height));i.width=Math.max(1,Math.round(n.width*r)),i.height=Math.max(1,Math.round(n.height*r));let u=i.getContext("2d",{willReadFrequently:!0});return u.drawImage(n,0,0,i.width,i.height),u.getImageData(0,0,i.width,i.height)},a=await ct(e.fabric,c.catalogue,t);l({match:a})})}async function os(){let e=c.design;if(!e.fabric||!e.fabricAnalysisConsent)return;l({design:{...e,fabricAnalysisStatus:"working",fabricAnalysisError:""}});let t=e.fabric;try{let a=await ia.analyseFabric({fabricDataUrl:t,consent:!0});if(c.design.fabric!==t){v("The fabric photo changed, so the old analysis was discarded.","info"),l({design:{...c.design,fabricAnalysisStatus:"idle"}});return}l({design:{...c.design,fabricAnalysis:a.analysis,fabricAnalysisStatus:"done"}})}catch(a){l({design:{...c.design,fabricAnalysisStatus:"error",fabricAnalysisError:a.message||te(a.code).message}})}}async function is(){let e=c.design;if(!A.user){v("Sign in to create AI previews.","error"),N("account");return}if(e.characterMode==="character"&&(!e.characterId||!e.characterConsent)){v("Choose a character and confirm the checkbox first.","error");return}if(e.characterMode==="photo"&&(!e.photo||!e.photoConsent)){v("Add your photo and tick the consent box first.","error");return}if(!e.fabric){v("Add your fabric photo first.","error");return}l({design:{...e,generationStatus:"working",generationError:""}});try{let[t,a,s,n,i]=await Promise.all([K(e.fabric,{maxSide:840}),e.fabric2?et(e,840):null,e.inspiration?K(e.inspiration,{maxSide:720}):null,e.garment?K(e.garment,{maxSide:840}):null,e.characterMode==="photo"&&e.photo?K(e.photo,{maxSide:840}):e.characterId?await rs(e.characterId):null]),r={consent:!0,photo:i,fabric:t,fabric2:a,inspiration:s,garment:n,style:I(e.styleId).name,styleId:e.styleId,sleeve:e.sleeve,neck:e.neck,length:e.length,silhouette:e.silhouette,top:e.top,bottom:e.bottom,details:e.details,description:e.description,view:e.view,fit:e.fit,tryOnMode:e.tryOnMode,garmentCategory:e.garmentCategory,characterId:e.characterMode==="character"?e.characterId:null,characterMode:e.characterMode,photoConsent:e.characterMode==="photo"?{version:"ntoma-photo-consent-v1",at:e.photoConsentAt}:null},u=await ia.generate({payload:r});l({design:{...c.design,generated:u.image,generatedAt:new Date().toISOString(),generationStatus:"done"}}),v("Preview ready. Check it against the original.","ok")}catch(t){l({design:{...c.design,generationStatus:"error",generationError:t.message||"Preview failed."}})}}var Oe=new Map;async function rs(e){if(Oe.has(e))return Oe.get(e);let t=`assets/characters/${e}.svg`,a=await new Promise((g,h)=>{let f=new Image;f.onload=()=>g(f),f.onerror=()=>h(new Error("Character image unavailable.")),f.src=t}),s=document.createElement("canvas");s.width=768,s.height=1280;let n=s.getContext("2d");n.fillStyle="#f6efe4",n.fillRect(0,0,s.width,s.height);let i=Math.min(s.width/a.width,s.height/a.height),r=a.width*i,u=a.height*i;n.drawImage(a,(s.width-r)/2,(s.height-u)/2,r,u);let d=s.toDataURL("image/jpeg",.9);return Oe.set(e,d),d}async function cs(){if(c.saveInProgress)return;l({saveInProgress:!0});let e=Ye(c.design);try{if(A.user){let t=await A.saveDesign(e);v("Saved to your account.","ok"),await oe(),l({design:{...c.design,id:t}})}else At(e).ok&&(v("Saved on this browser. Sign in to keep it across devices.","ok"),l({designs:R()}))}catch(t){v(t.message||"Could not save this design.","error")}finally{l({saveInProgress:!1})}}async function oe(){if(A.user){l({designsStatus:"loading"});try{let e=await A.listDesigns();l({designs:e,designsStatus:"ready"})}catch(e){l({designsStatus:"error"}),v(e.message,"error")}}else l({designs:R(),designsStatus:"ready"})}async function ls(e){let t=c.designs.find(a=>a.id===e);if(t&&confirm("Delete this design and its photos? This cannot be undone."))try{A.user&&t.assetPaths?(await A.deleteDesign(t),await oe()):(It(e),l({designs:R()})),l({compare:c.compare.filter(a=>a!==e)}),v("Design deleted.","ok")}catch(a){v(a.message,"error")}}async function ds(e){let t=c.designs.find(s=>s.id===e);if(!t)return;let a=!t.favourite;try{A.user&&t.assetPaths?await A.setFavourite({...t,favourite:a}):Tt(e,a),l({designs:c.designs.map(s=>s.id===e?{...s,favourite:a}:s)})}catch(s){v(s.message,"error")}}async function us(e){let t=ne.get(e);if(!t)return;if(!c.session?.user){v("Sign in to save favourites to your account.","info"),N("account");return}let a=c.designs.find(s=>s.likedLookIds?.includes(e));try{if(a){let s=a.likedLookIds.filter(n=>n!==e);await A.saveDesign({...a,likedLookIds:s}),v("Removed from favourites.","info")}else await A.saveDesign({...j(),styleId:t.styles?.[0]||"kaba-slit",likedLookIds:[e],favourite:!0,notes:`Saved look: ${t.title}`}),v("Saved to your favourites.","ok");await oe()}catch(s){v(s.message,"error")}}async function ca(){let e=document.getElementById("auth-email")?.value?.trim()||"",t=document.getElementById("auth-password")?.value||"";if(l({authError:"",authNotice:"",authEmail:e}),!e||t.length<6){l({authError:"Enter an email and a password of at least six characters."});return}l({authBusy:!0});try{if(c.authMode==="signup"){let{needsConfirmation:a}=await A.signUp(e,t);a?l({authMode:"signin",authNotice:"Check your email to confirm your account, then sign in."}):(v("Account created.","ok"),N("saved"))}else await A.signIn(e,t),v("Signed in.","ok"),N("saved")}catch(a){l({authError:a.message||"Sign-in failed."})}finally{l({authBusy:!1})}}async function ps(){await A.signOut(),l({design:j(),designs:R(),compare:[]}),N("home")}var hs={"pick-image"(e,t,a){ss(e.key,a)},"set-field"(e,t,a){l({design:{...c.design,[e.field]:a.value}})},"set-measurement"(e,t,a){l({design:{...c.design,measurements:{...c.design.measurements,[e.key]:a.value}}})},"toggle-detail"(e,t,a){let s=new Set(c.design.details||[]);a.checked?s.add(e.value):s.delete(e.value),l({design:{...c.design,details:[...s]}})},"set-recommend"(e,t,a){l({recommendAnswers:{...c.recommendAnswers,[e.key]:a.value}})},"filter-q"(e,t,a){l({feedFilter:{...c.feedFilter,q:a.value}})},"toggle-help"(e,t,a){l({helpOpen:a.open})},"toggle-photo-consent"(e,t,a){l({design:{...c.design,photoConsent:a.checked,photoConsentAt:a.checked?new Date().toISOString():null,photoConsentVersion:a.checked?"ntoma-photo-consent-v1":null}})},"toggle-character-consent"(e,t,a){l({design:{...c.design,characterConsent:a.checked}})},"toggle-fabric-analysis-consent"(e,t,a){l({design:{...c.design,fabricAnalysisConsent:a.checked}})},"toggle-match-consent"(e,t,a){l({design:{...c.design,matchConsent:a.checked}})},"toggle-delete-ack"(e,t,a){l({deleteAck:a.checked})},"auth-email"(e,t,a){c.authEmail=a.value},"auth-password"(){},"auth-submit"(e,t){t.type==="submit"&&(t.preventDefault(),ca())}};async function la(){l({catalogueStatus:"loading",catalogueError:""});let e=await rt({cloud:A,staticUrl:"catalogue/ntoma-catalogue.json"});ne=new Map(e.looks.map(t=>[t.id,t])),l({catalogue:e.looks,catalogueSource:e.source,catalogueStatus:e.looks.length?"ready":"error",catalogueError:e.blocked||(e.looks.length?"":"The catalogue is empty.")})}function fs(){document.addEventListener("click",e=>{e.target.classList?.contains("sheet-backdrop")&&l({openLookId:null})}),document.addEventListener("keydown",e=>{e.key==="Escape"&&c.openLookId&&l({openLookId:null}),e.key==="Escape"&&c.toast&&l({toast:null})})}function gs(){window.addEventListener("popstate",()=>{let e=location.hash.replace("#","");ra.has(e)&&N(e)})}async function na(){Mt(document.body,(t,a,s,n)=>{let i=ts[t];if(i)try{i(a,s,n)}catch(r){console.error(t,r),v("Something went wrong. Please try again.","error")}}),Nt(document.body,(t,a,s,n)=>{let i=hs[t];if(i)try{i(a,s,n)}catch(r){console.error(t,r)}}),Pe(()=>{sa(),c.page&&location.hash!==`#${c.page}`&&history.replaceState(null,"",`#${c.page}`)}),fs(),gs(),l({designsStatus:"loading"}),await A.restore().catch(()=>null)?await oe():l({designs:R(),designsStatus:"ready"}),A.onAuthChange(async t=>{t?await oe():l({designs:R(),designsStatus:"ready"})}),await la(),sa()}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",na):na();export{ts as actions,hs as inputs,N as navigate,sa as render};
+  </main>`}var Ma=window.NTOMA_CONFIG||{},A=Bt(Ma),Oa=Qt({baseUrl:Ma.gatewayUrl||"",getToken:()=>A.accessToken()});Object.assign(c,{design:j(),compare:[],savedTab:"all",styleFilter:"All",recommendAnswers:{occasion:"Everyday",fabric:"Not sure",stretch:"Not sure",fit:"Regular",garment:"Any",sleeve:"Short sleeves"},suggestions:[],helpOpen:!1,authMode:"signin",onboarding:null,notifOpen:!1,notifications:[],notifPrefs:ie(),authError:"",authNotice:"",authBusy:!1,authEmail:"",fabricColours:[],deleteAck:!1,deleteRequested:!1,openLookId:null});var La=document.getElementById("app"),ce=new Map,_a=new Set(["home","discover","match","style","fabric","character","create","saved","account","support","privacy","delete-account"]);function M(e){_a.has(e)||(e="home"),l({page:e,openLookId:e==="discover"?c.openLookId:null,notifOpen:!1,toast:e===c.page?c.toast:null}),document.title=ut[e]||"Ntoma",window.scrollTo({top:0,behavior:"instant"in window?"instant":"auto"})}function Ie(){let e=c.page,t="";switch(e){case"discover":t=ma(c);break;case"match":t=ba(c);break;case"style":t=wa(c);break;case"fabric":t=$a(c);break;case"character":t=ka(c);break;case"create":t=Sa(c);break;case"saved":t=xa(c);break;case"account":t=Aa(c);break;case"support":t=Ia(c);break;case"privacy":t=Ta();break;case"delete-account":t=Ca(c);break;default:t=ha(c)}let a=c.openLookId?ya(c,ce.get(c.openLookId)):"",n=c.notifOpen?_n(c):"";if(c.onboarding!=="done"&&c.onboarding!==null){La.innerHTML=aa({step:c.onboarding||0,photos:c.onboardingPhotos||[]});return}La.innerHTML=`<div class="page-enter">${Vt(c)}${t}${ea()}${a}${n}</div>${Zt(c)}${Jt(c)}${ta(c)}`}function _n(e){let t=e.notifications||[],a=e.notifPrefs||{},n=Object.values(a).some(Boolean);return`<div class="notif-panel" role="dialog" aria-modal="true" aria-labelledby="notif-h">
+    <div class="notif-head">
+      <h2 id="notif-h">Notifications</h2>
+      <div class="row-actions">
+        ${t.some(o=>!o.read)?'<button class="btn btn-secondary btn-sm" data-action="notif-read-all">Mark all read</button>':""}
+        <button class="btn btn-ghost btn-sm" data-action="notif-close">Close</button>
+      </div>
+    </div>
+    <div class="notif-list">
+      ${t.length?t.map(o=>{let s=Se[o.kind];return s?`<button class="notif-item ${o.read?"":"unread"}" data-action="notif-open" data-id="${i(o.id)}">
+                  <span class="notif-dot" aria-hidden="true"></span>
+                  <span>
+                    <p class="notif-title">${i(s.title)}</p>
+                    <p class="notif-body">${i(o.detail||s.body)}</p>
+                    <p class="notif-when">${i(pa(o.at))}</p>
+                  </span>
+                </button>`:""}).join(""):`<div class="notif-empty">
+               <h3>Nothing yet</h3>
+               <p class="small">When a preview is ready or a sheet is made, it shows up here. Ntoma does not send messages to win you back.</p>
+             </div>`}
+      ${n?"":'<p class="small muted" style="padding:14px 18px">Every notification type is turned off in settings.</p>'}
+      ${t.length?'<div style="padding:18px"><button class="btn btn-ghost btn-sm" data-action="notif-clear">Clear all</button></div>':""}
+    </div>
+  </div>`}function Na(){try{localStorage.setItem(Qe,JSON.stringify({done:!0,at:Date.now()}))}catch{}l({onboarding:"done"})}function Pn(e){if(!(typeof Image>"u"))for(let t of e.slice(0,2))try{let a=new Image;a.decoding="async",a.src=t.src}catch{}}function le(e,t){if(!ua(e,c.notifPrefs))return;let a=ia(e,t);l({notifications:a,unreadCount:se(a)})}var Dn={nav(e){M(e.page)},"start-design"(){l({design:j({fabric:c.design.fabric||null})}),M("style")},"start-style"(e){l({design:{...j({fabric:c.design.fabric||null}),styleId:e.style}}),M("fabric")},"pick-style"(e){let t={...c.design,styleId:e.style};e.applySleeve&&(t.sleeve=e.applySleeve),l({design:t})},"filter-styles"(e){l({styleFilter:e.value})},"pick-character"(e){l({design:{...c.design,characterId:e.id,characterMode:"character"}})},"set-mode"(e){l({design:{...c.design,characterMode:e.mode}})},"remove-asset"(e){let t={...c.design,[e.key]:null};e.key==="fabric"&&Object.assign(t,{fabricAnalysis:"",fabricAnalysisStatus:"idle",fabricColours:[]}),e.key==="photo"&&Object.assign(t,{photoConsent:!1,photoConsentAt:null,photoConsentVersion:null}),l({design:t,fabricColours:e.key==="fabric"?[]:c.fabricColours})},"suggest-styles"(){l({suggestions:Lt(c.recommendAnswers,q.length)})},"open-look"(e){l({openLookId:e.id})},"close-sheet"(){l({openLookId:null})},"filter-occasion"(e){l({feedFilter:{...c.feedFilter,occasion:e.value}})},"filter-garment"(e){l({feedFilter:{...c.feedFilter,garment:e.value}})},"clear-filters"(){l({feedFilter:{occasion:"All",garment:"All",q:""}})},"reload-catalogue"(){Da()},"like-look"(e){Hn(e.id)},"try-this-look"(e){let t=ce.get(e.id),a=t?.styles?.[0]||"kaba-slit",n={...j({fabric:c.design.fabric||null}),styleId:a,inspiration:t?.image?.src||null};l({design:n,openLookId:null}),y(n.fabric?"Style selected. Choose how to model it.":"Style selected. Add your fabric photo next."),M(n.fabric?"character":"fabric")},"use-look-style"(e){let t=ce.get(e.id),a=t?.styles?.[0]||"kaba-slit";l({design:{...j({fabric:c.design.fabric||null}),styleId:a,inspiration:t?.image?.src||null},openLookId:null}),M("fabric")},"design-from-fabric"(){M("style")},"run-match"(){Bn()},"dismiss-toast"(){l({toast:null})},"onboard-next"(e){let t=Math.min(Number(e.step)||0,qe-1);l({onboarding:t}),document.documentElement.style.setProperty("--onboard-step",String(t))},"onboard-go"(e){l({onboarding:Math.max(0,Math.min(Number(e.step)||0,qe-1))})},"onboard-skip"(){Na()},"onboard-done"(){Na()},"notif-open-panel"(){let e=xe();l({notifOpen:!0,notifications:e,unreadCount:se(e)})},"notif-close"(){l({notifOpen:!1})},"notif-read-all"(){let e=ca();l({notifications:e,unreadCount:0})},"notif-open"(e){let t=ra(e.id);l({notifications:t,unreadCount:se(t)})},"notif-clear"(){let e=la();l({notifications:e,unreadCount:0})},"notif-pref"(e,t,a){let n=He(e.kind,a.checked);l({notifPrefs:n})},"saved-tab"(e){l({savedTab:e.tab})},"toggle-favourite"(e){qn(e.id)},"toggle-compare"(e){let t=e.id,a=[...c.compare];a.includes(t)?a=a.filter(n=>n!==t):(a.push(t),a.length>2&&(a=a.slice(-2))),l({compare:a})},"compare-open"(){document.getElementById("compare")?.scrollIntoView({behavior:"smooth",block:"start"})},"compare-clear"(){l({compare:[]})},"delete-saved"(e){Qn(e.id)},"open-saved"(e){let t=c.designs.find(a=>a.id===e.id);t&&(l({design:{...j(),...t}}),M("create"))},generate(){Un()},"analyse-fabric"(){jn()},"clear-fabric-analysis"(){l({design:{...c.design,fabricAnalysis:""}})},"download-preview"(){re("Preparing your download\u2026",async()=>{await _t(c.design),y("Labelled PNG downloaded.","ok")})},"share-design"(){re(null,async()=>{let e=await Dt(c.design);e.cancelled||y(e.shared?"Shared.":e.reason||"Sharing is not available here.",e.shared?"ok":"error")})},"tailor-pdf"(){re("Building your tailor sheet\u2026",async()=>{let e=c.design,t=Et({lines:Me(e,I(e.styleId)),images:X.filter(a=>e[a]).map(a=>({label:Rn(a)})),createdAt:new Date().toISOString()});await Pt(t),y("Tailor sheet downloaded.","ok")})},"save-design"(){Yn()},"toggle-auth-mode"(){l({authMode:c.authMode==="signup"?"signin":"signup",authError:"",authNotice:""})},"auth-submit"(){Pa()},"sign-out"(){Wn()},"request-deletion"(){l({deleteRequested:!0}),y("Deletion request recorded. Support will confirm by email.","ok")}};function Rn(e){return{fabric:"Main fabric",fabric2:"Second fabric",fabric3:"Third fabric",fabric4:"Fourth fabric",inspiration:"Style inspiration",garment:"Finished garment",photo:"Original photo",generated:"AI preview"}[e]||e}async function re(e,t){e&&l({busy:e});try{await t()}catch(a){y(a.message||"Something went wrong.","error")}finally{l({busy:null})}}async function Fn(e,t){let a=t.files?.[0];if(t.value="",!a)return;let n=await pt(a);if(!n.ok){y(n.reason,"error");return}try{await re("Preparing your photo\u2026",async()=>{let o=await ht(a),s=await K(o,{maxSide:1400,quality:.85}),r={...c.design,[e]:s};if(e==="fabric"){Object.assign(r,{fabricAnalysis:"",fabricAnalysisStatus:"idle",fabricAnalysisError:""});let u=await ft(s,5);l({design:r,fabricColours:u})}else e==="photo"?(Object.assign(r,{photoConsent:!1,photoConsentAt:null}),l({design:r})):l({design:r});e==="fabric"&&l({match:null}),y("Photo added.","ok",1800)})}catch(o){y(o.message,"error")}}async function Bn(){let e=c.design;e.fabric&&await re("Comparing your fabric\u2026",async()=>{let t=async n=>{let o=await new Promise((d,f)=>{let h=new Image;h.crossOrigin="anonymous",h.onload=()=>d(h),h.onerror=()=>f(new Error("image")),h.src=n}),s=document.createElement("canvas"),r=Math.min(1,160/Math.max(o.width,o.height));s.width=Math.max(1,Math.round(o.width*r)),s.height=Math.max(1,Math.round(o.height*r));let u=s.getContext("2d",{willReadFrequently:!0});return u.drawImage(o,0,0,s.width,s.height),u.getImageData(0,0,s.width,s.height)},a=await St(e.fabric,c.catalogue,t);l({match:a})})}async function jn(){let e=c.design;if(!e.fabric||!e.fabricAnalysisConsent)return;l({design:{...e,fabricAnalysisStatus:"working",fabricAnalysisError:""}});let t=e.fabric;try{let a=await Oa.analyseFabric({fabricDataUrl:t,consent:!0});if(c.design.fabric!==t){y("The fabric photo changed, so the old analysis was discarded.","info"),l({design:{...c.design,fabricAnalysisStatus:"idle"}});return}l({design:{...c.design,fabricAnalysis:a.analysis,fabricAnalysisStatus:"done"}})}catch(a){l({design:{...c.design,fabricAnalysisStatus:"error",fabricAnalysisError:a.message||ae(a.code).message}})}}async function Un(){let e=c.design;if(!A.user){y("Sign in to create AI previews.","error"),M("account");return}if(e.characterMode==="character"&&(!e.characterId||!e.characterConsent)){y("Choose a character and confirm the checkbox first.","error");return}if(e.characterMode==="photo"&&(!e.photo||!e.photoConsent)){y("Add your photo and tick the consent box first.","error");return}if(!e.fabric){y("Add your fabric photo first.","error");return}l({design:{...e,generationStatus:"working",generationError:""}});try{let[t,a,n,o,s]=await Promise.all([K(e.fabric,{maxSide:840}),e.fabric2?gt(e,840):null,e.inspiration?K(e.inspiration,{maxSide:720}):null,e.garment?K(e.garment,{maxSide:840}):null,e.characterMode==="photo"&&e.photo?K(e.photo,{maxSide:840}):e.characterId?await Gn(e.characterId):null]),r={consent:!0,photo:s,fabric:t,fabric2:a,inspiration:n,garment:o,style:I(e.styleId).name,styleId:e.styleId,sleeve:e.sleeve,neck:e.neck,length:e.length,silhouette:e.silhouette,top:e.top,bottom:e.bottom,details:e.details,description:e.description,view:e.view,fit:e.fit,tryOnMode:e.tryOnMode,garmentCategory:e.garmentCategory,characterId:e.characterMode==="character"?e.characterId:null,characterMode:e.characterMode,photoConsent:e.characterMode==="photo"?{version:"ntoma-photo-consent-v1",at:e.photoConsentAt}:null},u=await Oa.generate({payload:r});l({design:{...c.design,generated:u.image,generatedAt:new Date().toISOString(),generationStatus:"done"}}),y("Preview ready. Check it against the original.","ok"),le("preview-ready",{dedupeKey:"preview"})}catch(t){l({design:{...c.design,generationStatus:"error",generationError:t.message||"Preview failed."}})}}var Ve=new Map;async function Gn(e){if(Ve.has(e))return Ve.get(e);let t=`assets/characters/${e}.svg`,a=await new Promise((f,h)=>{let g=new Image;g.onload=()=>f(g),g.onerror=()=>h(new Error("Character image unavailable.")),g.src=t}),n=document.createElement("canvas");n.width=768,n.height=1280;let o=n.getContext("2d");o.fillStyle="#f6efe4",o.fillRect(0,0,n.width,n.height);let s=Math.min(n.width/a.width,n.height/a.height),r=a.width*s,u=a.height*s;o.drawImage(a,(n.width-r)/2,(n.height-u)/2,r,u);let d=n.toDataURL("image/jpeg",.9);return Ve.set(e,d),d}async function Yn(){if(c.saveInProgress)return;l({saveInProgress:!0});let e=it(c.design);try{if(A.user){let t=await A.saveDesign(e);y("Saved to your account.","ok"),le("design-saved",{dedupeKey:"save"}),await de(),l({design:{...c.design,id:t}})}else jt(e).ok&&(y("Saved on this browser. Sign in to keep it across devices.","ok"),le("design-saved-local",{dedupeKey:"save-local"}),l({designs:D()}))}catch(t){y(t.message||"Could not save this design.","error")}finally{l({saveInProgress:!1})}}async function de(){if(A.user){l({designsStatus:"loading"});try{let e=await A.listDesigns();l({designs:e,designsStatus:"ready"})}catch(e){l({designsStatus:"error"}),y(e.message,"error")}}else l({designs:D(),designsStatus:"ready"})}async function Qn(e){let t=c.designs.find(a=>a.id===e);if(t&&confirm("Delete this design and its photos? This cannot be undone."))try{A.user&&t.assetPaths?(await A.deleteDesign(t),await de()):(Ut(e),l({designs:D()})),l({compare:c.compare.filter(a=>a!==e)}),y("Design deleted.","ok")}catch(a){y(a.message,"error")}}async function qn(e){let t=c.designs.find(n=>n.id===e);if(!t)return;let a=!t.favourite;try{A.user&&t.assetPaths?await A.setFavourite({...t,favourite:a}):Gt(e,a),l({designs:c.designs.map(n=>n.id===e?{...n,favourite:a}:n)})}catch(n){y(n.message,"error")}}async function Hn(e){let t=ce.get(e);if(!t)return;if(!c.session?.user){y("Sign in to save favourites to your account.","info"),M("account");return}let a=c.designs.find(n=>n.likedLookIds?.includes(e));try{if(a){let n=a.likedLookIds.filter(o=>o!==e);await A.saveDesign({...a,likedLookIds:n}),y("Removed from favourites.","info")}else await A.saveDesign({...j(),styleId:t.styles?.[0]||"kaba-slit",likedLookIds:[e],favourite:!0,notes:`Saved look: ${t.title}`}),y("Saved to your favourites.","ok");await de()}catch(n){y(n.message,"error")}}async function Pa(){let e=document.getElementById("auth-email")?.value?.trim()||"",t=document.getElementById("auth-password")?.value||"";if(l({authError:"",authNotice:"",authEmail:e}),!e||t.length<6){l({authError:"Enter an email and a password of at least six characters."});return}l({authBusy:!0});try{if(c.authMode==="signup"){let{needsConfirmation:a}=await A.signUp(e,t);a?l({authMode:"signin",authNotice:"Check your email to confirm your account, then sign in."}):(y("Account created.","ok"),M("saved"))}else await A.signIn(e,t),y("Signed in.","ok"),M("saved")}catch(a){l({authError:a.message||"Sign-in failed."})}finally{l({authBusy:!1})}}async function Wn(){await A.signOut(),l({design:j(),designs:D(),compare:[]}),M("home")}var Vn={"notif-pref"(e,t,a){let n=He(e.kind,a.checked);l({notifPrefs:n}),y(a.checked?"On":"Off","ok")},"pick-image"(e,t,a){Fn(e.key,a)},"set-field"(e,t,a){l({design:{...c.design,[e.field]:a.value}})},"set-measurement"(e,t,a){l({design:{...c.design,measurements:{...c.design.measurements,[e.key]:a.value}}})},"toggle-detail"(e,t,a){let n=new Set(c.design.details||[]);a.checked?n.add(e.value):n.delete(e.value),l({design:{...c.design,details:[...n]}})},"set-recommend"(e,t,a){l({recommendAnswers:{...c.recommendAnswers,[e.key]:a.value}})},"filter-q"(e,t,a){l({feedFilter:{...c.feedFilter,q:a.value}})},"toggle-help"(e,t,a){l({helpOpen:a.open})},"toggle-photo-consent"(e,t,a){l({design:{...c.design,photoConsent:a.checked,photoConsentAt:a.checked?new Date().toISOString():null,photoConsentVersion:a.checked?"ntoma-photo-consent-v1":null}})},"toggle-character-consent"(e,t,a){l({design:{...c.design,characterConsent:a.checked}})},"toggle-fabric-analysis-consent"(e,t,a){l({design:{...c.design,fabricAnalysisConsent:a.checked}})},"toggle-match-consent"(e,t,a){l({design:{...c.design,matchConsent:a.checked}})},"toggle-delete-ack"(e,t,a){l({deleteAck:a.checked})},"auth-email"(e,t,a){c.authEmail=a.value},"auth-password"(){},"auth-submit"(e,t){t.type==="submit"&&(t.preventDefault(),Pa())}};async function Da(){l({catalogueStatus:"loading",catalogueError:""});let e=await kt({cloud:A,staticUrl:"catalogue/ntoma-catalogue.json"});ce=new Map(e.looks.map(t=>[t.id,t])),l({catalogue:e.looks,catalogueSource:e.source,catalogueStatus:e.looks.length?"ready":"error",catalogueError:e.blocked||(e.looks.length?"":"The catalogue is empty.")})}function Kn(){document.addEventListener("click",e=>{e.target.classList?.contains("sheet-backdrop")&&l({openLookId:null})}),document.addEventListener("keydown",e=>{e.key==="Escape"&&c.openLookId&&l({openLookId:null}),e.key==="Escape"&&c.toast&&l({toast:null})})}function Zn(){window.addEventListener("popstate",()=>{let e=location.hash.replace("#","");_a.has(e)&&M(e)})}async function Ea(){let e=performance.now();Ht(document.body,(s,r,u,d)=>{let f=Dn[s];if(f)try{f(r,u,d)}catch(h){console.error(s,h),y("Something went wrong. Please try again.","error")}}),Wt(document.body,(s,r,u,d)=>{let f=Vn[s];if(f)try{f(r,u,d)}catch(h){console.error(s,h)}});let t=!1;Ze(()=>{if(c.page&&location.hash!==`#${c.page}`&&history.replaceState(null,"",`#${c.page}`),t)return;t=!0;let s=()=>{t=!1,Ie()};typeof requestAnimationFrame=="function"?requestAnimationFrame(s):setTimeout(s,16)}),Kn(),Zn();let a=!0;try{a=!!JSON.parse(localStorage.getItem(Qe)||"null")?.done}catch{a=!1}let n=D();l({onboarding:a?"done":0,notifications:xe(),unreadCount:se(xe()),notifPrefs:ie(),designs:n,designsStatus:n.length?"ready":"loading",catalogueStatus:c.catalogueStatus==="idle"?"loading":c.catalogueStatus}),Ie(),Jn(e),(s=>{typeof requestIdleCallback=="function"?requestIdleCallback(s,{timeout:400}):setTimeout(s,16)})(async()=>{try{let r=await fetch("photos/credits.json",{cache:"force-cache"});if(r.ok){let u=await r.json(),d=Array.isArray(u?.photos)?u.photos:[];l({onboardingPhotos:d}),c.onboarding!=="done"&&Pn(d),c.onboarding!=="done"&&Ie()}}catch{}await A.restore().catch(()=>null)?await de().catch(()=>l({designsStatus:"ready"})):l({designs:D(),designsStatus:"ready"}),A.onAuthChange(async r=>{r?(await de(),le("sign-in",{dedupeKey:"sign-in"})):l({designs:D(),designsStatus:"ready"})}),await Da(),c.onboarding==="done"&&Ie()}),window.addEventListener("online",()=>l({online:!0})),window.addEventListener("offline",()=>{l({online:!1}),le("offline",{dedupeKey:"offline"})})}function Jn(e){let t=document.getElementById("splash");if(!t)return;let n=Math.max(0,120-(performance.now()-(e||0))),o=()=>{t.classList.add("is-gone"),setTimeout(()=>t.remove(),340);try{performance.mark("ntoma:first-screen")}catch{}};n>0?setTimeout(o,n):o()}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",Ea):Ea();export{Dn as actions,Vn as inputs,M as navigate,Ie as render};

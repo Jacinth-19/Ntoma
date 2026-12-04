@@ -1,0 +1,148 @@
+{
+  "$comment": "Licensed real photographs. Pexels License, verified 2026-12-04. Shown as inspiration only; never presented as Ntoma customers, models or AI output, and never used to imply endorsement.",
+  "photos": [
+    {
+      "id": "kente-portrait",
+      "src": "photos/kente-portrait-840.webp",
+      "srcset": "photos/kente-portrait-420.webp 420w, photos/kente-portrait-840.webp 840w",
+      "placeholder": "photos/kente-portrait-lqip.webp",
+      "alt": "Portrait of a Ghanaian woman in vibrant kente cloth with an afro hairstyle",
+      "tags": [
+        "kente",
+        "traditional",
+        "portrait"
+      ],
+      "orientation": "portrait",
+      "credit": {
+        "photographer": "Pexels contributor",
+        "photoId": "36603049",
+        "source": "https://www.pexels.com/photo/ghanaian-woman-in-kente-with-chains-art-portrait-36603049/",
+        "license": {
+          "name": "Pexels License",
+          "url": "https://www.pexels.com/license/",
+          "summary": "Free to use, including in apps. Attribution not required but given here. Modification allowed. Must not imply that the people shown endorse Ntoma.",
+          "verifiedAt": "2026-12-04"
+        }
+      }
+    },
+    {
+      "id": "purple-print-seated",
+      "src": "photos/purple-print-seated-840.webp",
+      "srcset": "photos/purple-print-seated-420.webp 420w, photos/purple-print-seated-840.webp 840w",
+      "placeholder": "photos/purple-print-seated-lqip.webp",
+      "alt": "Woman seated in a purple African print dress against a warm textured background",
+      "tags": [
+        "ankara",
+        "print",
+        "evening"
+      ],
+      "orientation": "portrait",
+      "credit": {
+        "photographer": "Pexels contributor",
+        "photoId": "33378429",
+        "source": "https://www.pexels.com/photo/33378429/",
+        "license": {
+          "name": "Pexels License",
+          "url": "https://www.pexels.com/license/",
+          "summary": "Free to use, including in apps. Attribution not required but given here. Modification allowed. Must not imply that the people shown endorse Ntoma.",
+          "verifiedAt": "2026-12-04"
+        }
+      }
+    },
+    {
+      "id": "headwrap-gold",
+      "src": "photos/headwrap-gold-840.webp",
+      "srcset": "photos/headwrap-gold-420.webp 420w, photos/headwrap-gold-840.webp 840w",
+      "placeholder": "photos/headwrap-gold-lqip.webp",
+      "alt": "Woman in traditional African attire with a patterned headwrap and jewellery",
+      "tags": [
+        "headwrap",
+        "traditional",
+        "portrait"
+      ],
+      "orientation": "portrait",
+      "credit": {
+        "photographer": "real gayu",
+        "photoId": "33968170",
+        "source": "https://www.pexels.com/photo/portrait-of-woman-in-traditional-african-attire-33968170/",
+        "license": {
+          "name": "Pexels License",
+          "url": "https://www.pexels.com/license/",
+          "summary": "Free to use, including in apps. Attribution not required but given here. Modification allowed. Must not imply that the people shown endorse Ntoma.",
+          "verifiedAt": "2026-12-04"
+        }
+      }
+    },
+    {
+      "id": "blue-headwrap",
+      "src": "photos/blue-headwrap-840.webp",
+      "srcset": "photos/blue-headwrap-420.webp 420w, photos/blue-headwrap-840.webp 840w",
+      "placeholder": "photos/blue-headwrap-lqip.webp",
+      "alt": "Smiling woman adjusting a bright blue headwrap, wearing gold jewellery",
+      "tags": [
+        "headwrap",
+        "joyful",
+        "portrait"
+      ],
+      "orientation": "portrait",
+      "credit": {
+        "photographer": "Pexels contributor",
+        "photoId": "5500457",
+        "source": "https://www.pexels.com/photo/portrait-photo-of-woman-wearing-head-wrap-6190661/",
+        "license": {
+          "name": "Pexels License",
+          "url": "https://www.pexels.com/license/",
+          "summary": "Free to use, including in apps. Attribution not required but given here. Modification allowed. Must not imply that the people shown endorse Ntoma.",
+          "verifiedAt": "2026-12-04"
+        }
+      }
+    },
+    {
+      "id": "yellow-print-dress",
+      "src": "photos/yellow-print-dress-840.webp",
+      "srcset": "photos/yellow-print-dress-420.webp 420w, photos/yellow-print-dress-840.webp 840w",
+      "placeholder": "photos/yellow-print-dress-lqip.webp",
+      "alt": "Smiling woman in a yellow African print dress in a studio setting",
+      "tags": [
+        "print",
+        "yellow",
+        "daytime"
+      ],
+      "orientation": "portrait",
+      "credit": {
+        "photographer": "Kweku Ikon",
+        "photoId": "16136340",
+        "source": "https://www.pexels.com/photo/a-woman-in-yellow-dress-16136340/",
+        "license": {
+          "name": "Pexels License",
+          "url": "https://www.pexels.com/license/",
+          "summary": "Free to use, including in apps. Attribution not required but given here. Modification allowed. Must not imply that the people shown endorse Ntoma.",
+          "verifiedAt": "2026-12-04"
+        }
+      }
+    },
+    {
+      "id": "print-low-angle",
+      "src": "photos/print-low-angle-840.webp",
+      "srcset": "photos/print-low-angle-420.webp 420w, photos/print-low-angle-840.webp 840w",
+      "placeholder": "photos/print-low-angle-lqip.webp",
+      "alt": "Woman in a vivid patterned dress photographed against a dark background",
+      "tags": [
+        "print",
+        "studio"
+      ],
+      "orientation": "portrait",
+      "credit": {
+        "photographer": "Pexels contributor",
+        "photoId": "20660459",
+        "source": "https://www.pexels.com/photo/20660459/",
+        "license": {
+          "name": "Pexels License",
+          "url": "https://www.pexels.com/license/",
+          "summary": "Free to use, including in apps. Attribution not required but given here. Modification allowed. Must not imply that the people shown endorse Ntoma.",
+          "verifiedAt": "2026-12-04"
+        }
+      }
+    }
+  ]
+}

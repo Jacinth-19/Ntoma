@@ -22,9 +22,102 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="app.css?v=bc075cac8f">
+  <link rel="stylesheet" href="app.css?v=bc8e0a43d3">
+  <style>/* Splash screen — painted from static HTML + CSS before any JavaScript runs.
+ *
+ * Why a separate stylesheet: app.css is ~31 kB and the app bundle is ~100 kB.
+ * Loading either before the splash would delay the first paint. This file is
+ * inlined into the document by the build, so the splash appears on the first
+ * frame with no network round trip at all.
+ *
+ * Budget: the whole splash is under 1.5 kB inlined, and it animates only
+ * transform/opacity so it stays on the compositor.
+ */
+
+#splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  background:
+    radial-gradient(120% 80% at 50% 0%, #b9794e 0%, #8a5536 46%, #6b3f27 100%);
+  color: #fdfaf4;
+  transition: opacity 320ms ease, visibility 320ms;
+  will-change: opacity;
+}
+
+/* The seam of light that sweeps across the mark, so it reads as woven cloth
+   catching the sun rather than a spinner. */
+#splash::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(104deg, transparent 42%, rgba(255, 244, 220, 0.16) 50%, transparent 58%);
+  transform: translateX(-60%);
+  animation: splash-sheen 1400ms ease-out 260ms 1 both;
+  pointer-events: none;
+}
+
+#splash .splash-mark {
+  width: 104px;
+  height: 104px;
+  border-radius: 26px;
+  box-shadow: 0 18px 44px rgba(36, 26, 18, 0.32);
+  animation: splash-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#splash .splash-name {
+  font: 600 30px/1 Georgia, 'Times New Roman', serif;
+  letter-spacing: 0.01em;
+  animation: splash-in 560ms cubic-bezier(0.22, 1, 0.36, 1) 70ms both;
+}
+
+#splash .splash-tag {
+  font: 400 13px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.72;
+  animation: splash-in 600ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+}
+
+#splash.is-gone {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@keyframes splash-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes splash-sheen {
+  to { transform: translateX(60%); }
+}
+
+/* Respect the system setting. Motion is decoration, never information. */
+@media (prefers-reduced-motion: reduce) {
+  #splash .splash-mark,
+  #splash .splash-name,
+  #splash .splash-tag { animation: none; }
+  #splash::after { animation: none; opacity: 0; }
+  #splash { transition: opacity 120ms linear; }
+}
+</style>
 </head>
 <body>
+  <!--
+    Splash is static markup so it paints on the first frame, before the app
+    bundle is parsed. app.js removes it once the first screen is ready.
+  -->
+  <div id="splash" role="status" aria-live="polite" aria-label="Ntoma is starting">
+    <img class="splash-mark" src="icons/icon-512.png" alt="" width="104" height="104" fetchpriority="high" decoding="sync">
+    <span class="splash-name">Ntoma</span>
+    <span class="splash-tag">Your cloth, your story</span>
+  </div>
   <div id="app"><div class="boot" role="status" aria-live="polite">Loading Ntoma…</div></div>
   <noscript>
     <p style="padding:24px;font-family:system-ui,sans-serif">
@@ -32,6 +125,6 @@
     </p>
   </noscript>
   <script src="config.js"></script>
-  <script type="module" src="app.js?v=bc075cac8f"></script>
+  <script type="module" src="app.js?v=bc8e0a43d3"></script>
 </body>
 </html>

@@ -17,7 +17,13 @@ import { downloadPreview, downloadTailorSheet, shareDesign, dataUrlToBlob } from
 import { characterById } from './core/characters.js';
 import { createCloud, readLocalDesigns, localSaveDesign, localDeleteDesign, localSetFavourite } from './cloud/cloud.js';
 import { createApi, friendly } from './cloud/api.js';
-import { appHeader, bottomNav, toastView, busyOverlay, footer } from './ui/components.js';
+import { appHeader, toastView, busyOverlay, footer } from './ui/components.js';
+import { bottomNav } from './ui/nav.js';
+import { onboardingView, ONBOARDING_KEY, ONBOARDING_STEPS } from './ui/onboarding.js';
+import {
+  addNotification, listNotifications, unreadCount, markRead, markAllRead, clearNotifications,
+  loadNotificationPrefs, setNotificationPref, isAllowed, NOTIFICATION_COPY, NOTIFICATION_PREFS_DEFAULT, relativeTime,
+} from './core/notifications.js';
 import { delegateClicks, delegateInputs, imageTag } from './ui/dom.js';
 import { homeView } from './ui/views-home.js';
 import { discoverView, matchView, lookSheet, filteredLooks } from './ui/views-discover.js';
@@ -38,6 +44,12 @@ Object.assign(state, {
   suggestions: [],
   helpOpen: false,
   authMode: 'signin',
+  // Onboarding and notifications. `onboarding` is decided synchronously in
+  // boot() from localStorage so the first paint is already the right screen.
+  onboarding: null,      // null = undecided, 0..2 = step, 'done' = finished
+  notifOpen: false,
+  notifications: [],
+  notifPrefs: loadNotificationPrefs(),
   authError: '',
   authNotice: '',
   authBusy: false,
@@ -56,7 +68,13 @@ const ROUTES = new Set(['home', 'discover', 'match', 'style', 'fabric', 'charact
 
 function navigate(page) {
   if (!ROUTES.has(page)) page = 'home';
-  setState({ page, openLookId: page === 'discover' ? state.openLookId : null, toast: page === state.page ? state.toast : null });
+  setState({
+    page,
+    openLookId: page === 'discover' ? state.openLookId : null,
+    // A notification panel is a layer over the page; navigating dismisses it.
+    notifOpen: false,
+    toast: page === state.page ? state.toast : null,
+  });
   document.title = DOCUMENT_TITLES[page] || 'Ntoma';
   window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
 }
@@ -79,7 +97,94 @@ function render() {
     default: body = homeView(state);
   }
   const overlay = state.openLookId ? lookSheet(state, lookCache.get(state.openLookId)) : '';
-  app.innerHTML = `${appHeader(state)}${body}${footer()}${overlay}${toastView(state)}${busyOverlay(state)}${bottomNav(state)}`;
+
+  // Notification panel is a layer above the page but below onboarding.
+  const notifLayer = state.notifOpen ? notificationsView(state) : '';
+
+  // Onboarding owns the whole screen until it is finished or skipped.
+  if (state.onboarding !== 'done' && state.onboarding !== null) {
+    app.innerHTML = onboardingView({ step: state.onboarding || 0, photos: state.onboardingPhotos || [] });
+    return;
+  }
+
+  app.innerHTML = `<div class="page-enter">${appHeader(state)}${body}${footer()}${overlay}${notifLayer}</div>${toastView(state)}${busyOverlay(state)}${bottomNav(state)}`;
+}
+
+// ------------------------------------------------------------- notifications
+function notificationsView(state) {
+  const items = state.notifications || [];
+  const prefs = state.notifPrefs || {};
+  const anyOn = Object.values(prefs).some(Boolean);
+  return `<div class="notif-panel" role="dialog" aria-modal="true" aria-labelledby="notif-h">
+    <div class="notif-head">
+      <h2 id="notif-h">Notifications</h2>
+      <div class="row-actions">
+        ${items.some((n) => !n.read) ? '<button class="btn btn-secondary btn-sm" data-action="notif-read-all">Mark all read</button>' : ''}
+        <button class="btn btn-ghost btn-sm" data-action="notif-close">Close</button>
+      </div>
+    </div>
+    <div class="notif-list">
+      ${
+        items.length
+          ? items
+              .map((n) => {
+                const copy = NOTIFICATION_COPY[n.kind];
+                if (!copy) return '';
+                return `<button class="notif-item ${n.read ? '' : 'unread'}" data-action="notif-open" data-id="${esc(n.id)}">
+                  <span class="notif-dot" aria-hidden="true"></span>
+                  <span>
+                    <p class="notif-title">${esc(copy.title)}</p>
+                    <p class="notif-body">${esc(n.detail || copy.body)}</p>
+                    <p class="notif-when">${esc(relativeTime(n.at))}</p>
+                  </span>
+                </button>`;
+              })
+              .join('')
+          : `<div class="notif-empty">
+               <h3>Nothing yet</h3>
+               <p class="small">When a preview is ready or a sheet is made, it shows up here. Ntoma does not send messages to win you back.</p>
+             </div>`
+      }
+      ${
+        anyOn
+          ? ''
+          : `<p class="small muted" style="padding:14px 18px">Every notification type is turned off in settings.</p>`
+      }
+      ${items.length ? '<div style="padding:18px"><button class="btn btn-ghost btn-sm" data-action="notif-clear">Clear all</button></div>' : ''}
+    </div>
+  </div>`;
+}
+
+/** Persist that onboarding is done and render the app behind it. */
+function finishOnboarding() {
+  try {
+    localStorage.setItem(ONBOARDING_KEY, JSON.stringify({ done: true, at: Date.now() }));
+  } catch {
+    /* private mode: onboarding simply shows again next time */
+  }
+  setState({ onboarding: 'done' });
+}
+
+// Warm the first two photographs while the person reads screen one, so the
+// second screen is never a blank panel. Failure is silent by design.
+function prefetchOnboardingPhotos(photos) {
+  if (typeof Image === 'undefined') return;
+  for (const p of photos.slice(0, 2)) {
+    try {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = p.src;
+    } catch {
+      /* ignore */
+    }
+  }
+}
+
+/** Record a notification only if the person has that type switched on. */
+function notify(kind, opts) {
+  if (!isAllowed(kind, state.notifPrefs)) return;
+  const list = addNotification(kind, opts);
+  setState({ notifications: list, unreadCount: unreadCount(list) });
 }
 
 // ------------------------------------------------------------------ actions
@@ -171,6 +276,47 @@ const actions = {
   },
   'dismiss-toast'() {
     setState({ toast: null });
+  },
+
+  // ------------------------------------------------------------- onboarding
+  'onboard-next'(ds) {
+    const step = Math.min(Number(ds.step) || 0, ONBOARDING_STEPS - 1);
+    setState({ onboarding: step });
+    document.documentElement.style.setProperty('--onboard-step', String(step));
+  },
+  'onboard-go'(ds) {
+    setState({ onboarding: Math.max(0, Math.min(Number(ds.step) || 0, ONBOARDING_STEPS - 1)) });
+  },
+  'onboard-skip'() {
+    finishOnboarding();
+  },
+  'onboard-done'() {
+    finishOnboarding();
+  },
+
+  // ----------------------------------------------------------- notifications
+  'notif-open-panel'() {
+    const list = listNotifications();
+    setState({ notifOpen: true, notifications: list, unreadCount: unreadCount(list) });
+  },
+  'notif-close'() {
+    setState({ notifOpen: false });
+  },
+  'notif-read-all'() {
+    const list = markAllRead();
+    setState({ notifications: list, unreadCount: 0 });
+  },
+  'notif-open'(ds) {
+    const list = markRead(ds.id);
+    setState({ notifications: list, unreadCount: unreadCount(list) });
+  },
+  'notif-clear'() {
+    const list = clearNotifications();
+    setState({ notifications: list, unreadCount: 0 });
+  },
+  'notif-pref'(ds, event, target) {
+    const prefs = setNotificationPref(ds.kind, target.checked);
+    setState({ notifPrefs: prefs });
   },
   'saved-tab'(ds) {
     setState({ savedTab: ds.tab });
@@ -409,6 +555,7 @@ async function generate() {
       design: { ...state.design, generated: data.image, generatedAt: new Date().toISOString(), generationStatus: 'done' },
     });
     toast('Preview ready. Check it against the original.', 'ok');
+    notify('preview-ready', { dedupeKey: 'preview' });
   } catch (err) {
     setState({
       design: { ...state.design, generationStatus: 'error', generationError: err.message || 'Preview failed.' },
@@ -450,12 +597,14 @@ async function saveDesign() {
     if (cloud.user) {
       const id = await cloud.saveDesign(design);
       toast('Saved to your account.', 'ok');
+      notify('design-saved', { dedupeKey: 'save' });
       await refreshDesigns();
       setState({ design: { ...state.design, id } });
     } else {
       const result = localSaveDesign(design);
       if (result.ok) {
         toast('Saved on this browser. Sign in to keep it across devices.', 'ok');
+        notify('design-saved-local', { dedupeKey: 'save-local' });
         setState({ designs: readLocalDesigns() });
       }
     }
@@ -587,6 +736,13 @@ async function doSignOut() {
 
 // -------------------------------------------------------------------- inputs
 const inputs = {
+  // Settings switches. Bound through the same delegated handler as every other
+  // control, so no inline handlers exist and the CSP can stay strict.
+  'notif-pref'(ds, _e, el) {
+    const prefs = setNotificationPref(ds.kind, el.checked);
+    setState({ notifPrefs: prefs });
+    toast(el.checked ? 'On' : 'Off', 'ok');
+  },
   'pick-image'(ds, _e, el) {
     handlePickImage(ds.key, el);
   },
@@ -677,7 +833,22 @@ function bindPopState() {
   });
 }
 
+/**
+ * Boot.
+ *
+ * The order here is the whole reason the app can paint in well under a second.
+ * Nothing network-bound is awaited before the first render:
+ *
+ *   1. environment + photos   (parallel, no dependency)
+ *   2. first paint            <- user sees the real first screen here
+ *   3. session restore, catalogue, photos settled  (after paint)
+ *
+ * Previously `cloud.restore()`, `refreshDesigns()` and `initCatalogue()` were
+ * all awaited before `render()`, which meant a slow Supabase round trip showed
+ * a blank "Loading Ntoma…" for as long as the network took.
+ */
 async function boot() {
+  const t0 = performance.now();
   delegateClicks(document.body, (action, ds, event, target) => {
     const fn = actions[action];
     if (!fn) return;
@@ -697,26 +868,119 @@ async function boot() {
       console.error(key, err);
     }
   });
+  // Coalesce renders. Several setState calls in one task (quota, status,
+  // catalogue) previously each rebuilt the entire page, including every inline
+  // SVG. One write per frame is both faster and visually identical.
+  let queued = false;
   subscribe(() => {
-    render();
     if (state.page && location.hash !== `#${state.page}`) history.replaceState(null, '', `#${state.page}`);
+    if (queued) return;
+    queued = true;
+    const flush = () => {
+      queued = false;
+      render();
+    };
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(flush);
+    else setTimeout(flush, 16);
   });
   bindSheetGuards();
   bindPopState();
 
-  setState({ designsStatus: 'loading' });
-  const restored = await cloud.restore().catch(() => null);
-  if (restored) {
-    await refreshDesigns();
-  } else {
-    setState({ designs: readLocalDesigns(), designsStatus: 'ready' });
+  // ---- synchronous first paint -------------------------------------------
+  // Everything needed for the first screen comes from memory or localStorage.
+  let onboarded = true;
+  try {
+    onboarded = Boolean(JSON.parse(localStorage.getItem(ONBOARDING_KEY) || 'null')?.done);
+  } catch {
+    onboarded = false;
   }
-  cloud.onAuthChange(async (session) => {
-    if (session) await refreshDesigns();
-    else setState({ designs: readLocalDesigns(), designsStatus: 'ready' });
+  const localDesigns = readLocalDesigns();
+  setState({
+    onboarding: onboarded ? 'done' : 0,
+    notifications: listNotifications(),
+    unreadCount: unreadCount(listNotifications()),
+    notifPrefs: loadNotificationPrefs(),
+    // Local designs are already on disk; showing them beats a skeleton.
+    designs: localDesigns,
+    designsStatus: localDesigns.length ? 'ready' : 'loading',
+    catalogueStatus: state.catalogueStatus === 'idle' ? 'loading' : state.catalogueStatus,
   });
-  await initCatalogue();
   render();
+  hideSplash(t0);
+
+  // ---- after paint -------------------------------------------------------
+  const afterPaint = (fn) => {
+    if (typeof requestIdleCallback === 'function') requestIdleCallback(fn, { timeout: 400 });
+    else setTimeout(fn, 16);
+  };
+
+  afterPaint(async () => {
+    // Photos for onboarding, then warm the next two frames.
+    try {
+      const res = await fetch('photos/credits.json', { cache: 'force-cache' });
+      if (res.ok) {
+        const data = await res.json();
+        const photos = Array.isArray(data?.photos) ? data.photos : [];
+        setState({ onboardingPhotos: photos });
+        if (state.onboarding !== 'done') prefetchOnboardingPhotos(photos);
+        if (state.onboarding !== 'done') render();
+      }
+    } catch {
+      /* onboarding still works with a warm panel instead of a photo */
+    }
+
+    // Session restore. A signed-out visitor never waits for this.
+    const restored = await cloud.restore().catch(() => null);
+    if (restored) {
+      await refreshDesigns().catch(() => setState({ designsStatus: 'ready' }));
+    } else {
+      setState({ designs: readLocalDesigns(), designsStatus: 'ready' });
+    }
+    cloud.onAuthChange(async (session) => {
+      if (session) {
+        await refreshDesigns();
+        notify('sign-in', { dedupeKey: 'sign-in' });
+      } else {
+        setState({ designs: readLocalDesigns(), designsStatus: 'ready' });
+      }
+    });
+
+    await initCatalogue();
+    if (state.onboarding === 'done') render();
+  });
+
+  // Online/offline is the one notification that is not caused by an action;
+  // it exists because the app really does keep working offline and people
+  // should know why the AI buttons are paused.
+  window.addEventListener('online', () => setState({ online: true }));
+  window.addEventListener('offline', () => {
+    setState({ online: false });
+    notify('offline', { dedupeKey: 'offline' });
+  });
+}
+
+/**
+ * Remove the splash. Deliberately not instant: the mark fades after the first
+ * screen has painted, so there is never a flash of unstyled content between
+ * them. If the first paint happened faster than a blink, hold for 120 ms so the
+ * transition reads as intentional rather than as a glitch.
+ */
+function hideSplash(t0) {
+  const splash = document.getElementById('splash');
+  if (!splash) return;
+  const MIN_VISIBLE = 120;
+  const wait = Math.max(0, MIN_VISIBLE - (performance.now() - (t0 || 0)));
+  const remove = () => {
+    splash.classList.add('is-gone');
+    setTimeout(() => splash.remove(), 340);
+    try {
+      performance.mark('ntoma:first-screen');
+    } catch {
+      /* older webviews */
+    }
+  };
+  if (wait > 0) setTimeout(remove, wait);
+  else remove();
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

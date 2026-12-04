@@ -528,13 +528,48 @@ input[type='checkbox'] { width: 22px; height: 22px; min-height: 0; accent-color:
 .compare-img-wrap { background: var(--clay-100); border-radius: var(--radius-s); overflow: hidden; }
 .empty { text-align: center; padding: 42px 18px; background: var(--card); border: 1px dashed var(--line); border-radius: var(--radius); }
 .empty-icon { font-size: 2.1rem; color: var(--clay-400); margin-bottom: 6px; }
+/* Skeletons -----------------------------------------------------------------
+   A skeleton only helps if it is shaped like the thing it stands in for, so
+   these mirror the real card: image block, then two text lines. The sweep is a
+   pseudo-element animated with transform, which stays on the compositor; the
+   previous background-position animation repainted the whole card every frame.
+   ------------------------------------------------------------------------- */
 .skeleton-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-.skeleton {
-  background: linear-gradient(90deg, var(--clay-100), var(--clay-50), var(--clay-100));
-  background-size: 200% 100%; animation: shimmer 1.4s infinite; aspect-ratio: 4 / 5;
+.skeleton, .sk-line, .sk-pill {
+  position: relative; overflow: hidden;
+  background: var(--clay-100);
 }
+.skeleton { aspect-ratio: 4 / 5; }
 .skeleton.tall { aspect-ratio: 3 / 4; }
-@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.sk-body { padding: 10px 12px 14px; display: grid; gap: 8px; }
+.sk-line { height: 11px; border-radius: 6px; }
+.sk-line.w70 { width: 70%; }
+.sk-line.w45 { width: 45%; }
+.sk-pill { height: 20px; width: 62px; border-radius: 999px; }
+
+.skeleton::after, .sk-line::after, .sk-pill::after {
+  content: ''; position: absolute; inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+  animation: sk-sweep 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+@keyframes sk-sweep { to { transform: translateX(100%); } }
+
+/* Page transition ----------------------------------------------------------
+   A short rise-and-fade on every navigation. Deliberately quick (180 ms): a
+   transition that can be felt as a wait is a bug on a phone.
+   ------------------------------------------------------------------------- */
+.page-enter { animation: page-in 200ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after, .sk-line::after, .sk-pill::after { animation: none; }
+  .page-enter { animation: none; }
+}
 
 /* sticky action bar */
 .sticky-actions {
@@ -572,23 +607,94 @@ input[type='checkbox'] { width: 22px; height: 22px; min-height: 0; accent-color:
 /* toast for standalone use */
 .mt { margin-top: 16px; }
 
-/* bottom nav */
-.bottomnav {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+/* ---------------------------------------------------------------------------
+   Curved bottom navigation — icon-only, concave notch, sliding indicator.
+   The curve is an SVG path in the markup, not a border-radius trick, so it
+   holds its shape at any width. Only transform/opacity animate.
+   --------------------------------------------------------------------------- */
+.curved-nav {
+  position: fixed; left: 8px; right: 8px;
+  bottom: calc(8px + env(safe-area-inset-bottom));
+  z-index: 45;
+  height: 66px;
+  filter: drop-shadow(0 -2px 12px rgba(36, 26, 18, 0.10));
+}
+.curved-nav-bg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none;
+}
+.curved-nav-slots {
+  position: absolute; inset: 0;
   display: grid; grid-template-columns: repeat(5, 1fr);
-  background: color-mix(in srgb, var(--card) 94%, transparent);
-  backdrop-filter: blur(12px); border-top: 1px solid var(--line);
-  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  align-items: end;
+  padding-bottom: 6px;
 }
-@media (min-width: 900px) { .bottomnav { display: none; } }
-.tab {
-  background: none; border: 0; font: inherit; color: var(--ink-3); cursor: pointer;
-  display: flex; flex-direction: column; align-items: center; gap: 2px;
-  padding: 6px 2px; min-height: 52px; border-radius: var(--radius-s);
+.curved-nav-btn {
+  appearance: none; background: none; border: 0; cursor: pointer;
+  font: inherit; color: var(--ink-3);
+  height: 54px; min-width: var(--tap);
+  display: grid; place-items: center;
+  border-radius: 16px;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 180ms ease, transform 320ms cubic-bezier(0.22, 1.4, 0.4, 1);
 }
-.tab.active { color: var(--clay-700); font-weight: 700; }
-.tab-icon { display: grid; place-items: center; }
-.tab-label { font-size: 0.68rem; letter-spacing: 0.02em; }
+.curved-nav-icon { display: grid; place-items: center; transition: transform 320ms cubic-bezier(0.22, 1.4, 0.4, 1); }
+
+/* The active icon lifts into the notch, which is what makes the curve read as
+   functional rather than decorative. */
+.curved-nav-btn.is-active { color: var(--clay-700); }
+.curved-nav-btn.is-active .curved-nav-icon { transform: translateY(-3px) scale(1.05); }
+.curved-nav-btn:active .curved-nav-icon { transform: scale(0.9); }
+
+/* The raised centre action. */
+.curved-nav-btn.is-primary .curved-nav-icon {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: linear-gradient(160deg, #b9794e, var(--clay-600));
+  color: var(--paper);
+  box-shadow: 0 6px 16px rgba(138, 85, 54, 0.42);
+}
+.curved-nav-btn.is-primary.is-active .curved-nav-icon { transform: translateY(-6px) scale(1.04); }
+
+/* Indicator: a soft clay disc that slides between slots. */
+.curved-nav-indicator {
+  position: absolute;
+  /* Geometry, derived rather than guessed:
+       bar height 66 · padding-bottom 6 · button 54
+         -> resting icon centre = 66 - 6 - 27 = 33px
+       active icon lifts 3px   -> active icon centre  = 30px
+       pill is 52x32 at top 16 -> spans 16..48, centre 32px
+       bar's flat top edge is 14px, so the pill clears it by 2px at every slot
+     A pill (not a circle) because a circle wide enough to read behind an icon
+     is tall enough to break the bar's silhouette at the outer slots, which
+     looked like a rendering bug rather than a design. */
+  top: 16px;
+  left: var(--x);
+  width: 52px;
+  height: 32px;
+  margin-left: -26px;
+  border-radius: 16px;
+  background: radial-gradient(circle at 38% 32%, #f7e6cd, #ead2b0);
+  box-shadow: inset 0 -2px 5px rgba(138, 85, 54, 0.14), 0 1px 2px rgba(138, 85, 54, 0.08);
+  pointer-events: none;
+  transition: left 420ms cubic-bezier(0.22, 1.4, 0.4, 1);
+}
+
+.curved-nav:focus-within { outline: none; }
+.curved-nav-btn:focus-visible {
+  outline: 2px solid var(--clay-600);
+  outline-offset: -3px;
+}
+@media (min-width: 900px) { .curved-nav { display: none; } }
+
+/* Keep content clear of the floating bar. */
+body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+@media (min-width: 900px) { body { padding-bottom: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .curved-nav-indicator,
+  .curved-nav-btn,
+  .curved-nav-icon { transition-duration: 1ms; }
+}
 
 /* styles teaser */
 .styles-mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -607,6 +713,164 @@ input[type='checkbox'] { width: 22px; height: 22px; min-height: 0; accent-color:
 
 /* Print: the tailor sheet is the printable artefact, but be tidy anyway. */
 @media print {
-  .topbar, .bottomnav, .sticky-actions, .toast-region, .site-footer { display: none !important; }
+  .topbar, .curved-nav, .sticky-actions, .toast-region, .site-footer { display: none !important; }
   body { padding: 0; background: #fff; }
 }
+
+/* ---------------------------------------------------------------------------
+   Onboarding
+   Three photographic screens. The photo is the hero; the copy sits on a soft
+   gradient so text stays readable over any image without a heavy scrim.
+   --------------------------------------------------------------------------- */
+.onboard {
+  position: fixed; inset: 0; z-index: 200;
+  display: grid; grid-template-rows: 1fr auto;
+  background: var(--paper);
+  overscroll-behavior: contain;
+}
+.onboard-track {
+  position: relative; overflow: hidden;
+}
+.onboard-slide {
+  position: absolute; inset: 0;
+  display: grid; grid-template-rows: 1fr auto;
+  opacity: 0; visibility: hidden;
+  transform: translateX(6%);
+  transition: opacity 320ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1), visibility 320ms;
+  pointer-events: none;
+}
+.onboard-slide.current {
+  opacity: 1; visibility: visible; transform: none; pointer-events: auto;
+}
+.onboard-art {
+  position: relative; overflow: hidden;
+  background-color: var(--clay-200);
+  background-size: cover; background-position: center;
+}
+.onboard-art img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; object-fit: cover; object-position: center 28%;
+  opacity: 0;
+  transition: opacity 480ms ease;
+  animation: onboard-img-in 700ms ease forwards;
+}
+@keyframes onboard-img-in { to { opacity: 1; } }
+
+/* Bottom scrim only, so the top of the photograph stays clean. */
+.onboard-art::after {
+  content: ''; position: absolute; inset: auto 0 0 0; height: 46%;
+  background: linear-gradient(to top, rgba(28, 19, 13, 0.62), rgba(28, 19, 13, 0));
+  pointer-events: none;
+}
+.onboard-credit {
+  position: absolute; left: 12px; bottom: 10px; z-index: 2;
+  font-size: 0.66rem; letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.82);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+.onboard-copy { padding: 20px 22px 6px; }
+.onboard-kicker {
+  font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--clay-500); margin-bottom: 8px;
+}
+.onboard-title {
+  font: 600 1.72rem/1.15 Georgia, 'Times New Roman', serif;
+  color: var(--ink); margin: 0 0 10px; letter-spacing: -0.01em;
+}
+.onboard-body { font-size: 0.95rem; line-height: 1.5; color: var(--ink-2); margin: 0; max-width: 34ch; }
+
+.onboard-foot {
+  padding: 10px 22px calc(16px + env(safe-area-inset-bottom));
+  background: var(--paper);
+}
+.onboard-dots { display: flex; gap: 7px; margin-bottom: 14px; }
+.onboard-dot {
+  appearance: none; border: 0; padding: 0; cursor: pointer;
+  width: 7px; height: 7px; border-radius: 999px; background: var(--clay-200);
+  transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1), background 200ms;
+}
+.onboard-dot.on { width: 22px; background: var(--clay-600); }
+.onboard-actions { display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+.onboard-actions .btn-primary { flex: 1; }
+.onboard-legal { font-size: 0.64rem; color: var(--ink-3); margin: 12px 0 0; line-height: 1.4; }
+.btn-ghost { background: none; border: 0; color: var(--ink-3); font: inherit; padding: 12px 8px; cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  .onboard-slide { transition-duration: 1ms; transform: none; }
+  .onboard-art img { animation: none; opacity: 1; }
+}
+
+/* ---------------------------------------------------------------------------
+   In-app notifications
+   A sheet from the top, plus a small unread dot on the "You" tab. No push, no
+   sound, no interruptive toast for anything informational.
+   --------------------------------------------------------------------------- */
+.notif-panel {
+  position: fixed; inset: 0; z-index: 180;
+  display: grid; grid-template-rows: auto 1fr;
+  background: color-mix(in srgb, var(--paper) 98%, transparent);
+  backdrop-filter: blur(10px);
+  animation: panel-drop 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes panel-drop {
+  from { opacity: 0; transform: translateY(-14px); }
+  to { opacity: 1; transform: none; }
+}
+.notif-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: calc(14px + env(safe-area-inset-top)) 18px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.notif-head h2 { font: 600 1.16rem/1.2 Georgia, serif; margin: 0; color: var(--ink); }
+.notif-list { overflow-y: auto; padding: 6px 0 30px; -webkit-overflow-scrolling: touch; }
+.notif-item {
+  display: grid; grid-template-columns: auto 1fr; gap: 12px;
+  padding: 14px 18px; border-bottom: 1px solid var(--line);
+  background: transparent; border-left: 0; border-right: 0; border-top: 0;
+  width: 100%; text-align: left; font: inherit; cursor: pointer;
+}
+.notif-item.unread { background: color-mix(in srgb, var(--clay-100) 60%, transparent); }
+.notif-dot {
+  width: 9px; height: 9px; border-radius: 50%; margin-top: 6px;
+  background: var(--clay-400); flex: none;
+}
+.notif-item:not(.unread) .notif-dot { background: transparent; border: 1px solid var(--clay-300); }
+.notif-title { font-weight: 600; font-size: 0.92rem; color: var(--ink); margin: 0 0 3px; }
+.notif-body { font-size: 0.85rem; color: var(--ink-2); margin: 0; line-height: 1.42; }
+.notif-when { font-size: 0.7rem; color: var(--ink-3); margin-top: 5px; }
+.notif-empty { padding: 54px 24px; text-align: center; color: var(--ink-3); }
+.notif-empty h3 { font: 600 1rem/1.3 Georgia, serif; color: var(--ink-2); margin: 8px 0 4px; }
+
+.bell-btn { position: relative; }
+.bell-btn .unread-dot {
+  position: absolute; top: 5px; right: 5px;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--danger); box-shadow: 0 0 0 2px var(--paper);
+}
+
+/* Settings rows — calmer than the form cards, closer to a system panel. */
+.settings-group { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-bottom: 14px; }
+.settings-head { padding: 14px 16px 6px; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+.setting-row {
+  display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center;
+  padding: 13px 16px; border-top: 1px solid var(--line);
+}
+.setting-row:first-of-type { border-top: 0; }
+.setting-row .setting-label { font-size: 0.92rem; color: var(--ink); }
+.setting-row .setting-hint { font-size: 0.76rem; color: var(--ink-3); margin-top: 2px; line-height: 1.4; }
+
+/* iOS-style switch, keyboard accessible because it wraps a real checkbox. */
+.switch { position: relative; display: inline-block; width: 48px; height: 28px; flex: none; }
+.switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; z-index: 2; }
+.switch .track {
+  position: absolute; inset: 0; border-radius: 999px; background: var(--clay-200);
+  transition: background 200ms ease;
+}
+.switch .thumb {
+  position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 3px rgba(36, 26, 18, 0.3);
+  transition: transform 220ms cubic-bezier(0.22, 1.3, 0.4, 1);
+}
+.switch input:checked ~ .track { background: var(--ok); }
+.switch input:checked ~ .thumb { transform: translateX(20px); }
+.switch input:focus-visible ~ .track { outline: 2px solid var(--clay-600); outline-offset: 2px; }

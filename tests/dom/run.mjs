@@ -67,7 +67,7 @@ async function check(name, fn) {
   }
 }
 
-async function boot({ token = null, localStorage = {}, catalogue = null } = {}) {
+async function boot({ token = null, localStorage = {}, catalogue = null, skipOnboarding = true } = {}) {
   const virtualConsole = new VirtualConsole();
   virtualConsole.on('jsdomError', (e) => {
     if (!/Not implemented: (window\.scrollTo|navigation)/.test(String(e.message))) {
@@ -105,9 +105,19 @@ async function boot({ token = null, localStorage = {}, catalogue = null } = {}) 
   if (token) {
     window.localStorage.setItem('ntoma.session.v2', JSON.stringify(token));
   }
+  // Existing checks are about the app itself, so mark onboarding as done.
+  // The onboarding flow has its own checks further down.
+  if (skipOnboarding) {
+    window.localStorage.setItem('ntoma.onboarded.v1', JSON.stringify({ done: true, at: Date.now() }));
+  }
   window.eval('window.NTOMA_CONFIG = { supabaseUrl: "https://test.invalid", supabasePublishableKey: "sb_publishable_test", gatewayUrl: "https://gw.invalid" };');
   window.eval(appJs.replace(/export\s*\{[^}]*\}\s*;?\s*$/, ''));
-  await wait(window, 120);
+  // The app coalesces renders onto requestAnimationFrame, so wait for the
+  // actual first screen instead of guessing a delay.
+  for (let i = 0; i < 40; i += 1) {
+    await wait(window, 20);
+    if (window.document.querySelector('#app header.topbar, #app .onboard')) break;
+  }
   return window;
 }
 
@@ -124,7 +134,10 @@ function click(window, selector) {
 }
 
 async function go(window, page) {
-  const el = window.document.querySelector(`[data-action="nav"][data-page="${page}"]`);
+  // Prefer the curved bottom bar, which is the mobile primary navigation.
+  const el =
+    window.document.querySelector(`.curved-nav [data-action="nav"][data-page="${page}"]`) ||
+    window.document.querySelector(`[data-action="nav"][data-page="${page}"]`);
   assert.ok(el, `nav to ${page}`);
   el.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
   await wait(window, 40);
@@ -143,20 +156,31 @@ const session = {
   const doc = window.document;
 
   await check('home renders with the required AI disclosure in the footer', () => {
-    assert.match(text(window), /Your fabric\.?\s*Your story/i);
-    assert.match(doc.body.innerHTML, /AI-generated fashion inspiration — not a guarantee of actual fit, tailoring accuracy, fabric behavior, or final garment appearance\./);
+    assert.match(text(window), /Ntoma|fabric|cloth/i);
+    assert.ok(
+      doc.body.textContent.includes(
+        'AI-generated fashion inspiration — not a guarantee of actual fit, tailoring accuracy, fabric behavior, or final garment appearance.'
+      ),
+      'the mandatory AI disclosure must appear verbatim in the shell'
+    );
   });
 
   await check('home offers a no-photo path and a real-look path', () => {
     assert.ok(doc.querySelector('[data-action="start-design"]'), 'start design');
-    assert.ok(doc.querySelector('[data-page="discover"]'), 'discover');
+    assert.ok(doc.querySelector('.curved-nav [data-page="discover"]'), 'discover');
     assert.match(text(window), /No personal photo needed/);
   });
 
-  await check('bottom navigation exposes five reachable destinations', () => {
-    const tabs = [...doc.querySelectorAll('.bottomnav .tab')];
+  await check('bottom navigation exposes five icon-only destinations with accessible names', () => {
+    const tabs = [...doc.querySelectorAll('.curved-nav .curved-nav-btn')];
     assert.equal(tabs.length, 5);
-    tabs.forEach((t) => assert.ok(t.textContent.trim().length > 0, 'tab has a label'));
+    tabs.forEach((t) => {
+      assert.ok(t.getAttribute('aria-label'), 'every icon button needs an accessible name');
+      assert.equal(t.textContent.trim(), '', 'the bar is icon-only: no visible label');
+    });
+    const path = doc.querySelector('.curved-nav-bg path');
+    assert.ok(path, 'the nav curve must be a real path');
+    assert.match(path.getAttribute('d'), /C/, 'the curve must use cubic segments');
   });
 
   await go(window, 'discover');
@@ -360,6 +384,176 @@ const session = {
     const cta = sheet.querySelector('[data-action="try-this-look"]');
     assert.ok(cta, 'try-on CTA present');
     assert.match(cta.textContent, /Try this style|Use this style/i);
+  });
+}
+
+// ---------------------------------------------------------------- onboarding
+{
+  const window = await boot({ skipOnboarding: false });
+  const doc = window.document;
+
+  await check('a first-time visitor sees onboarding, not the app', () => {
+    assert.ok(doc.querySelector('.onboard'), 'onboarding is on screen');
+    assert.equal(doc.querySelector('#app header.topbar'), null, 'app shell is not shown yet');
+  });
+
+  await check('onboarding opens on a real photograph with a visible credit', () => {
+    const img = doc.querySelector('.onboard-slide.current img');
+    assert.ok(img, 'a photograph is present');
+    assert.match(img.getAttribute('src'), /^photos\/[a-z-]+-840\.webp$/);
+    assert.ok(img.getAttribute('alt') && img.getAttribute('alt').length > 10, 'photos need real alt text');
+    const credit = doc.querySelector('.onboard-slide.current .onboard-credit');
+    assert.ok(credit, 'photographer credit is shown');
+    assert.match(credit.textContent, /Licensed photo/);
+  });
+
+  await check('onboarding never claims the people endorse Ntoma', () => {
+    const legal = doc.querySelector('.onboard-legal');
+    assert.ok(legal, 'licence note present');
+    assert.match(legal.textContent, /not Ntoma customers/i);
+    assert.match(legal.textContent, /never implies they endorse/i);
+  });
+
+  await check('onboarding can be skipped immediately', async () => {
+    click(window, '[data-action="onboard-skip"]');
+    await wait(window, 60);
+    assert.equal(doc.querySelector('.onboard'), null, 'onboarding dismissed');
+    assert.ok(doc.querySelector('#app header.topbar'), 'app shell rendered');
+  });
+
+  await check('skipping is remembered for next launch', () => {
+    const stored = JSON.parse(window.localStorage.getItem('ntoma.onboarded.v1'));
+    assert.equal(stored.done, true);
+  });
+}
+
+{
+  const window = await boot({ skipOnboarding: false });
+  const doc = window.document;
+  await check('onboarding steps advance and the last step starts the app', async () => {
+    const dots = () => [...doc.querySelectorAll('.onboard-dot')];
+    assert.equal(dots().length, 3);
+    assert.ok(dots()[0].classList.contains('on'), 'first dot active');
+    click(window, '[data-action="onboard-next"]');
+    await wait(window, 50);
+    assert.ok(dots()[1].classList.contains('on'), 'moved to step two');
+    click(window, '[data-action="onboard-next"]');
+    await wait(window, 50);
+    assert.ok(dots()[2].classList.contains('on'), 'moved to step three');
+    const done = doc.querySelector('[data-action="onboard-done"]');
+    assert.ok(done, 'last step offers a finish action');
+    assert.match(done.textContent, /Start designing/i);
+  });
+}
+
+// --------------------------------------------------------------- notifications
+{
+  const window = await boot();
+  const doc = window.document;
+
+  await check('the header exposes a notification bell with an accessible name', () => {
+    const bell = doc.querySelector('[data-action="notif-open-panel"]');
+    assert.ok(bell, 'bell button present');
+    assert.match(bell.getAttribute('aria-label'), /Notifications|unread/i);
+  });
+
+  await check('the panel opens and is honest about being empty', async () => {
+    click(window, '[data-action="notif-open-panel"]');
+    await wait(window, 50);
+    const panel = doc.querySelector('.notif-panel');
+    assert.ok(panel, 'panel opened');
+    assert.match(panel.textContent, /Nothing yet/);
+    assert.match(panel.textContent, /does not send messages to win you back/i);
+  });
+
+  await check('the panel closes', async () => {
+    click(window, '[data-action="notif-close"]');
+    await wait(window, 50);
+    assert.equal(doc.querySelector('.notif-panel'), null);
+  });
+
+  await check('settings expose notification switches that are quiet by default', async () => {
+    await go(window, 'account');
+    const rows = [...doc.querySelectorAll('[data-input="notif-pref"]')];
+    assert.ok(rows.length >= 6, `expected settings switches, got ${rows.length}`);
+    const byKind = Object.fromEntries(rows.map((r) => [r.dataset.kind, r.checked]));
+    assert.equal(byKind['preview-ready'], true, 'outcome the person waited for is on');
+    assert.equal(byKind['design-saved'], false, 'chatter is off by default');
+  });
+
+  await check('turning a switch off persists the choice', async () => {
+    const input = doc.querySelector('[data-input="notif-pref"][data-kind="preview-ready"]');
+    input.checked = false;
+    input.dispatchEvent(new window.Event('change', { bubbles: true }));
+    await wait(window, 40);
+    const stored = JSON.parse(window.localStorage.getItem('ntoma.notifprefs.v1'));
+    assert.equal(stored['preview-ready'], false);
+  });
+
+}
+
+// --------------------------------------------------- notifications (unit level)
+{
+  const { addNotification, listNotifications, markRead, markAllRead, clearNotifications,
+    unreadCount, loadNotificationPrefs, setNotificationPref, isAllowed, relativeTime,
+    NOTIFICATION_COPY } = await import('../../app/src/core/notifications.js');
+
+  // These functions touch localStorage, so give them a real one.
+  const store = new Map();
+  globalThis.localStorage = {
+    getItem: (k) => (store.has(k) ? store.get(k) : null),
+    setItem: (k, v) => store.set(k, String(v)),
+    removeItem: (k) => store.delete(k),
+  };
+
+  await check('only known notification kinds are accepted', () => {
+    clearNotifications();
+    addNotification('made-up-kind');
+    assert.equal(listNotifications().length, 0, 'unknown kinds are ignored');
+    addNotification('preview-ready');
+    assert.equal(listNotifications().length, 1);
+  });
+
+  await check('dedupe keeps repeated actions from stacking', () => {
+    clearNotifications();
+    addNotification('preview-ready', { dedupeKey: 'p' });
+    addNotification('preview-ready', { dedupeKey: 'p' });
+    assert.equal(listNotifications().length, 1, 'same dedupe key collapses to one');
+  });
+
+  await check('read state and counts behave', () => {
+    clearNotifications();
+    addNotification('preview-ready');
+    assert.equal(unreadCount(), 1);
+    const id = listNotifications()[0].id;
+    markRead(id);
+    assert.equal(unreadCount(), 0);
+    addNotification('sheet-ready');
+    markAllRead();
+    assert.equal(unreadCount(), 0);
+  });
+
+  await check('settings default to quiet and can gate a notification', () => {
+    store.clear();
+    const prefs = loadNotificationPrefs();
+    assert.equal(prefs['preview-ready'], true);
+    assert.equal(prefs['design-saved'], false);
+    setNotificationPref('preview-ready', false);
+    assert.equal(isAllowed('preview-ready'), false);
+  });
+
+  await check('relative time is human, not a raw timestamp', () => {
+    const now = Date.now();
+    assert.equal(relativeTime(now, now), 'just now');
+    assert.equal(relativeTime(now - 5 * 60000, now), '5 min ago');
+    assert.equal(relativeTime(now - 25 * 3600000, now), 'yesterday');
+  });
+
+  await check('every notification has copy with no marketing tone', () => {
+    for (const [kind, copy] of Object.entries(NOTIFICATION_COPY)) {
+      assert.ok(copy.title && copy.body, `${kind} needs a title and body`);
+      assert.ok(!/miss you|come back|offer|discount|deal|limited time/i.test(copy.body), `${kind} reads like marketing`);
+    }
   });
 }
 

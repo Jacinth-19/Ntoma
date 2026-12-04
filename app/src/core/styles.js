@@ -66,6 +66,11 @@ export function styleIndex(id) {
   return i < 0 ? 0 : i;
 }
 
+// Bounded cache for generated style art. Declared before use so the module
+// reads top-down; 256 entries is far more than the 14 styles need.
+const ART_CACHE = new Map();
+const ART_CACHE_MAX = 256;
+
 /**
  * Original SVG line art for a style. `variant` lets callers tint it (e.g. with
  * an extracted fabric colour) without reloading assets.
@@ -76,9 +81,19 @@ export function styleArt(style, { accent, fabricColors } = {}) {
   const bg = fabricColors?.[0] || palette[0];
   const fg = fabricColors?.[1] || palette[1];
   const line = fabricColors?.[2] || palette[2];
-  const patternId = `pat-${s.id}-${Math.random().toString(36).slice(2, 7)}`;
+
+  // Deterministic id and a small cache. The previous version put Math.random()
+  // in the pattern id, which meant (a) identical art produced different markup
+  // on every render, so keyed diffing could never see "unchanged", and (b) the
+  // same 14 SVGs were rebuilt and re-parsed on every navigation. A cache keyed
+  // on the exact inputs makes repeat renders free and keeps the markup stable.
+  const cacheKey = `${s.id}|${bg}|${fg}|${line}`;
+  const hit = ART_CACHE.get(cacheKey);
+  if (hit) return hit;
+
+  const patternId = `pat-${s.id}`;
   const path = GARMENT_SHAPES[s.shape] || GARMENT_SHAPES.dress;
-  return `<svg viewBox="0 0 150 190" role="img" aria-label="Illustration of a ${s.name}"><defs>
+  const svg = `<svg viewBox="0 0 150 190" role="img" aria-label="Illustration of a ${s.name}"><defs>
     <pattern id="${patternId}" width="12" height="12" patternUnits="userSpaceOnUse">
       <rect width="12" height="12" fill="${fg}"/>
       <path d="M0 6L6 0L12 6L6 12Z" fill="none" stroke="${line}" stroke-width="1"/>
@@ -87,4 +102,9 @@ export function styleArt(style, { accent, fabricColors } = {}) {
     <rect width="150" height="190" fill="${bg}"/>
     <path d="${path}" fill="url(#${patternId})" stroke="${fg}" stroke-width="1.5"/>
   </svg>`;
+  if (ART_CACHE.size >= ART_CACHE_MAX) ART_CACHE.clear();
+  ART_CACHE.set(cacheKey, svg);
+  return svg;
 }
+
+

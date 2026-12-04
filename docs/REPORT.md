@@ -18,8 +18,10 @@ as done.
 
 | Area | State |
 |---|---|
-| Local test suite | **PASS** — 96 + 24 checks, all green |
-| App build | **PASS** — 33 files, `app.js` 101.7 KB |
+| Local test suite | **PASS** — 96 unit + 41 DOM checks, all green |
+| Boot budget | **PASS** — median 89.1 ms in jsdom (not a device measurement; see PERFORMANCE.md) |
+| App build | **PASS** — 55 files, `app.js` 114.7 KB |
+| Real-device visual QA | **NOT TESTED** — no Chromium, no phone available |
 | Production database | **UNCHANGED** — still only `ntoma_designs` |
 | Staging database | quota, catalogue, deletion fence applied and **tested live** |
 | Gateway (Cloudflare Worker) | code + tests **PASS**; deployment **BLOCKED** (no credentials) |
