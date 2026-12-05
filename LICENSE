@@ -1,0 +1,20 @@
+All rights reserved.
+
+Copyright (c) 2026 Ntoma.
+
+This repository is private and proprietary. No permission is granted to copy,
+modify, distribute or use any part of it without the express written permission
+of the copyright holder.
+
+Note on third-party assets
+--------------------------
+The onboarding photographs in app/public/photos/ are NOT covered by this
+notice. They are licensed from Pexels under the Pexels License
+(https://www.pexels.com/license/), which permits use in apps without
+attribution and allows modification, but forbids implying endorsement by the
+people shown, selling unaltered copies, and use as a logo or trademark.
+Per-photo credits, source URLs and the verification date are in
+app/public/photos/credits.json.
+
+The typefaces used are system fonts provided by the operating system; no font
+files are bundled or redistributed with this project.

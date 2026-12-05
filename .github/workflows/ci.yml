@@ -1,0 +1,87 @@
+name: CI
+
+# Runs the whole local suite on every push and pull request. Nothing here
+# deploys; deployment is a separate, gated workflow.
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build the app
+        run: npm run build
+
+      - name: Verify the build is reproducible in the tree
+        run: |
+          if [ -n "$(git status --porcelain dist)" ]; then
+            echo '::error::dist/ changed during build — commit the generated output or fix the build'
+            git --no-pager diff --stat dist
+            exit 1
+          fi
+
+      - name: Wiring audit
+        run: npm run audit
+
+      - name: Unit tests
+        run: npm run test
+
+      - name: Gateway tests
+        run: npm run test:gateway
+
+      - name: DOM tests
+        run: npm run test:dom
+
+      - name: Journey test
+        run: npm run test:journey
+
+      - name: Verify no secrets are committed
+        run: |
+          set -e
+          # Patterns that must never appear in tracked files.
+          #
+          # Excluded on purpose:
+          #   .github/  — this file contains the patterns themselves, so a naive
+          #               scan matches its own regex and fails on every run
+          #               regardless of the content. That is a check that can
+          #               never pass, which is worse than no check.
+          #   *.md      — documentation discusses the patterns by name.
+          #   tests/    — the config test asserts on these prefixes.
+          #   package-lock.json — third-party integrity hashes.
+          #
+          # What is still covered is everything that actually ships: app/,
+          # gateway/, supabase/, scripts/, catalogue/ and dist/.
+          ! git grep -nE '(sb_secret_|service_role_key\s*[:=]\s*["'"'"'][A-Za-z0-9_-]{20,}|-----BEGIN (RSA |EC )?PRIVATE KEY-----)' \
+            -- . ':!*.md' ':!package-lock.json' ':!.github/' ':!tests/' ':!gateway/test/'
+          ! git grep -nE 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.[A-Za-z0-9_-]{20,}' \
+            -- . ':!*.md' ':!package-lock.json' ':!.github/' ':!tests/' ':!gateway/test/'
+          echo 'no secret patterns found in shipped files'
+
+      - name: Syntax check every source module
+        run: |
+          set -e
+          for f in $(git ls-files 'app/src/**/*.js' 'gateway/src/*.js' 'scripts/*.mjs' 'catalogue/**/*.mjs' 'tests/**/*.mjs'); do
+            node --check "$f"
+          done
+          echo 'syntax ok'

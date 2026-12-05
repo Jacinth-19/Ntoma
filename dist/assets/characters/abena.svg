@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 500" width="300" height="500" role="img" aria-label="Illustration of Abena, a fictional Ntoma model">
+  <defs>
+    <linearGradient id="bg-abena" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8f2e8"/><stop offset="0.6" stop-color="#efe3d1"/><stop offset="1" stop-color="#dfcdb5"/>
+    </linearGradient>
+    <linearGradient id="dress-abena" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a5a3c"/><stop offset="1" stop-color="#794f35"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="500" fill="url(#bg-abena)"/>
+  <circle cx="252" cy="76" r="58" fill="#ffffff" opacity="0.28"/>
+  <ellipse cx="150" cy="486" rx="92" ry="11" fill="#000" opacity="0.08"/>
+  <!-- legs and feet, visible below the hem so the figure reads as full-body -->
+  <path d="M128 346 L132 458 L146 458 L147 346Z" fill="#462918"/>
+  <path d="M153 346 L154 458 L168 458 L172 346Z" fill="#462918"/>
+  <ellipse cx="135" cy="461" rx="15" ry="7" fill="#2f2620"/>
+  <ellipse cx="165" cy="461" rx="15" ry="7" fill="#2f2620"/>
+  <!-- neck + head -->
+  <path d="M140 108 h20 v26 q-10 8 -20 0 z" fill="#442818"/>
+  <circle cx="150" cy="76" r="43" fill="#171008"/><circle cx="121" cy="92" r="25" fill="#171008"/><circle cx="179" cy="92" r="25" fill="#171008"/>
+  <ellipse cx="150" cy="84" rx="30" ry="35" fill="#4a2c1a"/>
+  <ellipse cx="138" cy="92" rx="9" ry="6" fill="#583d2c" opacity="0.5"/>
+  <path d="M150 50 Q124 51 118 72 Q140 60 150 60 Q160 60 182 72 Q176 51 150 50Z" fill="#171008"/>
+  <!-- gentle, neutral facial features; deliberately not photoreal -->
+  <ellipse cx="139" cy="83" rx="2.6" ry="3.2" fill="#241609"/><ellipse cx="161" cy="83" rx="2.6" ry="3.2" fill="#241609"/>
+  <path d="M131 74 Q137 70 143 73" stroke="#241609" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M157 73 Q163 70 169 74" stroke="#241609" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M146 97 Q150 101 154 97" stroke="#301d11" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- arms behind the dress -->
+  <path d="M107 164 Q73 208 77 258 L90 260 Q89 210 121 174Z" fill="#462918"/>
+  <path d="M193 164 Q227 208 223 258 L210 260 Q211 210 179 174Z" fill="#462918"/>
+  <circle cx="83" cy="266" r="9" fill="#4a2c1a"/>
+  <circle cx="217" cy="266" r="9" fill="#4a2c1a"/>
+  <!-- dress: shoulders, fitted waist, curving hem -->
+  <path d="M150 142
+    Q103 148 101 168
+    L115 232
+    Q102 272 98 354
+    Q150 374 202 354
+    Q198 272 185 232
+    L199 168
+    Q197 148 150 142Z" fill="url(#dress-abena)"/>
+  <!-- short sleeves over the arms -->
+  <path d="M105 148 Q89 162 93 188 L117 192 Q111 162 117 152Z" fill="#916448"/>
+  <path d="M195 148 Q211 162 207 188 L183 192 Q189 162 183 152Z" fill="#916448"/>
+  <!-- cloth folds and a waist tie: keeps the illustration from looking flat -->
+  <path d="M117 238 Q150 248 183 238" stroke="#00000022" stroke-width="3" fill="none"/>
+  <rect x="113" y="226" width="74" height="9" rx="4.5" fill="#00000018"/>
+  <path d="M124 262 Q132 336 120 362" stroke="#ffffff26" stroke-width="3" fill="none"/>
+  <path d="M172 258 Q166 332 176 358" stroke="#00000018" stroke-width="3" fill="none"/>
+</svg>

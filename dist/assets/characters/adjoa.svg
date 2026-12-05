@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 500" width="300" height="500" role="img" aria-label="Illustration of Adjoa, a fictional Ntoma model">
+  <defs>
+    <linearGradient id="bg-adjoa" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8f2e8"/><stop offset="0.6" stop-color="#efe3d1"/><stop offset="1" stop-color="#dfcdb5"/>
+    </linearGradient>
+    <linearGradient id="dress-adjoa" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7c4a2d"/><stop offset="1" stop-color="#6d4128"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="500" fill="url(#bg-adjoa)"/>
+  <circle cx="252" cy="76" r="58" fill="#ffffff" opacity="0.28"/>
+  <ellipse cx="150" cy="486" rx="92" ry="11" fill="#000" opacity="0.08"/>
+  <!-- legs and feet, visible below the hem so the figure reads as full-body -->
+  <path d="M128 346 L132 458 L146 458 L147 346Z" fill="#653e24"/>
+  <path d="M153 346 L154 458 L168 458 L172 346Z" fill="#653e24"/>
+  <ellipse cx="135" cy="461" rx="15" ry="7" fill="#2f2620"/>
+  <ellipse cx="165" cy="461" rx="15" ry="7" fill="#2f2620"/>
+  <!-- neck + head -->
+  <path d="M140 108 h20 v26 q-10 8 -20 0 z" fill="#623d23"/>
+  
+  <ellipse cx="150" cy="84" rx="30" ry="35" fill="#6b4226"/>
+  <ellipse cx="138" cy="92" rx="9" ry="6" fill="#775137" opacity="0.5"/>
+  <path d="M150 46 Q112 50 108 84 Q106 104 118 112 Q112 74 150 66 Q188 74 182 112 Q194 104 192 84 Q188 50 150 46Z" fill="#1d1410"/><path d="M108 84 Q120 62 150 58 Q180 62 192 84 Q196 66 176 54 Q150 40 124 54 Q104 66 108 84Z" fill="#1d1410"/>
+  <!-- gentle, neutral facial features; deliberately not photoreal -->
+  <ellipse cx="139" cy="83" rx="2.6" ry="3.2" fill="#241609"/><ellipse cx="161" cy="83" rx="2.6" ry="3.2" fill="#241609"/>
+  <path d="M131 74 Q137 70 143 73" stroke="#241609" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M157 73 Q163 70 169 74" stroke="#241609" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M146 97 Q150 101 154 97" stroke="#462b19" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- arms behind the dress -->
+  <path d="M109 164 Q75 208 79 258 L92 260 Q91 210 123 174Z" fill="#653e24"/>
+  <path d="M191 164 Q225 208 221 258 L208 260 Q209 210 177 174Z" fill="#653e24"/>
+  <circle cx="85" cy="266" r="9" fill="#6b4226"/>
+  <circle cx="215" cy="266" r="9" fill="#6b4226"/>
+  <!-- dress: shoulders, fitted waist, curving hem -->
+  <path d="M150 142
+    Q105 148 103 168
+    L122 232
+    Q106 272 102 354
+    Q150 374 198 354
+    Q194 272 178 232
+    L197 168
+    Q195 148 150 142Z" fill="url(#dress-adjoa)"/>
+  <!-- short sleeves over the arms -->
+  <path d="M107 148 Q91 162 95 188 L119 192 Q113 162 119 152Z" fill="#84553a"/>
+  <path d="M193 148 Q209 162 205 188 L181 192 Q187 162 181 152Z" fill="#84553a"/>
+  <!-- cloth folds and a waist tie: keeps the illustration from looking flat -->
+  <path d="M124 238 Q150 248 176 238" stroke="#00000022" stroke-width="3" fill="none"/>
+  <rect x="120" y="226" width="60" height="9" rx="4.5" fill="#00000018"/>
+  <path d="M124 262 Q132 336 120 362" stroke="#ffffff26" stroke-width="3" fill="none"/>
+  <path d="M172 258 Q166 332 176 358" stroke="#00000018" stroke-width="3" fill="none"/>
+</svg>

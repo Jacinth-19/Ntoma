@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 500" width="300" height="500" role="img" aria-label="Illustration of Yara, a fictional Ntoma model">
+  <defs>
+    <linearGradient id="bg-yara" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8f2e8"/><stop offset="0.6" stop-color="#efe3d1"/><stop offset="1" stop-color="#dfcdb5"/>
+    </linearGradient>
+    <linearGradient id="dress-yara" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7a3b3b"/><stop offset="1" stop-color="#6b3434"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="500" fill="url(#bg-yara)"/>
+  <circle cx="252" cy="76" r="58" fill="#ffffff" opacity="0.28"/>
+  <ellipse cx="150" cy="486" rx="92" ry="11" fill="#000" opacity="0.08"/>
+  <!-- legs and feet, visible below the hem so the figure reads as full-body -->
+  <path d="M128 368 L132 485 L146 485 L147 368Z" fill="#382214"/>
+  <path d="M153 368 L154 485 L168 485 L172 368Z" fill="#382214"/>
+  <ellipse cx="135" cy="488" rx="15" ry="7" fill="#2f2620"/>
+  <ellipse cx="165" cy="488" rx="15" ry="7" fill="#2f2620"/>
+  <!-- neck + head -->
+  <path d="M140 108 h20 v26 q-10 8 -20 0 z" fill="#372113"/>
+  
+  <ellipse cx="150" cy="84" rx="30" ry="35" fill="#3c2415"/>
+  <ellipse cx="138" cy="92" rx="9" ry="6" fill="#4c3628" opacity="0.5"/>
+  <path d="M150 45 Q116 48 110 80 Q108 96 114 108 Q118 74 150 66 Q182 74 186 108 Q192 96 190 80 Q184 48 150 45Z" fill="#0f0a06"/>
+        <path d="M118 92 Q104 140 112 186" stroke="#0f0a06" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M182 92 Q196 140 188 186" stroke="#0f0a06" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <!-- gentle, neutral facial features; deliberately not photoreal -->
+  <ellipse cx="139" cy="83" rx="2.6" ry="3.2" fill="#241609"/><ellipse cx="161" cy="83" rx="2.6" ry="3.2" fill="#241609"/>
+  <path d="M131 74 Q137 70 143 73" stroke="#241609" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M157 73 Q163 70 169 74" stroke="#241609" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M146 97 Q150 101 154 97" stroke="#27170e" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- arms behind the dress -->
+  <path d="M109 164 Q75 208 79 258 L92 260 Q91 210 123 174Z" fill="#382214"/>
+  <path d="M191 164 Q225 208 221 258 L208 260 Q209 210 177 174Z" fill="#382214"/>
+  <circle cx="85" cy="266" r="9" fill="#3c2415"/>
+  <circle cx="215" cy="266" r="9" fill="#3c2415"/>
+  <!-- dress: shoulders, fitted waist, curving hem -->
+  <path d="M150 142
+    Q105 148 103 168
+    L122 232
+    Q106 272 102 376
+    Q150 396 198 376
+    Q194 272 178 232
+    L197 168
+    Q195 148 150 142Z" fill="url(#dress-yara)"/>
+  <!-- short sleeves over the arms -->
+  <path d="M107 148 Q91 162 95 188 L119 192 Q113 162 119 152Z" fill="#824747"/>
+  <path d="M193 148 Q209 162 205 188 L181 192 Q187 162 181 152Z" fill="#824747"/>
+  <!-- cloth folds and a waist tie: keeps the illustration from looking flat -->
+  <path d="M124 238 Q150 248 176 238" stroke="#00000022" stroke-width="3" fill="none"/>
+  <rect x="120" y="226" width="60" height="9" rx="4.5" fill="#00000018"/>
+  <path d="M124 262 Q132 358 120 384" stroke="#ffffff26" stroke-width="3" fill="none"/>
+  <path d="M172 258 Q166 354 176 380" stroke="#00000018" stroke-width="3" fill="none"/>
+</svg>

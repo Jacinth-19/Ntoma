@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 500" width="300" height="500" role="img" aria-label="Illustration of Ama, a fictional Ntoma model">
+  <defs>
+    <linearGradient id="bg-ama" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8f2e8"/><stop offset="0.6" stop-color="#efe3d1"/><stop offset="1" stop-color="#dfcdb5"/>
+    </linearGradient>
+    <linearGradient id="dress-ama" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6a4b6e"/><stop offset="1" stop-color="#5d4261"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="500" fill="url(#bg-ama)"/>
+  <circle cx="252" cy="76" r="58" fill="#ffffff" opacity="0.28"/>
+  <ellipse cx="150" cy="486" rx="92" ry="11" fill="#000" opacity="0.08"/>
+  <!-- legs and feet, visible below the hem so the figure reads as full-body -->
+  <path d="M128 324 L132 431 L146 431 L147 324Z" fill="#563521"/>
+  <path d="M153 324 L154 431 L168 431 L172 324Z" fill="#563521"/>
+  <ellipse cx="135" cy="434" rx="15" ry="7" fill="#2f2620"/>
+  <ellipse cx="165" cy="434" rx="15" ry="7" fill="#2f2620"/>
+  <!-- neck + head -->
+  <path d="M140 108 h20 v26 q-10 8 -20 0 z" fill="#553420"/>
+  
+  <ellipse cx="150" cy="84" rx="30" ry="35" fill="#5c3823"/>
+  <ellipse cx="138" cy="92" rx="9" ry="6" fill="#694835" opacity="0.5"/>
+  <path d="M150 46 Q112 50 108 84 Q106 104 118 112 Q112 74 150 66 Q188 74 182 112 Q194 104 192 84 Q188 50 150 46Z" fill="#20150e"/><path d="M108 84 Q120 62 150 58 Q180 62 192 84 Q196 66 176 54 Q150 40 124 54 Q104 66 108 84Z" fill="#20150e"/>
+  <!-- gentle, neutral facial features; deliberately not photoreal -->
+  <ellipse cx="139" cy="83" rx="2.6" ry="3.2" fill="#241609"/><ellipse cx="161" cy="83" rx="2.6" ry="3.2" fill="#241609"/>
+  <path d="M131 74 Q137 70 143 73" stroke="#241609" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M157 73 Q163 70 169 74" stroke="#241609" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M146 97 Q150 101 154 97" stroke="#3c2417" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- arms behind the dress -->
+  <path d="M114 164 Q80 208 84 258 L97 260 Q96 210 128 174Z" fill="#563521"/>
+  <path d="M186 164 Q220 208 216 258 L203 260 Q204 210 172 174Z" fill="#563521"/>
+  <circle cx="90" cy="266" r="9" fill="#5c3823"/>
+  <circle cx="210" cy="266" r="9" fill="#5c3823"/>
+  <!-- dress: shoulders, fitted waist, curving hem -->
+  <path d="M150 142
+    Q110 148 108 168
+    L126 232
+    Q116 272 112 332
+    Q150 352 188 332
+    Q184 272 174 232
+    L192 168
+    Q190 148 150 142Z" fill="url(#dress-ama)"/>
+  <!-- short sleeves over the arms -->
+  <path d="M112 148 Q96 162 100 188 L124 192 Q118 162 124 152Z" fill="#735677"/>
+  <path d="M188 148 Q204 162 200 188 L176 192 Q182 162 176 152Z" fill="#735677"/>
+  <!-- cloth folds and a waist tie: keeps the illustration from looking flat -->
+  <path d="M128 238 Q150 248 172 238" stroke="#00000022" stroke-width="3" fill="none"/>
+  <rect x="124" y="226" width="52" height="9" rx="4.5" fill="#00000018"/>
+  <path d="M124 262 Q132 314 120 340" stroke="#ffffff26" stroke-width="3" fill="none"/>
+  <path d="M172 258 Q166 310 176 336" stroke="#00000018" stroke-width="3" fill="none"/>
+</svg>

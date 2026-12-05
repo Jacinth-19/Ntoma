@@ -1,0 +1,71 @@
+# Cloudflare Worker configuration for the Ntoma AI gateway.
+#
+# This file describes two Workers from one codebase:
+#   • ntoma-gateway-staging — deployed on every push to a non-main branch
+#   • ntoma-gateway         — deployed only from main, behind a manual gate
+#
+# Nothing here contains a secret. Everything sensitive is a Worker secret set
+# with `wrangler secret put` (see docs/DEPLOYMENT.md) so it never enters Git,
+# logs, build output or the browser.
+
+name = "ntoma-gateway-staging"
+main = "gateway/src/worker.js"
+compatibility_date = "2025-09-01"
+# ImageDecoder is needed for the bounded decode step; Workers AI for the model.
+compatibility_flags = ["nodejs_compat"]
+
+# The gateway is stateless; quota lives in Postgres. No D1/KV binding is used,
+# which keeps the blast radius of a Worker bug to a single request.
+workers_dev = true
+
+# Workers AI binding. providers.js reads env.AI and fails with 503
+# model_unavailable if it is absent, so without this block the image and vision
+# routes are non-functional even though the code is correct.
+[ai]
+binding = "AI"
+
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+# Requests are small JSON bodies; the Worker enforces its own tighter limit
+# (MAX_BODY_BYTES) so this is only a backstop.
+limits = { cpu_ms = 200 }
+
+[vars]
+SUPABASE_URL = "https://rpvgbmbarzsbelhbzxni.supabase.co"
+# Public, RLS-bound key. config.js requires it and throws `misconfigured` on
+# every request if it is absent, so the gateway could not serve anything without
+# it. It is safe to commit: it is the same key the browser already ships in
+# app/public/config.js, and RLS is what restricts it.
+SUPABASE_PUBLISHABLE_KEY = "sb_publishable_OKo8J-ZsmDuWxlpFEdXI2w_ZjihdwxW"
+DAILY_USER_LIMIT = "8"
+DAILY_GLOBAL_LIMIT = "150"
+MAX_CONCURRENT_PER_USER = "1"
+# ALLOWED_ORIGINS is the browser origin allowlist. worker.js rejects any request
+# carrying an Origin header that is not listed (403 cors), so this MUST include
+# wherever the app is hosted or every preview fails in the browser — with a
+# confusing "Origin not allowed" that looks like an auth bug.
+#
+# Set it as a plain var at deploy time; it differs per environment:
+#   local:   http://localhost:8099
+#   Pages:   https://<project>.pages.dev   (and any custom domain)
+# Deliberately not committed, so a copied config cannot silently widen it.
+#
+# The worker's browser-facing origin also matters for Cloudflare Pages preview
+# URLs, which are unique per deployment. Either add the stable production domain
+# or list the preview pattern you actually use.
+
+[env.production]
+name = "ntoma-gateway"
+workers_dev = true
+
+[env.production.vars]
+SUPABASE_URL = "https://rpvgbmbarzsbelhbzxni.supabase.co"
+SUPABASE_PUBLISHABLE_KEY = "sb_publishable_OKo8J-ZsmDuWxlpFEdXI2w_ZjihdwxW"
+DAILY_USER_LIMIT = "8"
+DAILY_GLOBAL_LIMIT = "150"
+MAX_CONCURRENT_PER_USER = "1"
+
+# Route is intentionally absent: the front end calls the workers.dev URL today.
+# When a custom domain is attached, add it here with a zone_id and re-verify CORS.
